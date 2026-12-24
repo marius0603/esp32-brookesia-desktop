@@ -279,6 +279,7 @@ struct LauncherSnapshot {
     size_t bytes = 0;
     bool showing = false;
     bool attempted = false;
+    bool reclaimed_images = false;
 };
 LauncherSnapshot launcher_snapshot;
 lv_obj_t *launcher_pager = nullptr;
@@ -327,6 +328,7 @@ void release_launcher_snapshot()
         launcher_snapshot.bytes = 0;
     }
     launcher_snapshot.attempted = false;
+    launcher_snapshot.reclaimed_images = false;
 }
 
 void maintain_launcher_snapshot(lv_timer_t *)
@@ -353,7 +355,36 @@ void maintain_launcher_snapshot(lv_timer_t *)
 
     const auto started = esp_timer_get_time();
     const size_t spare = 1024 * 1024;
-    const size_t available = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    const bool solid = square_status_active.load();
+    size_t available = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    if (solid && available < spare + LAUNCHER_CACHE_LIMIT) {
+        // A recently closed app may leave a substantial decoded image cache.
+        // Check the whole grid before allocating any tiles. Reclaim at most
+        // once per rebuild, under the LVGL timer lock, and retain the reserve.
+        size_t retained = 0, scratch = 0;
+        for (uint32_t i = 0; i < child_count; ++i) {
+            auto *button = lv_obj_get_child(items, i);
+            if (lv_obj_has_flag(button, LV_OBJ_FLAG_HIDDEN)) continue;
+            const auto pad = 2 * lv_obj_get_ext_draw_size(button);
+            const auto w = lv_obj_get_width(button) + pad;
+            const auto h = lv_obj_get_height(button) + pad;
+            if (w <= 0 || h <= 0) return;
+            retained += size_t(lv_draw_buf_width_to_stride(w, LV_COLOR_FORMAT_RGB565)) * h;
+            const size_t rgba = lv_draw_buf_width_to_stride(w, LV_COLOR_FORMAT_ARGB8888) * size_t(h);
+            scratch = std::max(scratch, rgba);
+        }
+        const auto needed = retained + scratch;
+        if (needed > LAUNCHER_CACHE_LIMIT) {
+            launcher_snapshot.attempted = true;
+            return;
+        }
+        if (available < spare + needed && !launcher_snapshot.reclaimed_images) {
+            launcher_snapshot.reclaimed_images = true;
+            lv_image_cache_drop(nullptr);
+            available = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+        }
+        if (available < spare + needed) return;
+    }
     if (available <= spare) return;
     const size_t budget = std::min(LAUNCHER_CACHE_LIMIT, available - spare);
     lv_area_t item_area, pager_area;
@@ -362,6 +393,12 @@ void maintain_launcher_snapshot(lv_timer_t *)
 
     std::vector<LauncherTile> tiles;
     tiles.reserve(child_count);
+    // The square pager scrolls over a solid surface. Composite its rounded
+    // edges once, keeping the transparent format for wallpaper launchers.
+    const auto backdrop = lv_color_hex(square_status_fill.load());
+    const auto format = solid ? LV_COLOR_FORMAT_RGB565 : LV_COLOR_FORMAT_ARGB8888;
+    std::unique_ptr<uint8_t, decltype(&heap_caps_free)> scratch{nullptr, heap_caps_free};
+    size_t scratch_bytes = 0;
     size_t total_bytes = 0;
     for (uint32_t index = 0; index < child_count; ++index) {
         auto *button = lv_obj_get_child(items, index);
@@ -370,21 +407,46 @@ void maintain_launcher_snapshot(lv_timer_t *)
         const auto tile_width = lv_obj_get_width(button) + 2 * extension;
         const auto tile_height = lv_obj_get_height(button) + 2 * extension;
         if (tile_width <= 0 || tile_height <= 0) return;
-        const size_t bytes = size_t(tile_width) * tile_height * 4;
-        if (bytes > budget - total_bytes) {
+        const auto stride = lv_draw_buf_width_to_stride(tile_width, format);
+        const size_t bytes = size_t(stride) * tile_height;
+        const auto rgba_stride = lv_draw_buf_width_to_stride(tile_width, LV_COLOR_FORMAT_ARGB8888);
+        const size_t temporary = solid ? size_t(rgba_stride) * tile_height : 0;
+        if (bytes + std::max(scratch_bytes, temporary) > budget - total_bytes) {
             launcher_snapshot.attempted = true;
             return;
         }
-
+        if (temporary > scratch_bytes) {
+            scratch.reset();
+            scratch.reset(static_cast<uint8_t *>(
+                heap_caps_aligned_alloc(64, temporary, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT)));
+            if (!scratch) {
+                launcher_snapshot.attempted = true;
+                return;
+            }
+            scratch_bytes = temporary;
+        }
         auto &tile = tiles.emplace_back();
         tile.pixels.reset(static_cast<uint8_t *>(
             heap_caps_aligned_alloc(64, bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT)));
+        lv_draw_buf_t rgba{};
         if (!tile.pixels ||
-                lv_draw_buf_init(&tile.buffer, tile_width, tile_height, LV_COLOR_FORMAT_ARGB8888,
-                                 tile_width * 4, tile.pixels.get(), bytes) != LV_RESULT_OK ||
-                lv_snapshot_take_to_draw_buf(button, LV_COLOR_FORMAT_ARGB8888, &tile.buffer) != LV_RESULT_OK) {
+                lv_draw_buf_init(&tile.buffer, tile_width, tile_height, format, stride, tile.pixels.get(), bytes) != LV_RESULT_OK ||
+                (solid && lv_draw_buf_init(&rgba, tile_width, tile_height, LV_COLOR_FORMAT_ARGB8888,
+                                           rgba_stride, scratch.get(), scratch_bytes) != LV_RESULT_OK) ||
+                lv_snapshot_take_to_draw_buf(button, LV_COLOR_FORMAT_ARGB8888, solid ? &rgba : &tile.buffer) != LV_RESULT_OK) {
             launcher_snapshot.attempted = true;
             return;
+        }
+        if (solid) {
+            for (int y = 0; y < tile_height; ++y) {
+                const auto *src = reinterpret_cast<const lv_color32_t *>(rgba.data + y * rgba.header.stride);
+                auto *dst = reinterpret_cast<uint16_t *>(tile.buffer.data + y * stride);
+                for (int x = 0; x < tile_width; ++x) {
+                    const auto &p = src[x];
+                    const auto color = lv_color_make(p.red, p.green, p.blue);
+                    dst[x] = lv_color_to_u16(p.alpha == 255 ? color : lv_color_mix(color, backdrop, p.alpha));
+                }
+            }
         }
         lv_area_t area;
         lv_obj_get_coords(button, &area);
@@ -778,7 +840,20 @@ bool board_start_launcher_profile(bool cached)
 boost::json::object board_launcher_profile_result()
 {
     if (launcher_sweep.timer) return {{"running",true}};
+    boost::json::array cells;
+    if (launcher_snapshot.items && launcher_pager) {
+        for (uint32_t i = 0; i < lv_obj_get_child_count(launcher_snapshot.items) && i < 32; ++i) {
+            auto *button = lv_obj_get_child(launcher_snapshot.items, i);
+            if (lv_obj_has_flag(button, LV_OBJ_FLAG_HIDDEN)) continue;
+            cells.push_back(boost::json::array{lv_obj_get_x(button), lv_obj_get_y(button),
+                                               lv_obj_get_width(button), lv_obj_get_height(button)});
+        }
+    }
     return {{"running",false},{"cached",launcher_sweep.cached},{"interrupted",launcher_sweep.interrupted},
+            {"grid_width",launcher_pager ? lv_obj_get_width(launcher_pager) : 0},
+            {"grid_height",launcher_pager ? lv_obj_get_height(launcher_pager) : 0},
+            {"scroll_x",launcher_pager ? lv_obj_get_scroll_x(launcher_pager) : 0},
+            {"cells",std::move(cells)},
             {"frames",launcher_sweep.frames},{"build_us",launcher_cache_build_us},
             {"cache_bytes",launcher_snapshot.bytes}};
 }

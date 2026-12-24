@@ -1,0 +1,172 @@
+{
+  "type": "viewTemplate",
+  "id": "launcher_app_button",
+  "node": {
+    "type": "button",
+    "bindings": {
+      "placement.x": "x",
+      "placement.y": "y",
+      "style.bgColor": "theme_fill",
+      "style.borderColor": "theme_edge",
+      "placement.width": "tile_w",
+      "placement.height": "tile_h",
+      "commonProps.hidden": "pinned"
+    },
+    "interactionRefs": [
+      "press.scale"
+    ],
+    "events": [
+      {
+        "type": "clicked",
+        "effects": [
+          {
+            "type": "emitAction",
+            "action": "super.launch.app",
+            "requireValidPress": true
+          }
+        ]
+      }
+    ],
+    "style": {
+      "bgColor": "#1B271F",
+      "borderColor": "#304036",
+      "borderWidth": 0,
+      "radius": 17,
+      "padding": 0
+    },
+    "placement": {
+      "mode": "absolute",
+      "width": 136,
+      "height": 82
+    },
+    "children": [
+      {
+        "type": "container",
+        "id": "icon_box",
+        "commonProps": {
+          "clickable": false
+        },
+        "layout": {
+          "type": "flex",
+          "mainAlign": "center",
+          "crossAlign": "center"
+        },
+        "placement": {
+          "width": 46,
+          "height": 46,
+          "mode": "absolute",
+          "x": 45,
+          "y": 5
+        },
+        "children": [
+          {
+            "type": "image",
+            "id": "icon_image",
+            "commonProps": {
+              "clickable": false,
+              "hidden": true
+            },
+            "bindings": {
+              "imageProps.src": "src",
+              "commonProps.hidden": "hidden",
+              "style.imageRecolor": "icon_ink"
+            },
+            "imageProps": {
+              "src": "",
+              "innerAlign": "contain"
+            },
+            "placement": {
+              "width": 43,
+              "height": 43
+            },
+            "style": {
+              "imageRecolor": "#D3F38C",
+              "imageRecolorOpacity": 255
+            }
+          },
+          {
+            "type": "label",
+            "id": "icon",
+            "commonProps": {
+              "clickable": false,
+              "hidden": true
+            },
+            "bindings": {
+              "labelProps.text": "text",
+              "commonProps.hidden": "hidden"
+            },
+            "labelProps": {
+              "text": ""
+            },
+            "styleRefs": [
+              "shell.launcherFallbackIcon"
+            ]
+          }
+        ],
+        "styleRefs": [
+          "shell.launcherIconTile"
+        ],
+        "style": {
+          "padding": 0,
+          "radius": 19,
+          "bgColor": "#1C2922",
+          "borderWidth": 0
+        },
+        "bindings": {
+          "placement.x": "icon_x",
+          "placement.y": "icon_y",
+          "placement.width": "icon_w",
+          "placement.height": "icon_h",
+          "style.bgColor": "icon_fill"
+        }
+      },
+      {
+        "type": "container",
+        "id": "title_box",
+        "commonProps": {
+          "clickable": false
+        },
+        "layout": {
+          "type": "flex",
+          "mainAlign": "center",
+          "crossAlign": "center"
+        },
+        "placement": {
+          "width": 136,
+          "height": 27,
+          "mode": "absolute",
+          "x": 0,
+          "y": 55
+        },
+        "children": [
+          {
+            "type": "label",
+            "id": "app_name",
+            "commonProps": {
+              "clickable": false
+            },
+            "bindings": {
+              "labelProps.text": "name",
+              "style.textColor": "theme_text"
+            },
+            "labelProps": {
+              "text": ""
+            },
+            "style": {
+              "fontSize": 17,
+              "textColor": "#F3F6ED"
+            },
+            "styleRefs": [
+              "shell.launcherAppLabel"
+            ]
+          }
+        ],
+        "bindings": {
+          "placement.x": "label_x",
+          "placement.y": "label_y",
+          "placement.width": "label_w"
+        }
+      }
+    ]
+  }
+}

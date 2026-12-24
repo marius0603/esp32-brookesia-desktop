@@ -1,4 +1,6 @@
 #include "device_modes.hpp"
+#include "desktop_layout.hpp"
+extern "C" bool brookesia_board_desktop_visible();
 #include "clock_utc.hpp"
 #include <atomic>
 #include <algorithm>
@@ -90,7 +92,7 @@ private:
                 {"reset_reason",static_cast<int>(esp_reset_reason())},{"uptime_ms",uptime_ms},
                 {"clock_unix",std::time(nullptr)},{"clock_restored_from_rtc",board_clock::restored_from_rtc()},
                 {"clock_rtc_current",board_clock::rtc_current()},{"app_background_follows_theme",true},
-{"desktop_theme_index",brookesia_board_desktop_theme()},{"desktop_theme_saved_index",desktop_theme.load()},{"desktop_theme_applied",desktop_theme_applied.load()},{"cyber_theme_available",brookesia_board_cyber_available()},
+{"desktop_theme_index",brookesia_board_desktop_theme()},{"desktop_theme_saved_index",desktop_theme.load()},{"desktop_theme_applied",desktop_theme_applied.load()},{"desktop_theme_count",desktop_layout::count},
                 {"deep_sleep",board_deep_sleep_state()},{"auto_sleep_enabled",automatic.load()},{"timeout_seconds",IDLE_SECONDS},
                 {"auto_deep_sleep_minutes",deep_minutes.load()},{"auto_deep_sleep_audio_busy",local_audio::busy()},
                 {"auto_deep_sleep_remaining_seconds",idle_deep_sleep::remaining(now_ms(),deep_activity_ms.load(),deep_minutes.load()*60)},
@@ -177,12 +179,12 @@ private:
             }
             if(layers.size()<32 && lv_obj_check_type(object,&lv_dropdown_class)){
                 const auto count=lv_dropdown_get_option_count(object);
-                if(count==4 || count==6 || count==24 || count==60){
+                if(count==4 || count==desktop_layout::count || count==24 || count==60){
                     const auto font=lv_obj_get_style_text_font(object,LV_PART_MAIN);
                     auto *list=lv_dropdown_get_list(object);const auto popup=lv_obj_get_style_text_font(list,LV_PART_MAIN);
                     const auto selected=lv_obj_get_style_text_font(list,LV_PART_SELECTED);
                     char text[24]{};lv_dropdown_get_selected_str(object,text,sizeof(text));
-                    layers.push_back(boost::json::object{{"kind",count==6?"desktop_theme_picker":count==4?"sleep_picker":"time_picker"},{"options",count},{"selected",lv_dropdown_get_selected(object)},
+                    layers.push_back(boost::json::object{{"kind",count==desktop_layout::count?"desktop_theme_picker":count==4?"sleep_picker":"time_picker"},{"options",count},{"selected",lv_dropdown_get_selected(object)},
                         {"x",area.x1},{"y",area.y1},{"width",w},{"height",h},
                         {"open",lv_dropdown_is_open(object)},{"list_y",lv_obj_get_y(list)},
                         {"list_height",lv_obj_get_height(list)},{"row_height",popup?popup->line_height+lv_obj_get_style_text_line_space(list,LV_PART_MAIN):0},
@@ -197,7 +199,20 @@ private:
                 }
             }
             const bool weather_card = (w == 428 && (h == 167 || h == 163)) || (w == 60 && h == 104);
-            if(layers.size()<32 && effective>0 && bg>0 && (kind[0]!='s' || color==0x020913 || color==0xffce65 || weather_card || (w>=400 && (h>=400 || h==40)))){
+            const bool controls_card = (w == 434 && h == 143) || (w == 212 && h == 63);
+            if (layers.size()<26 && effective>0 && brookesia_board_desktop_visible() &&
+                    (w==480 || w==214) && lv_obj_check_type(object,&lv_image_class)) {
+                layers.push_back(boost::json::object{{"kind","home_art"},{"width",w},{"height",h},
+                    {"ready",lv_image_get_src(object)!=nullptr}});
+            }
+            if (layers.size()<26 && effective>0 && brookesia_board_desktop_visible() &&
+                    area.x1>=0 && area.x2<480 && area.y1>=40 && area.y2<480 &&
+                    lv_obj_check_type(object,&lv_label_class)) {
+                layers.push_back(boost::json::object{{"kind","home_label"},{"text",lv_label_get_text(object)},
+                    {"x",area.x1},{"y",area.y1},{"width",w},{"height",h},
+                    {"font_height",lv_obj_get_style_text_font(object,LV_PART_MAIN)->line_height}});
+            }
+            if(layers.size()<32 && effective>0 && bg>0 && (kind[0]!='s' || color==0x020913 || color==0xffce65 || weather_card || controls_card || (w>=400 && (h>=400 || h==40)))){
                 layers.push_back(boost::json::object{{"kind",kind},{"order",order},{"x",area.x1},{"y",area.y1},{"width",w},{"height",h},
                     {"opacity",opacity},{"effective_opacity",effective},{"background_opacity",bg},{"rgb",color}});
             }
@@ -208,7 +223,7 @@ private:
     }
     std::vector<FunctionSchema> get_function_schemas() override {
         return {{"GetSpeakerVolume","Read actual codec volume, mute and DAC register",{},true,std::nullopt,FunctionReturnSchema{FunctionValueType::Object,"Speaker volume diagnostics"}},
-{"SetDesktopTheme","Select desktop theme",{{"Index","0 Q, 1 cyberpunk, 2 moss, 3 navy, 4 violet, 5 brown",FunctionValueType::Number}}},
+{"SetDesktopTheme","Select desktop layout",{{"Index","0 Jade Clock, 1 Coastal Sunrise, 2 Amber Cards",FunctionValueType::Number}}},
                 {"ProfileRefresh","Measure native full-screen refresh",{{"Force","Force one whole-screen redraw",FunctionValueType::Boolean}},true,std::nullopt,FunctionReturnSchema{FunctionValueType::Object,"Refresh timing"}},
                 {"ProfileLauncher","Start a controlled desktop page sweep",{{"Cached","Draw cached launcher tiles",FunctionValueType::Boolean}}},
                 {"GetLauncherProfile","Read the last controlled desktop page sweep",{},true,std::nullopt,FunctionReturnSchema{FunctionValueType::Object,"Frame timing"}},
@@ -237,7 +252,7 @@ private:
         return {{"GetSpeakerVolume",[this](FunctionParameterMap &&)->FunctionResult{return speaker_volume();}},
 {"SetDesktopTheme",[](FunctionParameterMap &&p)->FunctionResult{
                     const double value=std::get<double>(p.at("Index"));
-                    if(!std::isfinite(value) || value<0 || value>5 || std::floor(value)!=value ||
+                    if(!std::isfinite(value) || value<0 || value>=desktop_layout::count || std::floor(value)!=value ||
                             !brookesia_board_set_desktop_theme(int(value))) {
                         return {.success=false,.error_message="Theme unavailable or resources missing"};
                     }
@@ -347,28 +362,14 @@ extern "C" bool brookesia_board_lock_touch()
     return true;
 }
 
-static bool desktop_theme_available(int index)
-{
-    if (index == 0) return true;
-    if (index == 1) return brookesia_board_cyber_available();
-    if (index < 2 || index > 5) return false;
-    static std::atomic<bool> resources_ready{false};
-    if (!resources_ready) {
-        const auto marker = service::helper::Storage::fs_stat("/littlefs/system/super/shell/images/square-controls.png");
-        resources_ready = marker && marker->exists && marker->size > 0;
-    }
-    return resources_ready;
-}
-
 extern "C" int brookesia_board_desktop_theme()
 {
-    const int selected = desktop_theme.load();
-    return desktop_theme_available(selected) ? selected : 0;
+    return desktop_theme.load();
 }
 
 extern "C" bool brookesia_board_set_desktop_theme(int index)
 {
-    if (!preferences_loaded || !desktop_theme_available(index)) return false;
+    if (!preferences_loaded || !desktop_layout::valid(index)) return false;
     desktop_theme=index;dirty=true;
     return true;
 }
@@ -483,7 +484,14 @@ void device_modes_poll(){
     if(!preferences_loaded){
         nvs_handle_t h;uint8_t a=1,d=0;int32_t resume=75;
         if(nvs_open("DeviceModes",NVS_READONLY,&h)==ESP_OK){
-uint8_t theme=0;nvs_get_u8(h,"desktop_theme",&theme);desktop_theme=theme<=5?theme:0;
+            uint8_t theme=0;
+            if(nvs_get_u8(h,"home_layout",&theme)!=ESP_OK){
+                uint8_t previous=2;
+                nvs_get_u8(h,"desktop_theme",&previous);
+                theme=desktop_layout::migrate(previous);
+                dirty=true;
+            }
+            desktop_theme=desktop_layout::valid(theme)?theme:0;
             uint8_t off=0;nvs_get_u8(h,"offline_voice",&off);offline_enabled=off!=0;
             uint16_t minutes=0;nvs_get_u16(h,"deep_min",&minutes);deep_minutes=idle_deep_sleep::index(minutes)>=0?minutes:0;
             nvs_get_u8(h,"auto_sleep",&a);nvs_get_u8(h,"dnd",&d);nvs_get_i32(h,"resume_volume",&resume);
@@ -535,7 +543,7 @@ uint8_t theme=0;nvs_get_u8(h,"desktop_theme",&theme);desktop_theme=theme<=5?them
     if(dirty.exchange(false)){
         nvs_handle_t h;bool saved=false;
         if(nvs_open("DeviceModes",NVS_READWRITE,&h)==ESP_OK){
-            saved=nvs_set_u8(h,"desktop_theme",desktop_theme.load())==ESP_OK && nvs_set_u8(h,"offline_voice",offline_enabled?1:0)==ESP_OK && nvs_set_u8(h,"auto_sleep",automatic?1:0)==ESP_OK && nvs_set_u8(h,"dnd",manual_dnd?1:0)==ESP_OK && nvs_set_i32(h,"resume_volume",desired_volume.load())==ESP_OK && nvs_set_u8(h,"quiet_on",quiet_enabled?1:0)==ESP_OK && nvs_set_i32(h,"quiet_start",quiet_start.load())==ESP_OK && nvs_set_i32(h,"quiet_end",quiet_end.load())==ESP_OK && nvs_set_u16(h,"deep_min",deep_minutes.load())==ESP_OK && nvs_commit(h)==ESP_OK;
+            saved=nvs_set_u8(h,"home_layout",desktop_theme.load())==ESP_OK && nvs_set_u8(h,"offline_voice",offline_enabled?1:0)==ESP_OK && nvs_set_u8(h,"auto_sleep",automatic?1:0)==ESP_OK && nvs_set_u8(h,"dnd",manual_dnd?1:0)==ESP_OK && nvs_set_i32(h,"resume_volume",desired_volume.load())==ESP_OK && nvs_set_u8(h,"quiet_on",quiet_enabled?1:0)==ESP_OK && nvs_set_i32(h,"quiet_start",quiet_start.load())==ESP_OK && nvs_set_i32(h,"quiet_end",quiet_end.load())==ESP_OK && nvs_set_u16(h,"deep_min",deep_minutes.load())==ESP_OK && nvs_commit(h)==ESP_OK;
             nvs_close(h);
         }
         if(!saved)dirty=true;

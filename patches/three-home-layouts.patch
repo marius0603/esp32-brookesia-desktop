@@ -1,0 +1,425 @@
+diff --git a/app/brookesia_app_settings/src/app/lifecycle.ipp b/app/brookesia_app_settings/src/app/lifecycle.ipp
+--- a/app/brookesia_app_settings/src/app/lifecycle.ipp
++++ b/app/brookesia_app_settings/src/app/lifecycle.ipp
+@@ -736,7 +736,7 @@
+     });
+     subscriptions.push_back({.action="settings.display.desktop_theme",.handler=[this](const gui::Event &event){
+         auto selected=event.get_int64("selectedIndex");
+-        if(context_ && selected && *selected>=0 && *selected<=5 && brookesia_board_set_desktop_theme){
++        if(context_ && selected && *selected>=0 && *selected<3 && brookesia_board_set_desktop_theme){
+             if (!brookesia_board_set_desktop_theme(int(*selected))) {
+                 BROOKESIA_LOGW("Desktop theme unavailable; install its SD resources and restart");
+             }
+diff --git a/app/brookesia_app_settings/src/screen/common.ipp b/app/brookesia_app_settings/src/screen/common.ipp
+--- a/app/brookesia_app_settings/src/screen/common.ipp
++++ b/app/brookesia_app_settings/src/screen/common.ipp
+@@ -7,14 +7,33 @@
+ void SettingsApp::refresh_controls_palette(system::core::AppContext &context)
+ {
+     if (!impl_->square_controls_ui) return;
+-    constexpr std::array<std::string_view, 6> palettes = {
+-        "controls.palettes.classic", "controls.palettes.cyber", "controls.palettes.moss",
+-        "controls.palettes.ocean", "controls.palettes.violet", "controls.palettes.brown",
++    constexpr std::array<std::string_view, 3> palettes = {
++        "controls.palettes.jade", "controls.palettes.coast", "controls.palettes.amber",
+     };
+-    const int selected = brookesia_board_desktop_theme ? brookesia_board_desktop_theme() : 2;
+-    const int index = selected >= 0 && selected < static_cast<int>(palettes.size()) ? selected : 2;
++    const int selected = brookesia_board_desktop_theme ? brookesia_board_desktop_theme() : 0;
++    const int index = selected >= 0 && selected < static_cast<int>(palettes.size()) ? selected : 0;
+     if (impl_->controls_palette_index == index) return;
+     if (auto result = context.gui().set_document_palette(palettes[index]); result) {
++        // Keep the slider hit boxes wide. Group the two shortcut rows differently
++        // in each layout without changing the controls or their actions.
++        std::vector<gui::BindingValueUpdate> updates;
++        const std::string page = "/settings_home/page/";
++        const int quick_y = index == 1 ? 230 : 80;
++        const int list_y = index == 1 ? 94 : index == 2 ? 326 : 341;
++        add_binding_update(updates, page+"main_list", "home_y", std::to_string(list_y));
++        add_binding_update(updates, page+"quick_controls", "home_y", std::to_string(quick_y));
++        add_binding_update(updates, page+"quick_controls/quiet", "home_fill",
++                           index == 2 ? "#184749" : "${color.surface.base}");
++        add_binding_update(updates, page+"quick_controls/lock", "home_fill",
++                           index == 2 ? "#663419" : "${color.surface.muted}");
++        add_binding_update(updates, page+"section", "home_hidden", index == 0 ? "false" : "true");
++        add_binding_update(updates, page+"section_rule", "home_hidden", index == 0 ? "false" : "true");
++        for (const char *id : {"wifi", "bluetooth", "display", "sound", "more", "about"}) {
++            add_binding_update(updates, page+"main_list/"+id, "home_radius", index == 1 ? "25" : index == 2 ? "10" : "17");
++        }
++        if (auto layout = context.gui().set_binding_values(updates); !layout) {
++            BROOKESIA_LOGW("Control layout update failed: %1%", layout.error());
++        }
+         impl_->controls_palette_index = index;
+     } else {
+         BROOKESIA_LOGW("Could not apply Controls palette: %1%", result.error());
+diff --git a/gui/brookesia_gui_interface/src/runtime_style.cpp b/gui/brookesia_gui_interface/src/runtime_style.cpp
+--- a/gui/brookesia_gui_interface/src/runtime_style.cpp
++++ b/gui/brookesia_gui_interface/src/runtime_style.cpp
+@@ -268,7 +268,8 @@
+     auto style_set = compose_style_set(tree, node);
+     if (tree.use_app_palette) {
+         // Existing apps use both color tokens and literal values from the
+-        // original moss palette. Tint only known background roles.
++        // original moss palette. Map known Files and Child Mode surfaces,
++        // outlines and ink without changing custom artwork or warning colors.
+         auto &style = style_set.style;
+         const auto color = style.bg_color();
+         if (node.type == NodeType::Screen || color == "#101714") {
+@@ -278,8 +279,27 @@
+             }
+         } else if (color == "#1B271F" || color == "#1b271f") {
+             style.set_bg_color(tree.color_overrides.at("surface.base"));
+-        } else if (color == "#1D2922" || color == "#1d2922") {
++        } else if (color == "#1D2922" || color == "#1d2922" || color == "#16221A") {
+             style.set_bg_color(tree.color_overrides.at("surface.muted"));
++        } else if (color == "#273721") {
++            style.set_bg_color(tree.color_overrides.at("primary.soft"));
++        } else if (color == "#D5F588") {
++            style.set_bg_color(tree.color_overrides.at("primary.fill"));
++        }
++        if (style.border_color() == "#304036") {
++            style.set_border_color(tree.color_overrides.at("border.default"));
++        }
++        if (style.text_color() == "#F3F6ED") {
++            style.set_text_color(tree.color_overrides.at("text.default"));
++        } else if (style.text_color() == "#A7B2A9") {
++            style.set_text_color(tree.color_overrides.at("text.muted"));
++        } else if (style.text_color() == "#D5F588") {
++            style.set_text_color(tree.color_overrides.at("primary.fill"));
++        } else if (style.text_color() == "#172411") {
++            style.set_text_color(tree.color_overrides.at("primary.on"));
++        }
++        if (style.image_recolor() == "#D5F588") {
++            style.set_image_recolor(tree.color_overrides.at("primary.fill"));
+         }
+     }
+     resolve_style_set_color_fields(tree, style_set);
+diff --git a/system/brookesia_system_core/include/brookesia/system_core/square_desktop_palette.hpp b/system/brookesia_system_core/include/brookesia/system_core/square_desktop_palette.hpp
+--- a/system/brookesia_system_core/include/brookesia/system_core/square_desktop_palette.hpp
++++ b/system/brookesia_system_core/include/brookesia/system_core/square_desktop_palette.hpp
+@@ -18,14 +18,11 @@
+ 
+ inline const SquareDesktopPalette &square_desktop_palette(int selected)
+ {
+-    static constexpr std::array<SquareDesktopPalette, 6> palettes = {{
+-        {"#FFF1DF", "#FFF9EF", "#E5CAAF", "#F9E9D7", "#F9E9D7", "#785B4D", "#9F493B", "#604236"},
+-        {"#0A1421", "#111D2D", "#2D4E66", "#132A3C", "#0D1725", "#AFCCD8", "#65EDFF", "#EDF5FF"},
+-        {"#101714", "#1B271F", "#304036", "#273721", "#1D2922", "#A7B2A9", "#D5F588"},
+-        {"#0D1521", "#17293D", "#2B4560", "#203B53", "#1A2D43", "#A5B9CB", "#A3E6F3"},
+-        {"#191321", "#2B203A", "#48375A", "#372649", "#31233F", "#BDAECB", "#DAC4FA"},
+-        {"#201611", "#33241A", "#573C2D", "#492E1D", "#38261A", "#C7B2A5", "#F2CD92"},
++    static constexpr std::array<SquareDesktopPalette, 3> palettes = {{
++        {"#101714", "#1C2922", "#304538", "#24372A", "#223429", "#B3C2B9", "#D3F38C", "#F3F6E8"},
++        {"#071626", "#142E48", "#275171", "#1E4561", "#193B56", "#C1D9EE", "#A2E3FF", "#F5FBFF"},
++        {"#1A1411", "#30241D", "#583B2C", "#573923", "#473022", "#D6BDA8", "#FFBC77", "#FFF5E3"},
+     }};
+-    return palettes[std::clamp(selected, 0, 5)];
++    return palettes[std::clamp(selected, 0, 2)];
+ }
+ }
+diff --git a/system/brookesia_system_core/src/system/gui.cpp b/system/brookesia_system_core/src/system/gui.cpp
+--- a/system/brookesia_system_core/src/system/gui.cpp
++++ b/system/brookesia_system_core/src/system/gui.cpp
+@@ -579,14 +579,7 @@
+                 id != "local.gravitymaze" && id != "local.lightlearning" && id != "local.virtualpet") {
+             const int selected = brookesia_board_desktop_theme();
+             const bool weather = id == "local.weather";
+-            // Legacy app screens still contain fixed light labels and graphics.
+-            // Use a warm dark rendition for those screens in the classic theme.
+-            const bool legacy_classic = selected == 0 && !weather && id != "brookesia.general.app_store";
+-            static constexpr SquareDesktopPalette classic_legacy = {
+-                "#362820", "#4A372D", "#685140", "#563A2B", "#46332A", "#DCBFA9", "#F5C8A4", "#FFF1DF"
+-            };
+-            const auto &palette = legacy_classic ? classic_legacy : square_desktop_palette(selected);
+-            const bool light_classic = selected == 0 && !legacy_classic;
++            const auto &palette = square_desktop_palette(selected);
+             const std::string card = weather ? weather_surface(palette, 45) : palette.tile;
+             const std::string raised = weather ? weather_surface(palette, 70) : palette.controls;
+             const std::string edge = weather ? weather_surface(palette, 140) : palette.edge;
+@@ -600,7 +593,7 @@
+                 {"text.default", palette.text}, {"text.muted", palette.muted},
+                 {"text.subtle", palette.muted}, {"primary.fill", palette.accent},
+                 {"primary.hover", palette.accent}, {"primary.soft", palette.weather},
+-                {"primary.on", light_classic ? "#FFFFFF" : palette.background},
++                {"primary.on", palette.background},
+             });
+             if (!applied) {
+                 BROOKESIA_LOGW("Failed to apply desktop palette to app: %1%", applied.error());
+diff --git a/system/brookesia_system_super/src/shell_app_launcher.cpp b/system/brookesia_system_super/src/shell_app_launcher.cpp
+--- a/system/brookesia_system_super/src/shell_app_launcher.cpp
++++ b/system/brookesia_system_super/src/shell_app_launcher.cpp
+@@ -43,6 +43,22 @@
+ inline constexpr int32_t LAUNCHER_ITEM_WIDTH = 112;
+ inline constexpr int32_t LAUNCHER_ITEM_HEIGHT = 112;
+ inline constexpr int32_t LAUNCHER_ITEM_GAP = 18;
++struct HomeGrid {
++    int columns, rows, width, height, top;
++    constexpr int page_width() const { return (width + 8) * columns - 8; }
++    constexpr int page_height() const { return (height + 8) * rows - 8; }
++};
++constexpr std::array<HomeGrid, 3> home_grids{{
++    {3, 3, 140, 82, 136}, {4, 2, 104, 106, 174}, {3, 2, 140, 74, 193}
++}};
++constexpr std::array<std::string_view, 9> first_page = {
++    "local.aquarium", "local.audiobook", "local.virtualpet", "brookesia.general.app_store",
++    "brookesia.general.files", "local.childmode", "local.lightlearning", "local.radio", "local.voiceassistant"
++};
++int home_priority(const core::AppInfo &app)
++{
++    return std::find(first_page.begin(), first_page.end(), app.manifest.id) - first_page.begin();
++}
+ using SteadyClock = std::chrono::steady_clock;
+ using SteadyTimePoint = SteadyClock::time_point;
+ 
+@@ -193,8 +209,13 @@
+             continue;
+         }
+         visible_apps.push_back(app);
+-        launcher_order_.push_back(app.app_id);
+-    }
++    }
++    if (square_layout) {
++        std::stable_sort(visible_apps.begin(), visible_apps.end(), [](const auto &a, const auto &b) {
++            return home_priority(a) < home_priority(b);
++        });
++    }
++    for (const auto &app : visible_apps) launcher_order_.push_back(app.app_id);
+ 
+     const auto environment = owner_.get_environment();
+     const auto density = std::max(environment.density, 0.001F);
+@@ -317,6 +338,8 @@
+     if (square_layout) {
+         for (const auto &[action, package_id] : {
+                  std::pair{"super.square.controls", "brookesia.general.settings"},
++                 std::pair{"super.square.aquarium", "local.aquarium"},
++                 std::pair{"super.square.audiobook", "local.audiobook"},
+                  std::pair{"super.square.weather", "local.weather"}}) {
+             auto connection = context.gui().subscribe_action(action, [this, package_id](const gui::Event &) {
+                 if (!foreground_is_shell_ || launcher_swipe_.dragging() || launch_overlay_active_) {
+@@ -351,7 +374,7 @@
+ }
+ 
+ 
+-std::string ShellApp::launcher_icon_source(const core::AppManifest &manifest, int theme)
++std::string ShellApp::launcher_icon_source(const core::AppManifest &manifest, int /*theme*/)
+ {
+     constexpr std::array<std::string_view, 15> square_icons = {
+         "brookesia.general.app_store", "brookesia.general.files", "brookesia.general.settings",
+@@ -359,10 +382,10 @@
+         "local.gravitymaze", "local.lightlearning", "local.navigation", "local.nurserysongs",
+         "local.radio", "local.virtualpet", "local.voiceassistant", "local.weather",
+     };
+-    if (theme >= 2 && std::find(square_icons.begin(), square_icons.end(), manifest.id) != square_icons.end()) {
++    if (std::find(square_icons.begin(), square_icons.end(), manifest.id) != square_icons.end()) {
+         return "square." + manifest.id;
+     }
+-    return theme == 1 ? "cyber." + manifest.id : core::resolve_app_icon_resource_id(manifest);
++    return core::resolve_app_icon_resource_id(manifest);
+ }
+ 
+ void ShellApp::refresh_desktop_theme(bool force)
+@@ -372,19 +395,65 @@
+     if (!force && selected == desktop_theme_applied_) return;
+ 
+     constexpr auto header = "/launcher/content/square_header";
+-    const bool square_layout = context_->gui().get_view_frame(header).has_value();
++    const auto frame = context_->gui().get_view_frame(header);
++    const bool square_layout = frame.has_value();
++    // Keep the previous launcher usable until the new LittleFS bundle is installed.
++    const bool layouts = frame && frame->width == 480;
+     const auto &palette = core::square_desktop_palette(selected);
+     std::vector<gui::BindingValueUpdate> updates;
+-    for (const auto &item : launcher_instance_to_app_) {
+-        const auto app_id = item.second;
++    const auto &grid = home_grids.at(selected);
++    const auto number = [&](const std::string &path, const char *key, int value) {
++        add_binding_update(updates, path, key, std::to_string(value));
++    };
++    const bool coast = selected == 1, amber = selected == 2;
++    const size_t page_size = grid.columns * grid.rows;
++    size_t position = 0;
++    bool fish = false, books = false;
++    for (const auto app_id : launcher_order_) {
+         const auto app = owner_.get_app(app_id);
+         if (!app) continue;
+         const auto path = make_launcher_item_path(app_id);
+         if (core::has_app_icon_image(app->manifest)) {
+             add_binding_update(updates, path + "/" + SUPER_LAUNCHER_IMAGE_ICON_ID,
+-                               "src", launcher_icon_source(app->manifest, selected));
+-        }
+-        if (square_layout) {
++                               "src", layouts && app->manifest.id == "local.aquarium" ?
++                               "square.local.aquarium" : launcher_icon_source(app->manifest, selected));
++        }
++        if (layouts) {
++            const auto &id = app->manifest.id;
++            fish |= id == "local.aquarium";
++            books |= id == "local.audiobook";
++            // Pinned destinations are launched by the header, never counted twice.
++            const bool pinned = amber && (id == "local.aquarium" || id == "local.audiobook" || id == "local.weather");
++            add_binding_update(updates, path, "pinned", pinned ? "true" : "false");
++            if (pinned) continue;
++            const int col = position % grid.columns;
++            const int row = position % page_size / grid.columns;
++            const auto icon = path + "/icon_box";
++            const auto title = path + "/title_box";
++            const int icon_width = coast ? 66 : 46;
++            const int y = coast ? 3 : amber ? 1 : 5;
++            number(path, "x", position / page_size * grid.page_width() + col * (grid.width + 8));
++            number(path, "y", row * (grid.height + 8));
++            number(path, "tile_w", grid.width);
++            number(path, "tile_h", grid.height);
++            number(icon, "icon_x", (grid.width - icon_width) / 2);
++            number(icon, "icon_y", y);
++            number(icon, "icon_w", icon_width);
++            number(icon, "icon_h", icon_width);
++            number(title, "label_y", coast ? 74 : amber ? 46 : 52);
++            number(title, "label_w", grid.width);
++            constexpr const char *coast_fill[] = {"#1D4568","#164854","#40343B","#343E69"};
++            constexpr const char *coast_ink[] = {"#BCE7FF","#A1F0EB","#FFD7AC","#DBD8FF"};
++            constexpr const char *jade_ink[] = {"#D3F38C","#ACE6BE","#FAE3AA"};
++            add_binding_update(updates, path, "theme_fill", coast ? palette.background : palette.tile);
++            add_binding_update(updates, icon, "icon_fill", coast ? coast_fill[position % 4] : palette.tile);
++            if (core::has_app_icon_image(app->manifest)) {
++                add_binding_update(updates, icon + "/icon_image", "icon_ink",
++                                   coast ? coast_ink[position % 4] : amber ? palette.accent : jade_ink[col]);
++            }
++            add_binding_update(updates, title + "/app_name", "theme_text", palette.text);
++            ++position;
++        } else if (square_layout) {
+             add_binding_update(updates, path, "theme_fill", palette.tile);
+             add_binding_update(updates, path, "theme_edge", palette.edge);
+             add_binding_update(updates, path + "/" + SUPER_LAUNCHER_LABEL_ID, "theme_text", palette.text);
+@@ -393,7 +462,28 @@
+                                "theme_text", selected == 1 ? "#edf5ff" : "#664c40");
+         }
+     }
+-    if (square_layout) {
++    if (layouts) {
++        const std::string head = header;
++        const size_t pages = std::max<size_t>(1, (position + page_size - 1) / page_size);
++        number(SUPER_LAUNCHER_GRID_STAGE_PATH, "grid_x", (480 - grid.page_width()) / 2);
++        number(SUPER_LAUNCHER_GRID_STAGE_PATH, "grid_y", grid.top);
++        number(SUPER_LAUNCHER_GRID_STAGE_PATH, "grid_width", grid.page_width());
++        number(SUPER_LAUNCHER_GRID_STAGE_PATH, "grid_height", grid.page_height());
++        number(SUPER_LAUNCHER_ITEM_LAYER_PATH, "content_width", pages * grid.page_width());
++        for (auto *layer : {SUPER_LAUNCHER_ITEM_LAYER_PATH, SUPER_LAUNCHER_SLOT_GRID_PATH, SUPER_LAUNCHER_DRAG_LAYER_PATH}) {
++            number(layer, "content_height", grid.page_height());
++        }
++        add_binding_update(updates, "/launcher", "theme_fill", palette.background);
++        add_binding_update(updates, "/launcher/content", "theme_fill", palette.background);
++        add_binding_update(updates, head+"/jade", "hidden", selected == 0 ? "false" : "true");
++        add_binding_update(updates, head+"/coast", "hidden", coast ? "false" : "true");
++        add_binding_update(updates, head+"/amber", "hidden", amber ? "false" : "true");
++        add_binding_update(updates, head+"/amber/aquarium", "hidden", fish ? "false" : "true");
++        add_binding_update(updates, head+"/amber/audiobook", "hidden", books ? "false" : "true");
++        add_binding_update(updates, "/launcher/content/amber_controls", "hidden", amber ? "false" : "true");
++        number("/launcher/content/pages", "page_w", amber ? 236 : 480);
++        number("/launcher/content/pages", "page_y", amber ? 375 : 401);
++    } else if (square_layout) {
+         const std::string head = header;
+         add_binding_update(updates, "/launcher", "theme_fill", palette.background);
+         add_binding_update(updates, "/launcher/content", "theme_fill", palette.background);
+@@ -415,11 +505,12 @@
+         BROOKESIA_LOGW("Desktop theme update failed: %1%", result.error());
+         return;
+     }
+-    auto wallpaper = context_->gui().set_view_src("/background/cream_wallpaper",
+-                     selected == 1 ? "cyber.wallpaper" : "cream.wallpaper");
+-    if (!wallpaper) {
+-        BROOKESIA_LOGW("Desktop wallpaper update failed: %1%", wallpaper.error());
+-        return;
++    if (layouts) {
++        launcher_page_size_ = page_size;
++        launcher_page_width_ = grid.page_width();
++        launcher_pages_ = std::max<size_t>(1, (position + page_size - 1) / page_size);
++        launcher_swipe_ = {};
++        if (!force) set_launcher_page(0, false);
+     }
+     if (brookesia_board_square_status_colors) {
+         const auto color = [](const char *hex) { return uint32_t(std::strtoul(hex + 1, nullptr, 16)); };
+diff --git a/system/brookesia_system_super/src/shell_status.cpp b/system/brookesia_system_super/src/shell_status.cpp
+--- a/system/brookesia_system_super/src/shell_status.cpp
++++ b/system/brookesia_system_super/src/shell_status.cpp
+@@ -24,6 +24,7 @@
+ #include "private/utils.hpp"
+ 
+ extern "C" bool brookesia_board_screen_asleep() __attribute__((weak));
++extern "C" int brookesia_board_desktop_theme() __attribute__((weak));
+ 
+ #include <cmath>
+ #include "boost/json.hpp"
+@@ -274,9 +275,18 @@
+     const auto clock_text = make_clock_text(now);
+     auto result = context_->gui().set_binding_value(SUPER_STATUS_CLOCK_PATH, "clock_text", clock_text);
+     constexpr auto header = "/launcher/content/square_header";
+-    if (foreground_is_shell_ && launcher_populated_ && context_->gui().get_view_frame(header)) {
++    // The timer calls us before switching the visible header. Populate its
++    // bindings even when the user is still in the theme picker.
++    const int theme = brookesia_board_desktop_theme ? brookesia_board_desktop_theme() : 0;
++    if (launcher_populated_ && (foreground_is_shell_ || theme != desktop_theme_applied_)) {
++        const auto frame = context_->gui().get_view_frame(header);
++        if (!frame) return;
++        const bool layouts = frame->width == 480;
++        std::string path = header;
++        if (layouts) path += theme == 1 ? "/coast" : theme == 2 ? "/amber" : "/jade";
+         std::string city = "天气";
+         std::string temperature = "--";
++        std::string condition = "--";
+         const auto state = service::helper::Storage::fs_read_text("/littlefs/weather-state.json", 500);
+         if (state) {
+             boost::system::error_code error;
+@@ -293,6 +303,32 @@
+                         city.assign(text->as_string().data(), text->as_string().size());
+                     }
+                 }
++                if (layouts && theme == 1 && temperature != "--") {
++                    // The compact weather app may not publish a background scene.
++                    // Only parse its full forecast on a new observation, never every second.
++                    static std::string previous, summary;
++                    const auto *received = object.if_contains("received_at");
++                    const std::string key = city + (received ? boost::json::serialize(*received) : temperature);
++                    if (key != previous) {
++                        previous = key;
++                        summary = "--";
++                        auto cache = service::helper::Storage::fs_read_text(city == "青岛" ?
++                                     "/littlefs/weather-cache-qingdao.json" : "/littlefs/weather-cache.json", 500);
++                        if (cache) {
++                            auto forecast = boost::json::parse(*cache, error);
++                            const auto child = [](const boost::json::value *v, const char *name) {
++                                return v && v->is_object() ? v->as_object().if_contains(name) : nullptr;
++                            };
++                            const auto *code = child(child(child(&forecast, "data"), "current"), "weather_code");
++                            if (!error && code && code->is_number()) {
++                                const auto c = code->to_number<int>();
++                                summary = c == 0 ? "晴" : c < 3 ? "多云" : c == 3 ? "阴" : c <= 48 ? "雾" :
++                                          c >= 95 ? "雷雨" : (c >= 71 && c <= 77) || c >= 85 ? "雪" : "雨";
++                            }
++                        }
++                    }
++                    condition = summary;
++                }
+             }
+         }
+         std::tm local{};
+@@ -305,12 +341,14 @@
+         const auto date = now < EarliestClockTime ? "等待校时" :
+                           std::to_string(local.tm_mon + 1) + "月" +
+                           std::to_string(local.tm_mday) + "日  周" + weekdays[local.tm_wday];
+-        (void)context_->gui().set_binding_values({
+-            {"/launcher/content/square_header/time", "text", clock_text},
+-            {"/launcher/content/square_header/date", "text", date},
+-            {"/launcher/content/square_header/weather/temperature", "text", temperature},
+-            {"/launcher/content/square_header/weather/city", "text", city}
+-        });
++        std::vector<gui::BindingValueUpdate> updates{
++            {path+"/time", "text", clock_text}, {path+"/date", "text", date},
++            {path+"/weather/temperature", "text", temperature}, {path+"/weather/city", "text", city}
++        };
++        if (layouts && theme == 1) updates.push_back({path+"/weather/condition", "text", condition});
++        if (auto applied = context_->gui().set_binding_values(updates); !applied) {
++            BROOKESIA_LOGW("Home status failed: %1%", applied.error());
++        }
+     }
+     if (!result) {
+         BROOKESIA_LOGW("Failed to refresh Shell status clock: %1%", result.error());

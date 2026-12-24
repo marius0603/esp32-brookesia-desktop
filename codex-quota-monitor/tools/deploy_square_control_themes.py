@@ -15,6 +15,7 @@ ASSETS = ROOT / 'packages/resources/square-control-themes'
 APP_UI = ROOT / 'packages/resources/square-apps-ui'
 CONTROL_UI = ROOT / 'packages/resources/square-controls-center'
 STORE_UI = ROOT / 'packages/resources/square-app-store'
+HOME_UI = ROOT / 'packages/resources/square-home'
 FILES_APP = '/littlefs/apps/brookesia.general.files/res'
 STORE_APP = '/littlefs/apps/brookesia.general.app_store/res'
 FONT = ROOT / 'platform/super_s3_216/littlefs/system/fonts/desktop-theme-extra.ttf'
@@ -28,6 +29,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', default='COM5')
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--home-only', action='store_true', help='Upgrade a square s3.99 installation to three home layouts')
     mode.add_argument('--apps-ui-only', action='store_true', help='Stage enlarged desktop and Files resources only')
     mode.add_argument('--controls-ui-only', action='store_true', help='Stage the redesigned Controls resources only')
     mode.add_argument('--store-ui-only', action='store_true', help='Stage only App Store layout resources')
@@ -45,12 +47,21 @@ def main():
 
         current = call('DeviceModes', 'GetState')
         version = current['firmware_version']
-        if version not in ('0.8.3-s3.84', '0.8.3-s3.85', '0.8.3-s3.86', '0.8.3-s3.87', '0.8.3-s3.88', '0.8.3-s3.89', '0.8.3-s3.90', '0.8.3-s3.91', '0.8.3-s3.92', '0.8.3-s3.93', '0.8.3-s3.94', '0.8.3-s3.95', '0.8.3-s3.96', '0.8.3-s3.97', '0.8.3-s3.98', '0.8.3-s3.99') or current['screen_locked']:
+        # Only the reviewed square builds have compatible shell resources.
+        builds = {f'0.8.3-s3.{n}': n for n in range(84, 101)}
+        if version not in builds or current['screen_locked']:
             raise SystemExit('Start the supported firmware and unlock the screen before installing these resources')
-        app_ui = version in ('0.8.3-s3.86', '0.8.3-s3.87', '0.8.3-s3.88', '0.8.3-s3.89', '0.8.3-s3.90', '0.8.3-s3.91', '0.8.3-s3.92', '0.8.3-s3.93', '0.8.3-s3.94', '0.8.3-s3.95', '0.8.3-s3.96', '0.8.3-s3.97', '0.8.3-s3.98', '0.8.3-s3.99')
-        controls_ui = version in ('0.8.3-s3.88', '0.8.3-s3.89', '0.8.3-s3.90', '0.8.3-s3.91', '0.8.3-s3.92', '0.8.3-s3.93', '0.8.3-s3.94', '0.8.3-s3.95', '0.8.3-s3.96', '0.8.3-s3.97', '0.8.3-s3.98', '0.8.3-s3.99')
-        store_ui = version in ('0.8.3-s3.90', '0.8.3-s3.91', '0.8.3-s3.92', '0.8.3-s3.93', '0.8.3-s3.94', '0.8.3-s3.95', '0.8.3-s3.96', '0.8.3-s3.97', '0.8.3-s3.98', '0.8.3-s3.99')
-        full = not (args.apps_ui_only or args.controls_ui_only or args.store_ui_only)
+        build = builds[version]
+        app_ui = build >= 86
+        controls_ui = build >= 88
+        store_ui = build >= 90
+        full = not (args.apps_ui_only or args.controls_ui_only or args.store_ui_only or args.home_only)
+        layouts = version == '0.8.3-s3.100'
+        if args.home_only and not layouts:
+            raise SystemExit('Install the s3.100 firmware before its home resources')
+        if layouts and not args.store_ui_only:
+            if call('SystemCore', 'GetActiveApp').get('manifest', {}).get('id') not in (None, 'brookesia.system.super.shell'):
+                raise SystemExit('Return to the desktop before updating home resources')
         if args.apps_ui_only and not app_ui:
             raise SystemExit('The Files layout requires firmware s3.86')
         if args.controls_ui_only and not controls_ui:
@@ -96,7 +107,7 @@ def main():
                 group, relative = path.relative_to(APP_UI).as_posix().split('/', 1)
                 target = (SHELL if group == 'shell' else FILES_APP) + '/' + relative
                 files[target] = path
-            if version in ('0.8.3-s3.91', '0.8.3-s3.92', '0.8.3-s3.93', '0.8.3-s3.94', '0.8.3-s3.95', '0.8.3-s3.96', '0.8.3-s3.97', '0.8.3-s3.98', '0.8.3-s3.99'):
+            if build >= 91:
                 template = 'templates/launcher_app_button.json'
                 files[f'{SHELL}/{template}'] = ASSETS / 'shell' / template
 
@@ -119,6 +130,34 @@ def main():
                     raise SystemExit(f'App Store resource checksum mismatch: {name}')
                 files[f'{STORE_APP}/{name}'] = source
 
+        if layouts and not args.store_ui_only:
+            # Always publish the template, palette and launcher as a matched set.
+            # A partial update must never restore the six-option picker on s3.100.
+            hashes = json.loads((ROOT / 'tools/build-inputs.json').read_bytes())['sha256']
+            for path in [FONT, *sorted(p for p in HOME_UI.rglob('*') if p.is_file())]:
+                if hashlib.sha256(path.read_bytes()).hexdigest() != hashes[path.relative_to(ROOT).as_posix()]:
+                    raise SystemExit('Home resource checksum mismatch: ' + path.name)
+            files['/littlefs/system/fonts/' + FONT.name] = FONT
+            images = read_json(IMAGE_INDEX)
+            index = json.loads((HOME_UI / 'shell/images/square-images.json').read_bytes())['images']
+            images['images'] = [item for item in images['images'] if not item['id'].startswith('square.')] + index
+            for image in index:
+                path = HOME_UI / 'shell/images' / image['src']
+                if path.is_file():
+                    files[SHELL + '/images/' + path.name] = path
+                elif image['src'].startswith('home-'):
+                    raise SystemExit('Missing home artwork: ' + image['src'])
+            files[IMAGE_INDEX] = modified('home-image-index.json', images)
+            for group, target, name in [
+                ('control', CONTROLS, 'constants/controls-palettes.json'),
+                ('control', CONTROLS, 'screens/settings_home.json'),
+                ('control', CONTROLS, 'screens/display.json'),
+                ('shell', SHELL, 'templates/launcher_app_button.json'),
+                ('shell', SHELL, 'screens/app_launcher.json'),
+            ]:
+                doc = json.loads((HOME_UI / group / name).read_bytes())
+                files[target + '/' + name] = modified('home-' + Path(name).name, doc)
+
         capacity = storage('GetFileSystemCapacity', MountPoint='/littlefs')
         needed = sum(path.stat().st_size for path in files.values())
         if capacity['free_bytes'] < needed:
@@ -132,6 +171,7 @@ def main():
                 original = f'{stage}/original-{index}'
                 storage('FSCopyTree', From=target, To=original, Overwrite=False)
             originals.append((target, path, f'{stage}/{staged}', original))
+            print(f'Staged {index+1}/{len(files)}: {path.name}', flush=True)
 
         written = []
         verified = stage + '/verified'
