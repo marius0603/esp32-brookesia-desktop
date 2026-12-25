@@ -46,7 +46,14 @@ existing.app.on_pause();assert.equal(existing.bindings['/main/gate'],'false');
 assert.ok([...first.pinCalls,...existing.pinCalls].every(c=>c.timeout===15000));
 console.log('PASS: first setup, slow PIN verification, persistent wrong-PIN message, clock jump, pause lock');
 
-const limits=fixture(true);limits.enter('135790');for(let i=0;i<7;i++)limits.app.on_action('volume_plus');assert.equal(limits.text['/main/control/volume'],'音量上限 100%');limits.app.on_action('volume_plus');assert.equal(limits.text['/main/control/volume'],'音量上限 100%');for(let i=0;i<12;i++)limits.app.on_action('volume_minus');assert.equal(limits.text['/main/control/volume'],'音量上限 10%');
+assert.equal(nodes['/main/control/cap_caption'].labelProps.text,'音量上限');
+const limits=fixture(true);limits.enter('135790');
+for(let i=0;i<7;i++)limits.app.on_action('volume_plus');
+assert.equal(limits.text['/main/control/volume'],'100%');
+limits.app.on_action('volume_plus');
+assert.equal(limits.text['/main/control/volume'],'100%');
+for(let i=0;i<12;i++)limits.app.on_action('volume_minus');
+assert.equal(limits.text['/main/control/volume'],'10%');
 console.log('PASS: parent volume limit reaches 100 and remains within 10..100');
 
 const access=fixture(true);

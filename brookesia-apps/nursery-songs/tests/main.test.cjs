@@ -83,8 +83,9 @@ mounted=false;tracks=[];app.on_start();assert.match(texts['/main/player/status']
 assert(!calls.some(x=>x.n==='Play'));
 console.log('Nursery/lullaby collections, independent bookmarks, collection EOF and navigation passed. Nursery songs: isolated catalog, pagination, pause/resume, advance/loop, timer, SD bookmark, missing card passed');
 
-desktopTheme=1;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#101723'),'Dark desktop theme must reach the app background');
-desktopTheme=0;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#f4ebdd'),'Light desktop theme must reach the app background');
+desktopTheme=1;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#071626'),'Coast desktop theme must reach the app background');
+desktopTheme=0;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#101714'),'Jade desktop theme must reach the app background');
+desktopTheme=2;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#1A1411'),'Amber desktop theme must reach the player');
 
 mounted=true;tracks=[{path:'/sdcard/audiobooks/songs/fault-test.wav',title:'Fixture'}];
 stored.player='{"collection":"nursery","bookmarks":{"nursery":{"path":null,"position":-1}}}';

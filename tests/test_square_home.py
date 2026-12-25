@@ -67,7 +67,16 @@ class HomeLayouts(unittest.TestCase):
             src = HOME/'shell/images'/im['src']
             if not src.exists():
                 src = RES/'square-control-themes/shell/images'/im['src']
-            self.assertEqual(struct.unpack('>II',src.read_bytes()[16:24]), (im['width'], im['height']))
+            if src.suffix == '.bin':
+                data = src.read_bytes()
+                magic, color, flags, w, h, stride, reserved = struct.unpack('<BB5H', data[:12])
+                alpha = src.stem != 'home-coast'
+                self.assertEqual((magic, color, flags, reserved), (0x19, 0x14 if alpha else 0x12, 0, 0))
+                self.assertEqual((w, h, stride), (im['width'], im['height'], 2 * im['width']))
+                self.assertEqual(len(data), 12 + w*h*(3 if alpha else 2))
+                self.assertEqual(struct.unpack('>II', src.with_suffix('.png').read_bytes()[16:24]), (w, h))
+            else:
+                self.assertEqual(struct.unpack('>II',src.read_bytes()[16:24]), (im['width'], im['height']))
 
     def test_dynamic_fields(self):
         template = load('shell/templates/launcher_app_button.json')['node']
@@ -80,13 +89,57 @@ class HomeLayouts(unittest.TestCase):
         for control in child(home,'main_list')['children']:
             self.assertEqual(control['bindings']['style.radius'],'home_radius')
 
+    def test_suite_release(self):
+        import hashlib
+        import zipfile
+        versions = json.loads((ROOT/'versions.json').read_bytes())
+        sums = json.loads((ROOT/'packages/SHA256.json').read_bytes())
+        firmware = 'packages/firmware/brookesia-' + versions['firmware'] + '-app-only.zip'
+        self.assertEqual(hashlib.sha256((ROOT/firmware).read_bytes()).hexdigest(), sums[firmware])
+        with zipfile.ZipFile(ROOT/firmware) as image, zipfile.ZipFile(RES/'square-suite-v1.zip') as overlay:
+            doc = json.loads(image.read('manifest.json'))
+            self.assertTrue(doc['features']['reclaim_decoded_images_before_app_start'])
+            self.assertEqual(doc['features']['square_apps'], versions['apps'])
+            for name in json.loads(overlay.read('manifest.json'))['files']:
+                self.assertEqual(image.read(name), overlay.read(name))
+        for src in (ROOT/'brookesia-apps').glob('*/src'):
+            package = json.loads((src/'manifest.json').read_bytes())['package']
+            if not package['visible']:
+                continue
+            name, version = package['id'], package['version']
+            self.assertEqual(version, versions['apps'][name])
+            path = f'packages/apps/{name}.debug.{version}.bpk'
+            self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(), sums[path])
+            with zipfile.ZipFile(ROOT/path) as archive:
+                self.assertIsNone(archive.testzip())
+                names = {p.relative_to(src).as_posix() for p in src.rglob('*') if p.is_file() and p.suffix != '.svg'}
+                self.assertEqual(names, set(archive.namelist()))
+                for entry in names:
+                    original = (src/entry).read_bytes()
+                    if entry.endswith('.json'):
+                        self.assertEqual(json.loads(archive.read(entry)), json.loads(original))
+                    else:
+                        if entry.endswith('.js'):
+                            original = original.replace(b'\r\n', b'\n')
+                        self.assertEqual(archive.read(entry), original)
+
     def test_release(self):
         import hashlib
         import zipfile
         package = 'packages/firmware/brookesia-0.8.3-s3.100-app-only.zip'
         expected = json.loads((ROOT/'packages/SHA256.json').read_bytes())[package]
         self.assertEqual(hashlib.sha256((ROOT/package).read_bytes()).hexdigest(), expected)
-        with zipfile.ZipFile(ROOT/package) as archive:
+        overlay = 'packages/resources/square-suite-v1.zip'
+        sums = json.loads((ROOT/'packages/SHA256.json').read_bytes())
+        self.assertEqual(hashlib.sha256((ROOT/overlay).read_bytes()).hexdigest(), sums[overlay])
+        current = 'packages/firmware/brookesia-' + json.loads((ROOT/'versions.json').read_bytes())['firmware'] + '-app-only.zip'
+        with zipfile.ZipFile(ROOT/package) as archive, zipfile.ZipFile(ROOT/overlay) as update, zipfile.ZipFile(ROOT/current) as latest:
+            resources = json.loads(update.read('manifest.json'))['files']
+            self.assertEqual(len(resources), 7)
+            for name, info in resources.items():
+                self.assertEqual(update.read(name), (RES/name).read_bytes())
+                self.assertEqual(hashlib.sha256(update.read(name)).hexdigest(), info['sha256'])
+                self.assertTrue(info['target'].startswith('/littlefs/apps/brookesia.general.'))
             doc = json.loads(archive.read('manifest.json'))
             self.assertEqual(doc['features']['launcher_page_sizes'], [9, 8, 6])
             self.assertNotIn('six_desktop_palettes', doc['features'])
@@ -94,7 +147,12 @@ class HomeLayouts(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(archive.read(name)).hexdigest(), info['sha256'])
             for file in HOME.rglob('*'):
                 if file.is_file():
-                    self.assertEqual(archive.read(file.relative_to(RES).as_posix()), file.read_bytes())
+                    name = file.relative_to(RES).as_posix()
+                    self.assertEqual(latest.read(name), file.read_bytes())
+                    if name in resources:
+                        self.assertEqual(update.read(name), file.read_bytes())
+                    elif file.name != 'square-images.json' and file.suffix != '.bin':
+                        self.assertEqual(archive.read(name), file.read_bytes())
             for screen in ['display','settings_home','app_launcher']:
                 self.assertEqual(sum(name.endswith('/'+screen+'.json') for name in archive.namelist()), 1)
 

@@ -216,5 +216,20 @@
   "packages/firmware/brookesia-0.8.3-s3.99-app-only.zip": "3d7e4f422c3781541447479b8066a4649f4b3e2ab795b94c685a427c44a6c02f",
   "packages/firmware/brookesia-0.8.3-s3.100-app-only.zip": "669f5de00d3cf9915c60b1ebd3284f9a6e3187b3030959cbd5dfd7a8f00f1a36",
   "packages/apps/local.aquarium.debug.0.1.10.bpk": "ab18c28f6ddae24e5c58f30dfba26b32c6f2e4dc3e76573da7fc4657485062be",
-  "packages/firmware/brookesia-0.8.3-s3.101-app-only.zip": "80a241d50201842a03ac87f1aa2873c081a25257f190a707c886a41afce33780"
+  "packages/firmware/brookesia-0.8.3-s3.101-app-only.zip": "80a241d50201842a03ac87f1aa2873c081a25257f190a707c886a41afce33780",
+  "packages/apps/local.aquarium.debug.0.1.11.bpk": "1891a74e3bde860feb5c93f76359082807eda314f02681e3da29dec979648a6b",
+  "packages/apps/local.audiobook.debug.0.3.9.bpk": "2dbd94a97aa12c309d5de8b7f91d904d5a9a827868b89dfc2ed9348c397ad7e1",
+  "packages/apps/local.childmode.debug.0.1.8.bpk": "4c860356ce5228df619301f41f27bd8d49f41a1722724fbf7869dd592bd9323a",
+  "packages/apps/local.codex.quota.debug.0.2.7.bpk": "d9793c1fd4f0f879d534ee018e8009925af336911822ca888ca39bd4ec29844f",
+  "packages/apps/local.flipclock.debug.0.2.7.bpk": "d356e51a0303c3e7f156ede56cd6ed24661b4a394dfac22ed90c4249a5fe931f",
+  "packages/apps/local.gravitymaze.debug.0.1.9.bpk": "a48c10a9e7c659630ad19129aef09dbffbdfcab4801431d7521a9e739fa61d1a",
+  "packages/apps/local.lightlearning.debug.0.1.3.bpk": "65244e6eb4aef13146c418047866467987acafa7c3542839a2df7f1243963b2b",
+  "packages/apps/local.navigation.debug.0.2.3.bpk": "df08ec7f1f4777fae3fdfbc36986774e417e692a82b0b71e7dd31803c2ce286c",
+  "packages/apps/local.nurserysongs.debug.0.1.5.bpk": "d2893e7041db66d4c35de8ef4cf0edaff499e09c22727b1ef8b5f1fef5ec2ba2",
+  "packages/apps/local.radio.debug.0.1.6.bpk": "4159e4d30f88f53b7966d05314eb68307a4040e5773541d40e0491b22cc6418e",
+  "packages/apps/local.virtualpet.debug.0.1.5.bpk": "66b0fb80b970ea7513d30ab497fd9ff6c8a5293ef80227bdd8b567f75b751d32",
+  "packages/apps/local.voiceassistant.debug.0.2.5.bpk": "b5f0e3334ec574da006e0e4fbcb601ac386696c992f5d7bf88b7dcd429525a77",
+  "packages/apps/local.weather.debug.0.2.16.bpk": "e0bb54e7e27b52d1c5fa89a0212b22e4b590f682d8a05d7425d2f1513ca33ae1",
+  "packages/resources/square-suite-v1.zip": "a6a9c0ff146fdcdd83c1b96dd7d35189f08234929386d6bd6521101d242bb160",
+  "packages/firmware/brookesia-0.8.3-s3.102-app-only.zip": "28fa29829c924c1e38cc3b893c518b20a78cdb221385880fc20cf7f2c8a10d0b"
 }

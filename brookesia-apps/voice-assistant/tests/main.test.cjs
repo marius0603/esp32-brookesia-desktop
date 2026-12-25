@@ -9,7 +9,7 @@ indexViews(screen);
 assert.equal(manifest.package.name.zh_CN,'小马助手');
 assert.deepEqual(actions.sort(),['backend','talk']);
 assert(!JSON.stringify(screen).includes('点击说话'));
-assert(screen.children.reduce((n,c)=>n+c.placement.height,0)+(screen.children.length-1)*screen.layout.gap+2*screen.style.padding<=400);
+assert(screen.children.every((c,i)=>c.placement.y+c.placement.height<=480&&(!i||screen.children[i-1].placement.y+screen.children[i-1].placement.height<=c.placement.y)));
 let link='Connected',bindings=[],quiet=false,calls=[],texts={},values={},stored=null,state={state:'Idle',active:false,channel:false},book=true,volume=20;
 const ctx=vm.createContext({brookesia:{start_service:n=>{assert.ok(declared.has(n),'Undeclared service: '+n);bindings.push(n);return n;},call_function(h,n,s){
  const a=JSON.parse(s);calls.push({h,n,a});let data=null;

@@ -24,6 +24,258 @@
       "src": "mode-repeat_one.png",
       "width": 36,
       "height": 36
+    },
+    {
+      "id": "cover_book",
+      "src": "cover_book.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_01",
+      "src": "story_01.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_02",
+      "src": "story_02.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_03",
+      "src": "story_03.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_04",
+      "src": "story_04.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_05",
+      "src": "story_05.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_06",
+      "src": "story_06.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_07",
+      "src": "story_07.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_08",
+      "src": "story_08.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_09",
+      "src": "story_09.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_10",
+      "src": "story_10.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_11",
+      "src": "story_11.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_12",
+      "src": "story_12.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_13",
+      "src": "story_13.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_14",
+      "src": "story_14.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_15",
+      "src": "story_15.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_16",
+      "src": "story_16.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_17",
+      "src": "story_17.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_18",
+      "src": "story_18.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_19",
+      "src": "story_19.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_20",
+      "src": "story_20.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_21",
+      "src": "story_21.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_22",
+      "src": "story_22.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_23",
+      "src": "story_23.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_24",
+      "src": "story_24.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_25",
+      "src": "story_25.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_26",
+      "src": "story_26.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_27",
+      "src": "story_27.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_28",
+      "src": "story_28.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_29",
+      "src": "story_29.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_30",
+      "src": "story_30.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "story_31",
+      "src": "story_31.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "player_next",
+      "src": "player_next.png",
+      "width": 36,
+      "height": 36,
+      "preload": true
+    },
+    {
+      "id": "player_pause",
+      "src": "player_pause.png",
+      "width": 36,
+      "height": 36,
+      "preload": true
+    },
+    {
+      "id": "player_play",
+      "src": "player_play.png",
+      "width": 36,
+      "height": 36,
+      "preload": true
+    },
+    {
+      "id": "player_previous",
+      "src": "player_previous.png",
+      "width": 36,
+      "height": 36,
+      "preload": true
     }
   ]
 }

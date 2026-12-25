@@ -113,21 +113,21 @@
     },
     {
       "id": "square.home.ocean",
-      "src": "home-ocean.png",
+      "src": "home-ocean.bin",
       "width": 214,
       "height": 106,
       "preload": false
     },
     {
       "id": "square.home.book",
-      "src": "home-book.png",
+      "src": "home-book.bin",
       "width": 214,
       "height": 106,
       "preload": false
     },
     {
       "id": "square.home.coast",
-      "src": "home-coast.png",
+      "src": "home-coast.bin",
       "width": 480,
       "height": 174,
       "preload": false

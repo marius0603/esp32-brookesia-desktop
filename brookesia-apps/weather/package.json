@@ -1,6 +1,6 @@
 {
   "name": "local.weather",
-  "version": "0.2.6",
+  "version": "0.2.16",
   "private": true,
   "scripts": {
     "doctor": "brookesia doctor",

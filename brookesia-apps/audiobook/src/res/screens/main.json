@@ -5,16 +5,9 @@
     "scrollable": false
   },
   "style": {
-    "bgColor": "#080c14",
-    "padding": 12,
+    "bgColor": "#101714",
+    "padding": 0,
     "borderWidth": 0
-  },
-  "layout": {
-    "type": "flex",
-    "flexFlow": "column",
-    "mainAlign": "center",
-    "crossAlign": "center",
-    "gap": 10
   },
   "children": [
     {
@@ -25,8 +18,11 @@
         "clickable": false
       },
       "placement": {
-        "width": 400,
-        "height": 48
+        "mode": "absolute",
+        "x": 24,
+        "y": 16,
+        "width": 432,
+        "height": 54
       },
       "style": {
         "bgColor": "#101723",
@@ -41,40 +37,40 @@
           "type": "label",
           "id": "volume",
           "placement": {
-            "width": 250,
-            "height": 36
+            "mode": "absolute",
+            "x": 142,
+            "y": 10,
+            "width": 204,
+            "height": 35
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 24,
-            "textColor": "#e7ebf3",
+            "fontSize": 18,
+            "textColor": "#F3F6ED",
             "textAlign": "left"
           },
           "labelProps": {
             "text": "音量 --%"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
           "type": "button",
           "id": "lock",
           "placement": {
-            "width": 124,
-            "height": 48
+            "mode": "absolute",
+            "x": 354,
+            "y": 0,
+            "width": 78,
+            "height": 54
           },
           "style": {
-            "bgColor": "#202b3e",
+            "bgColor": "#1B271F",
             "radius": 16,
             "padding": 0,
-            "borderWidth": 1,
-            "borderColor": "#33415a"
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "borderWidth": 0,
+            "borderColor": "#33415a",
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "events": [
             {
@@ -88,33 +84,99 @@
               "id": "label",
               "style": {
                 "font": "${font.zh_CN}",
-                "fontSize": 22,
-                "textColor": "#ffffff"
+                "fontSize": 21,
+                "textColor": "#D5F588",
+                "textAlign": "center"
               },
               "labelProps": {
                 "text": "锁屏"
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "placement": {
+                "mode": "absolute",
+                "x": 2,
+                "y": 11,
+                "width": 74,
+                "height": 31
               }
             }
+          ]
+        },
+        {
+          "type": "button",
+          "id": "returnHome",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": true
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 16,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 1,
+            "width": 52,
+            "height": 52
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "returnHome"
+            }
           ],
-          "bindings": {
-            "style.bgColor": "audioThemebgColor",
-            "style.borderColor": "audioThemeborderColor"
+          "children": [
+            {
+              "type": "label",
+              "id": "label",
+              "labelProps": {
+                "text": "<"
+              },
+              "commonProps": {
+                "clickable": false
+              },
+              "style": {
+                "font": "${font.zh_CN}",
+                "fontSize": 30,
+                "textColor": "#D5F588",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 3,
+                "y": 6,
+                "width": 46,
+                "height": 40
+              }
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "id": "appName",
+          "labelProps": {
+            "text": "听书"
+          },
+          "commonProps": {
+            "clickable": false
+          },
+          "style": {
+            "font": "${font.zh_CN}",
+            "fontSize": 28,
+            "textColor": "#F3F6ED",
+            "textAlign": "left"
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 64,
+            "y": 7,
+            "width": 92,
+            "height": 42
           }
         }
-      ],
-      "layout": {
-        "type": "flex",
-        "flexFlow": "row",
-        "mainAlign": "spaceBetween",
-        "crossAlign": "center"
-      },
-      "bindings": {
-        "style.bgColor": "audioThemebgColor",
-        "style.borderColor": "audioThemeborderColor"
-      }
+      ]
     },
     {
       "type": "container",
@@ -124,101 +186,184 @@
         "clickable": false
       },
       "placement": {
-        "width": 400,
-        "height": 132
+        "mode": "absolute",
+        "x": 24,
+        "y": 81,
+        "width": 432,
+        "height": 178
       },
       "style": {
-        "bgColor": "#101723",
+        "bgColor": "#1B271F",
         "borderColor": "#263347",
-        "borderWidth": 1,
-        "radius": 18,
+        "borderWidth": 0,
+        "radius": 20,
         "padding": 0,
-        "bgGradientColor": "#0c121e",
-        "bgGradientDirection": "vertical"
+        "bgOpacity": 0
       },
       "children": [
+        {
+          "type": "container",
+          "id": "scene",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 18,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 0,
+            "width": 432,
+            "height": 136
+          }
+        },
+        {
+          "type": "image",
+          "id": "cover",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "style": {
+            "bgOpacity": 0,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 228,
+            "y": 0,
+            "width": 204,
+            "height": 136
+          },
+          "imageProps": {
+            "src": "${image.cover_book}",
+            "innerAlign": "contain"
+          }
+        },
         {
           "type": "label",
           "id": "chapter",
           "placement": {
-            "width": 364,
-            "height": 46,
             "mode": "absolute",
-            "x": 18,
-            "y": 8
+            "x": 14,
+            "y": 42,
+            "width": 234,
+            "height": 84
           },
           "style": {
             "font": "${font.audiobook_title}",
-            "fontSize": 32,
-            "textColor": "#f7e7bd",
-            "textAlign": "center"
+            "fontSize": 29,
+            "textColor": "#F3F6ED",
+            "textAlign": "left"
           },
           "labelProps": {
             "text": "暂无故事"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
           "type": "label",
           "id": "progress",
           "placement": {
-            "width": 364,
-            "height": 34,
             "mode": "absolute",
-            "x": 18,
-            "y": 58
+            "x": 8,
+            "y": 139,
+            "width": 416,
+            "height": 30
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 24,
-            "textColor": "#e7ebf3",
+            "fontSize": 21,
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "0:00:00"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
           "type": "label",
           "id": "status",
           "placement": {
-            "width": 364,
-            "height": 28,
             "mode": "absolute",
-            "x": 18,
-            "y": 96
+            "x": 14,
+            "y": 11,
+            "width": 220,
+            "height": 30
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 20,
-            "textColor": "#93a4bd",
-            "textAlign": "center"
+            "fontSize": 18,
+            "textColor": "#D5F588",
+            "textAlign": "left"
           },
           "labelProps": {
             "text": "未播放"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
+        },
+        {
+          "type": "container",
+          "id": "track",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "style": {
+            "bgColor": "#273721",
+            "radius": 4,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 19,
+            "y": 170,
+            "width": 394,
+            "height": 8
+          },
+          "children": [
+            {
+              "type": "container",
+              "id": "fill",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgColor": "#D5F588",
+                "radius": 4,
+                "borderWidth": 0,
+                "padding": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 8
+              },
+              "bindings": {
+                "placement.width": "width"
+              }
+            }
+          ]
         }
-      ],
-      "bindings": {
-        "style.bgColor": "audioThemebgColor",
-        "style.borderColor": "audioThemeborderColor",
-        "style.bgGradientColor": "audioThemebgGradientColor"
-      }
+      ]
     },
     {
       "type": "container",
       "id": "transport",
       "placement": {
-        "width": 400,
-        "height": 60
+        "mode": "absolute",
+        "x": 24,
+        "y": 261,
+        "width": 432,
+        "height": 98
       },
       "commonProps": {
         "scrollable": false
@@ -228,30 +373,24 @@
         "padding": 0,
         "borderWidth": 0
       },
-      "layout": {
-        "type": "flex",
-        "flexFlow": "row",
-        "mainAlign": "spaceBetween",
-        "crossAlign": "center"
-      },
       "children": [
         {
           "type": "button",
           "id": "previous",
           "placement": {
-            "width": 112,
-            "height": 60
+            "mode": "absolute",
+            "x": 69,
+            "y": 11,
+            "width": 76,
+            "height": 76
           },
           "style": {
-            "bgColor": "#202c42",
-            "radius": 20,
+            "bgColor": "#1B271F",
+            "radius": 48,
             "padding": 0,
-            "borderWidth": 0
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "borderWidth": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "events": [
             {
@@ -265,38 +404,67 @@
               "id": "label",
               "style": {
                 "font": "${font.zh_CN}",
-                "fontSize": 26,
-                "textColor": "#ecf0f8"
+                "fontSize": 22,
+                "textColor": "#F3F6ED",
+                "textAlign": "center"
               },
               "labelProps": {
                 "text": "上一章"
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "placement": {
+                "mode": "absolute",
+                "x": 2,
+                "y": 22,
+                "width": 72,
+                "height": 32
+              },
+              "commonProps": {
+                "hidden": true
+              }
+            },
+            {
+              "type": "image",
+              "id": "symbol",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgOpacity": 0,
+                "borderWidth": 0,
+                "padding": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 20,
+                "y": 20,
+                "width": 36,
+                "height": 36
+              },
+              "imageProps": {
+                "src": "${image.player_previous}",
+                "innerAlign": "contain"
               }
             }
-          ],
-          "bindings": {
-            "style.bgColor": "audioThemebgColor"
-          }
+          ]
         },
         {
           "type": "button",
           "id": "toggle",
           "placement": {
-            "width": 152,
-            "height": 60
+            "mode": "absolute",
+            "x": 168,
+            "y": 1,
+            "width": 96,
+            "height": 96
           },
           "style": {
-            "bgColor": "#f2d38b",
-            "radius": 20,
+            "bgColor": "#D5F588",
+            "radius": 48,
             "padding": 0,
-            "borderWidth": 0
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "borderWidth": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "events": [
             {
@@ -311,37 +479,66 @@
               "style": {
                 "font": "${font.zh_CN}",
                 "fontSize": 26,
-                "textColor": "#211b10"
+                "textColor": "#172411",
+                "textAlign": "center"
               },
               "labelProps": {
                 "text": "播放"
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "placement": {
+                "mode": "absolute",
+                "x": 2,
+                "y": 30,
+                "width": 92,
+                "height": 36
+              },
+              "commonProps": {
+                "hidden": true
+              }
+            },
+            {
+              "type": "image",
+              "id": "symbol",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgOpacity": 0,
+                "borderWidth": 0,
+                "padding": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 30,
+                "y": 30,
+                "width": 36,
+                "height": 36
+              },
+              "imageProps": {
+                "src": "${image.player_play}",
+                "innerAlign": "contain"
               }
             }
-          ],
-          "bindings": {
-            "style.bgColor": "audioThemebgColor"
-          }
+          ]
         },
         {
           "type": "button",
           "id": "next",
           "placement": {
-            "width": 112,
-            "height": 60
+            "mode": "absolute",
+            "x": 287,
+            "y": 11,
+            "width": 76,
+            "height": 76
           },
           "style": {
-            "bgColor": "#202c42",
-            "radius": 20,
+            "bgColor": "#1B271F",
+            "radius": 48,
             "padding": 0,
-            "borderWidth": 0
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "borderWidth": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "events": [
             {
@@ -355,20 +552,49 @@
               "id": "label",
               "style": {
                 "font": "${font.zh_CN}",
-                "fontSize": 26,
-                "textColor": "#ecf0f8"
+                "fontSize": 22,
+                "textColor": "#F3F6ED",
+                "textAlign": "center"
               },
               "labelProps": {
                 "text": "下一章"
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "placement": {
+                "mode": "absolute",
+                "x": 2,
+                "y": 22,
+                "width": 72,
+                "height": 32
+              },
+              "commonProps": {
+                "hidden": true
+              }
+            },
+            {
+              "type": "image",
+              "id": "symbol",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgOpacity": 0,
+                "borderWidth": 0,
+                "padding": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 20,
+                "y": 20,
+                "width": 36,
+                "height": 36
+              },
+              "imageProps": {
+                "src": "${image.player_next}",
+                "innerAlign": "contain"
               }
             }
-          ],
-          "bindings": {
-            "style.bgColor": "audioThemebgColor"
-          }
+          ]
         }
       ]
     },
@@ -380,8 +606,11 @@
         "clickable": false
       },
       "placement": {
-        "width": 400,
-        "height": 48
+        "mode": "absolute",
+        "x": 24,
+        "y": 422,
+        "width": 432,
+        "height": 46
       },
       "style": {
         "bgColor": "#080c14",
@@ -396,44 +625,41 @@
           "type": "label",
           "id": "label",
           "placement": {
-            "width": 110,
-            "height": 36,
             "mode": "absolute",
-            "x": 0,
-            "y": 8
+            "x": 12,
+            "y": 6,
+            "width": 118,
+            "height": 32
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 22,
-            "textColor": "#cad4e4",
+            "fontSize": 21,
+            "textColor": "#F3F6ED",
             "textAlign": "left"
           },
           "labelProps": {
             "text": "睡眠定时"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
           "type": "dropdown",
           "id": "choice",
           "placement": {
-            "width": 172,
-            "height": 48,
             "mode": "absolute",
-            "x": 116,
-            "y": 0
+            "x": 133,
+            "y": 0,
+            "width": 158,
+            "height": 45
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 22,
-            "bgColor": "#202c42",
-            "textColor": "#ffffff",
-            "radius": 14,
+            "fontSize": 20,
+            "bgColor": "#1D2922",
+            "textColor": "#F3F6ED",
+            "radius": 15,
             "padding": 6,
             "borderColor": "#33415a",
-            "borderWidth": 1
+            "borderWidth": 0
           },
           "dropdownProps": {
             "options": [
@@ -445,10 +671,7 @@
             "selectedIndex": 0
           },
           "bindings": {
-            "dropdownProps.selectedIndex": "selected",
-            "style.bgColor": "audioThemebgColor",
-            "style.textColor": "audioThemetextColor",
-            "style.borderColor": "audioThemeborderColor"
+            "dropdownProps.selectedIndex": "selected"
           },
           "events": [
             {
@@ -461,30 +684,23 @@
           "type": "label",
           "id": "sleepStatus",
           "placement": {
-            "width": 100,
-            "height": 30,
             "mode": "absolute",
-            "x": 300,
-            "y": 10
+            "x": 296,
+            "y": 6,
+            "width": 123,
+            "height": 32
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 22,
-            "textColor": "#f2d38b",
+            "fontSize": 20,
+            "textColor": "#F3F6ED",
             "textAlign": "right"
           },
           "labelProps": {
             "text": ""
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         }
-      ],
-      "bindings": {
-        "style.bgColor": "audioThemebgColor",
-        "style.borderColor": "audioThemeborderColor"
-      }
+      ]
     },
     {
       "type": "container",
@@ -494,8 +710,11 @@
         "clickable": false
       },
       "placement": {
-        "width": 400,
-        "height": 48
+        "mode": "absolute",
+        "x": 24,
+        "y": 362,
+        "width": 432,
+        "height": 50
       },
       "style": {
         "bgColor": "#101723",
@@ -510,20 +729,20 @@
           "type": "button",
           "id": "voice",
           "placement": {
-            "width": 204,
-            "height": 48
+            "mode": "absolute",
+            "x": 0,
+            "y": 0,
+            "width": 152,
+            "height": 50
           },
           "style": {
-            "bgColor": "#182235",
+            "bgColor": "#1B271F",
             "radius": 16,
             "padding": 0,
             "borderColor": "#2c3c55",
-            "borderWidth": 1
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "borderWidth": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "events": [
             {
@@ -537,40 +756,41 @@
               "id": "label",
               "style": {
                 "font": "${font.zh_CN}",
-                "fontSize": 24,
-                "textColor": "#dbe5f6"
+                "fontSize": 22,
+                "textColor": "#F3F6ED",
+                "textAlign": "center"
               },
               "labelProps": {
                 "text": "语音控制"
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "placement": {
+                "mode": "absolute",
+                "x": 2,
+                "y": 9,
+                "width": 148,
+                "height": 32
               }
             }
-          ],
-          "bindings": {
-            "style.bgColor": "audioThemebgColor",
-            "style.borderColor": "audioThemeborderColor"
-          }
+          ]
         },
         {
           "type": "button",
           "id": "speed",
           "placement": {
-            "width": 100,
-            "height": 48
+            "mode": "absolute",
+            "x": 162,
+            "y": 0,
+            "width": 109,
+            "height": 50
           },
           "style": {
-            "bgColor": "#182235",
+            "bgColor": "#1B271F",
             "radius": 16,
             "padding": 0,
             "borderColor": "#2c3c55",
-            "borderWidth": 1
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "borderWidth": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "events": [
             {
@@ -584,40 +804,40 @@
               "id": "label",
               "style": {
                 "font": "${font.zh_CN}",
-                "fontSize": 24,
-                "textColor": "#f7e7bd"
+                "fontSize": 22,
+                "textColor": "#F3F6ED",
+                "textAlign": "center"
               },
               "labelProps": {
                 "text": "1x"
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "placement": {
+                "mode": "absolute",
+                "x": 2,
+                "y": 9,
+                "width": 105,
+                "height": 32
               }
             }
-          ],
-          "bindings": {
-            "style.bgColor": "audioThemebgColor",
-            "style.borderColor": "audioThemeborderColor"
-          }
+          ]
         },
         {
           "type": "button",
           "id": "mode",
           "placement": {
-            "width": 72,
-            "height": 48
+            "mode": "absolute",
+            "x": 281,
+            "y": 0,
+            "width": 151,
+            "height": 50
           },
           "style": {
-            "bgColor": "#182235",
-            "radius": 16,
+            "bgColor": "#1B271F",
+            "radius": 15,
             "padding": 0,
             "borderColor": "#2c3c55",
-            "borderWidth": 1
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "borderWidth": 0,
+            "textColor": "#F3F6ED"
           },
           "events": [
             {
@@ -630,6 +850,9 @@
               "type": "image",
               "id": "icon",
               "placement": {
+                "mode": "absolute",
+                "x": 57,
+                "y": 7,
                 "width": 36,
                 "height": 36
               },
@@ -640,23 +863,566 @@
                 "src": "${image.mode_sequence}"
               }
             }
-          ],
-          "bindings": {
-            "style.bgColor": "audioThemebgColor",
-            "style.borderColor": "audioThemeborderColor"
-          }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "id": "shelf",
+      "commonProps": {
+        "scrollable": false,
+        "clickable": true
+      },
+      "style": {
+        "bgColor": "#101714",
+        "radius": 16,
+        "borderWidth": 0,
+        "padding": 0
+      },
+      "placement": {
+        "mode": "absolute",
+        "x": 20,
+        "y": 281,
+        "width": 68,
+        "height": 58
+      },
+      "events": [
+        {
+          "type": "clicked",
+          "action": "shelf"
         }
       ],
-      "layout": {
-        "type": "flex",
-        "flexFlow": "row",
-        "mainAlign": "spaceBetween",
-        "crossAlign": "center"
+      "children": [
+        {
+          "type": "label",
+          "id": "label",
+          "labelProps": {
+            "text": "书架"
+          },
+          "commonProps": {
+            "clickable": false
+          },
+          "style": {
+            "font": "${font.zh_CN}",
+            "fontSize": 21,
+            "textColor": "#D5F588",
+            "textAlign": "center"
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 3,
+            "y": 13,
+            "width": 62,
+            "height": 31
+          }
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "id": "mark",
+      "commonProps": {
+        "scrollable": false,
+        "clickable": true
+      },
+      "style": {
+        "bgColor": "#101714",
+        "radius": 16,
+        "borderWidth": 0,
+        "padding": 0
+      },
+      "placement": {
+        "mode": "absolute",
+        "x": 392,
+        "y": 281,
+        "width": 68,
+        "height": 58
+      },
+      "events": [
+        {
+          "type": "clicked",
+          "action": "mark"
+        }
+      ],
+      "children": [
+        {
+          "type": "label",
+          "id": "label",
+          "labelProps": {
+            "text": "书签"
+          },
+          "commonProps": {
+            "clickable": false
+          },
+          "style": {
+            "font": "${font.zh_CN}",
+            "fontSize": 21,
+            "textColor": "#D5F588",
+            "textAlign": "center"
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 3,
+            "y": 13,
+            "width": 62,
+            "height": 31
+          }
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "id": "library",
+      "commonProps": {
+        "scrollable": false,
+        "clickable": true,
+        "hidden": true
+      },
+      "style": {
+        "bgColor": "#101714",
+        "radius": 0,
+        "borderWidth": 0,
+        "padding": 0
+      },
+      "placement": {
+        "mode": "absolute",
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 480
       },
       "bindings": {
-        "style.bgColor": "audioThemebgColor",
-        "style.borderColor": "audioThemeborderColor"
-      }
+        "commonProps.hidden": "hidden"
+      },
+      "children": [
+        {
+          "type": "button",
+          "id": "close",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": true
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 16,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 24,
+            "y": 18,
+            "width": 54,
+            "height": 54
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "shelfClose"
+            }
+          ],
+          "children": [
+            {
+              "type": "label",
+              "id": "label",
+              "labelProps": {
+                "text": "<"
+              },
+              "commonProps": {
+                "clickable": false
+              },
+              "style": {
+                "font": "${font.zh_CN}",
+                "fontSize": 28,
+                "textColor": "#D5F588",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 3,
+                "y": 8,
+                "width": 48,
+                "height": 38
+              }
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "id": "title",
+          "labelProps": {
+            "text": "听书"
+          },
+          "commonProps": {
+            "clickable": false
+          },
+          "style": {
+            "font": "${font.zh_CN}",
+            "fontSize": 28,
+            "textColor": "#F3F6ED",
+            "textAlign": "left"
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 92,
+            "y": 24,
+            "width": 200,
+            "height": 40
+          }
+        },
+        {
+          "type": "label",
+          "id": "page",
+          "labelProps": {
+            "text": ""
+          },
+          "commonProps": {
+            "clickable": false
+          },
+          "style": {
+            "font": "${font.zh_CN}",
+            "fontSize": 22,
+            "textColor": "#A7B2A9",
+            "textAlign": "right"
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 295,
+            "y": 26,
+            "width": 150,
+            "height": 38
+          }
+        },
+        {
+          "type": "button",
+          "id": "row0",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": true
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 16,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 24,
+            "y": 86,
+            "width": 432,
+            "height": 66
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "story0"
+            }
+          ],
+          "children": [
+            {
+              "type": "label",
+              "id": "label",
+              "labelProps": {
+                "text": ""
+              },
+              "commonProps": {
+                "clickable": false
+              },
+              "style": {
+                "font": "${font.audiobook_title}",
+                "fontSize": 23,
+                "textColor": "#F3F6ED",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 3,
+                "y": 16,
+                "width": 426,
+                "height": 33
+              }
+            }
+          ],
+          "bindings": {
+            "style.bgColor": "rowColor",
+            "commonProps.hidden": "hidden"
+          }
+        },
+        {
+          "type": "button",
+          "id": "row1",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": true
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 16,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 24,
+            "y": 161,
+            "width": 432,
+            "height": 66
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "story1"
+            }
+          ],
+          "children": [
+            {
+              "type": "label",
+              "id": "label",
+              "labelProps": {
+                "text": ""
+              },
+              "commonProps": {
+                "clickable": false
+              },
+              "style": {
+                "font": "${font.audiobook_title}",
+                "fontSize": 23,
+                "textColor": "#F3F6ED",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 3,
+                "y": 16,
+                "width": 426,
+                "height": 33
+              }
+            }
+          ],
+          "bindings": {
+            "style.bgColor": "rowColor",
+            "commonProps.hidden": "hidden"
+          }
+        },
+        {
+          "type": "button",
+          "id": "row2",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": true
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 16,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 24,
+            "y": 236,
+            "width": 432,
+            "height": 66
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "story2"
+            }
+          ],
+          "children": [
+            {
+              "type": "label",
+              "id": "label",
+              "labelProps": {
+                "text": ""
+              },
+              "commonProps": {
+                "clickable": false
+              },
+              "style": {
+                "font": "${font.audiobook_title}",
+                "fontSize": 23,
+                "textColor": "#F3F6ED",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 3,
+                "y": 16,
+                "width": 426,
+                "height": 33
+              }
+            }
+          ],
+          "bindings": {
+            "style.bgColor": "rowColor",
+            "commonProps.hidden": "hidden"
+          }
+        },
+        {
+          "type": "button",
+          "id": "row3",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": true
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 16,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 24,
+            "y": 311,
+            "width": 432,
+            "height": 66
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "story3"
+            }
+          ],
+          "children": [
+            {
+              "type": "label",
+              "id": "label",
+              "labelProps": {
+                "text": ""
+              },
+              "commonProps": {
+                "clickable": false
+              },
+              "style": {
+                "font": "${font.audiobook_title}",
+                "fontSize": 23,
+                "textColor": "#F3F6ED",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 3,
+                "y": 16,
+                "width": 426,
+                "height": 33
+              }
+            }
+          ],
+          "bindings": {
+            "style.bgColor": "rowColor",
+            "commonProps.hidden": "hidden"
+          }
+        },
+        {
+          "type": "button",
+          "id": "prev",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": true
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 16,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 24,
+            "y": 396,
+            "width": 210,
+            "height": 56
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "shelfPrev"
+            }
+          ],
+          "children": [
+            {
+              "type": "label",
+              "id": "label",
+              "labelProps": {
+                "text": "上一页"
+              },
+              "commonProps": {
+                "clickable": false
+              },
+              "style": {
+                "font": "${font.zh_CN}",
+                "fontSize": 22,
+                "textColor": "#F3F6ED",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 3,
+                "y": 12,
+                "width": 204,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "id": "next",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": true
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 16,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 246,
+            "y": 396,
+            "width": 210,
+            "height": 56
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "shelfNext"
+            }
+          ],
+          "children": [
+            {
+              "type": "label",
+              "id": "label",
+              "labelProps": {
+                "text": "下一页"
+              },
+              "commonProps": {
+                "clickable": false
+              },
+              "style": {
+                "font": "${font.zh_CN}",
+                "fontSize": 22,
+                "textColor": "#F3F6ED",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 3,
+                "y": 12,
+                "width": 204,
+                "height": 32
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "bindings": {

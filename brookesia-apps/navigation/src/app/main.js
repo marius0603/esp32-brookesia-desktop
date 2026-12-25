@@ -7,16 +7,14 @@ function text(id,value){value=String(value);if(cache[id]===value)return;call(gui
 function bind(id,key,value){const k=id+':'+key;value=String(value);if(cache[k]===value)return;call(gui,'SetBinding',{Path:id?'/main/'+id:'/main',Key:key,Value:value});cache[k]=value;}
 function meters(n){return typeof n!=='number'||n<0?'--':n>=1000?(n/1000).toFixed(1)+' 公里':Math.round(n)+' 米';}
 function theme(){
- let dark=true;try{dark=call(core,'GetEnvironment').theme_id==='dark';}catch(_){}
- bind('','background',dark?'#090e17':'#f5eddf');
- for(const id of ['brand','distance','road'])bind(id,'ink',dark?'#edf2f8':'#453b31');
- for(const id of ['source','status','details','note','volume'])bind(id,'ink',dark?'#a6b4c7':'#7d6b58');
- for(const id of ['bluetooth/stem','bluetooth/top','bluetooth/middle','bluetooth/bottom','speaker/body','speaker/cone','speaker/wave','battery/fill','minus/h','plus/h','plus/v'])bind(id,'foreground',dark?'#72e1c4':'#1b8f7c');
- for(const id of ['minus','plus'])bind(id,'background',dark?'#162431':'#fffaf1');
- bind('turn','ink',dark?'#71ddc9':'#197e70');
- bind('divider','background',dark?'#2a3648':'#dfd0b7');
- bind('replay','background',dark?'#172a28':'#e1eddb');bind('replay/label','ink',dark?'#71ddc9':'#197e70');
- bind('voice','background',dark?'#172a28':'#e1eddb');bind('voice/label','ink',dark?'#71ddc9':'#197e70');
+ bind('','background','#101714');
+ for(const id of ['brand','distance','road'])bind(id,'ink','#F3F6ED');
+ for(const id of ['source','status','details','note','volume'])bind(id,'ink','#A7B2A9');
+ for(const id of ['bluetooth/stem','bluetooth/top','bluetooth/middle','bluetooth/bottom','speaker/body','speaker/cone','speaker/wave','battery/fill','minus/h','plus/h','plus/v'])bind(id,'foreground','#D5F588');
+ for(const id of ['minus','plus','voice'])bind(id,'background','#1B271F');
+ bind('turn','ink','#D5F588');bind('divider','background','#273721');
+ bind('replay','background','#D5F588');bind('replay/label','ink','#172411');
+ bind('voice/label','ink','#D5F588');
 }
 function stopSpeech(){try{call(audio,'StopNavigationPrompt');}catch(_){} }
 function resetPrompts(){nearKey='';nearStage=0;lastSpeech=0;wasClose=false;arrivedKey='';}
@@ -55,7 +53,7 @@ function render(s){
  const t=Number.isInteger(s.turn)&&s.turn>=0&&s.turn<8?s.turn:7;
  if(cache.arrow!==t){call(gui,'SetViewSrc',{Path:'/main/arrow',Src:'turn_'+t});cache.arrow=t;}
  text('distance',s.phase===1||t===6?'已到达':meters(s.distance));
- bind('distance','size',s.distance>=1000?48:72);
+ bind('distance','size',meters(s.distance).length>6?40:s.distance>=1000?48:60);
  text('turn',turns[t]);let words=String(s.road||'按手机提示');const entered=words.indexOf('进入');if(entered>=0)words=words.slice(entered);words=words.split(/[｜|·\r\n]/)[0].replace(/[\uE000-\uF8FF\u200B-\u200F\u202A-\u202E\uFE00-\uFE0F\uFFFD]/g,'').replace(/[，,；;。\s]+$/g,'');let end=Math.min(16,words.length);if(end<words.length&&words.charCodeAt(end-1)>=0xd800&&words.charCodeAt(end-1)<=0xdbff)--end;text('road',words.slice(0,end)+(words.length>end?'…':''));
  text('details','剩余 '+meters(s.remaining)+'  ·  '+(s.seconds<0?'--':Math.max(1,Math.ceil(s.seconds/60)))+' 分钟');
  speak(s,t);

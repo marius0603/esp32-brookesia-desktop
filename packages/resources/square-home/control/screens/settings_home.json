@@ -149,7 +149,7 @@
                   },
                   "style": {
                     "padding": 0,
-                    "fontSize": 18,
+                    "fontSize": 21,
                     "font": "${font.desktop_theme}",
                     "textColor": "${color.text.default}",
                     "textAlign": "left"
@@ -166,9 +166,9 @@
                   "id": "slider",
                   "placement": {
                     "mode": "absolute",
-                    "x": 92,
+                    "x": 101,
                     "y": 29,
-                    "width": 246,
+                    "width": 229,
                     "height": 14
                   },
                   "commonProps": {
@@ -231,7 +231,7 @@
                   },
                   "style": {
                     "padding": 0,
-                    "fontSize": 25,
+                    "fontSize": 23,
                     "font": "${font.desktop_theme}",
                     "textColor": "${color.text.default}",
                     "textAlign": "right"
@@ -349,7 +349,7 @@
                   },
                   "style": {
                     "padding": 0,
-                    "fontSize": 18,
+                    "fontSize": 21,
                     "font": "${font.desktop_theme}",
                     "textColor": "${color.text.default}",
                     "textAlign": "left"
@@ -366,9 +366,9 @@
                   "id": "slider",
                   "placement": {
                     "mode": "absolute",
-                    "x": 92,
+                    "x": 101,
                     "y": 29,
-                    "width": 246,
+                    "width": 229,
                     "height": 14
                   },
                   "commonProps": {
@@ -431,7 +431,7 @@
                   },
                   "style": {
                     "padding": 0,
-                    "fontSize": 25,
+                    "fontSize": 23,
                     "font": "${font.desktop_theme}",
                     "textColor": "${color.text.default}",
                     "textAlign": "right"
@@ -501,9 +501,9 @@
                   "placement": {
                     "mode": "absolute",
                     "x": 42,
-                    "y": 20,
+                    "y": 17,
                     "width": 104,
-                    "height": 27
+                    "height": 33
                   },
                   "commonProps": {
                     "clickable": false,
@@ -511,7 +511,7 @@
                   },
                   "style": {
                     "padding": 0,
-                    "fontSize": 18,
+                    "fontSize": 21,
                     "font": "${font.desktop_theme}",
                     "textColor": "${color.text.default}",
                     "textAlign": "left"
@@ -633,9 +633,9 @@
                   "placement": {
                     "mode": "absolute",
                     "x": 42,
-                    "y": 20,
+                    "y": 17,
                     "width": 137,
-                    "height": 27
+                    "height": 33
                   },
                   "commonProps": {
                     "clickable": false,
@@ -643,7 +643,7 @@
                   },
                   "style": {
                     "padding": 0,
-                    "fontSize": 18,
+                    "fontSize": 21,
                     "font": "${font.desktop_theme}",
                     "textColor": "${color.text.default}",
                     "textAlign": "left"
@@ -796,10 +796,10 @@
                   "id": "icon",
                   "placement": {
                     "mode": "absolute",
-                    "x": 11,
-                    "y": 17,
-                    "width": 22,
-                    "height": 22
+                    "x": 10,
+                    "y": 15,
+                    "width": 25,
+                    "height": 25
                   },
                   "commonProps": {
                     "clickable": false,
@@ -849,7 +849,7 @@
                       },
                       "style": {
                         "padding": 0,
-                        "fontSize": 17,
+                        "fontSize": 20,
                         "font": "${font.desktop_theme}",
                         "textColor": "${color.text.default}",
                         "textAlign": "left"
@@ -955,10 +955,10 @@
                   "id": "icon",
                   "placement": {
                     "mode": "absolute",
-                    "x": 11,
-                    "y": 17,
-                    "width": 22,
-                    "height": 22
+                    "x": 10,
+                    "y": 15,
+                    "width": 25,
+                    "height": 25
                   },
                   "commonProps": {
                     "clickable": false,
@@ -1008,7 +1008,7 @@
                       },
                       "style": {
                         "padding": 0,
-                        "fontSize": 17,
+                        "fontSize": 20,
                         "font": "${font.desktop_theme}",
                         "textColor": "${color.text.default}",
                         "textAlign": "left"
@@ -1114,10 +1114,10 @@
                   "id": "icon",
                   "placement": {
                     "mode": "absolute",
-                    "x": 11,
-                    "y": 17,
-                    "width": 22,
-                    "height": 22
+                    "x": 10,
+                    "y": 15,
+                    "width": 25,
+                    "height": 25
                   },
                   "commonProps": {
                     "clickable": false,
@@ -1167,7 +1167,7 @@
                       },
                       "style": {
                         "padding": 0,
-                        "fontSize": 17,
+                        "fontSize": 20,
                         "font": "${font.desktop_theme}",
                         "textColor": "${color.text.default}",
                         "textAlign": "left"
@@ -1273,10 +1273,10 @@
                   "id": "icon",
                   "placement": {
                     "mode": "absolute",
-                    "x": 11,
-                    "y": 17,
-                    "width": 22,
-                    "height": 22
+                    "x": 10,
+                    "y": 15,
+                    "width": 25,
+                    "height": 25
                   },
                   "commonProps": {
                     "clickable": false,
@@ -1326,7 +1326,7 @@
                       },
                       "style": {
                         "padding": 0,
-                        "fontSize": 17,
+                        "fontSize": 20,
                         "font": "${font.desktop_theme}",
                         "textColor": "${color.text.default}",
                         "textAlign": "left"
@@ -1432,10 +1432,10 @@
                   "id": "icon",
                   "placement": {
                     "mode": "absolute",
-                    "x": 11,
-                    "y": 17,
-                    "width": 22,
-                    "height": 22
+                    "x": 10,
+                    "y": 15,
+                    "width": 25,
+                    "height": 25
                   },
                   "commonProps": {
                     "clickable": false,
@@ -1485,7 +1485,7 @@
                       },
                       "style": {
                         "padding": 0,
-                        "fontSize": 17,
+                        "fontSize": 20,
                         "font": "${font.desktop_theme}",
                         "textColor": "${color.text.default}",
                         "textAlign": "left"
@@ -1591,10 +1591,10 @@
                   "id": "icon",
                   "placement": {
                     "mode": "absolute",
-                    "x": 11,
-                    "y": 17,
-                    "width": 22,
-                    "height": 22
+                    "x": 10,
+                    "y": 15,
+                    "width": 25,
+                    "height": 25
                   },
                   "commonProps": {
                     "clickable": false,
@@ -1644,7 +1644,7 @@
                       },
                       "style": {
                         "padding": 0,
-                        "fontSize": 17,
+                        "fontSize": 20,
                         "font": "${font.desktop_theme}",
                         "textColor": "${color.text.default}",
                         "textAlign": "left"

@@ -56,8 +56,9 @@ state={...state,state:'Error',error:'network error',active:false};ctx.brookesia_
 assert.equal(texts['/main/player/toggle/label'],'重试');
 console.log('Radio lifecycle, silent start, playback controls, all categories, favorites pagination, persistence, timer and hardware-volume refresh passed.');
 
-desktopTheme=1;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#101723'),'Dark desktop theme must reach the app background');
-desktopTheme=0;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#f4ebdd'),'Light desktop theme must reach the app background');
+desktopTheme=1;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#071626'),'Coast desktop theme must reach the app background');
+desktopTheme=0;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#101714'),'Jade desktop theme must reach the app background');
+desktopTheme=2;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#1A1411'),'Amber desktop theme must reach the player');
 
 ctx.brookesia_app.on_stop();
 allowedIds=['junior-0','naps-0'];start();

@@ -78,12 +78,12 @@ assert(!resources.assets.includes('fonts/index.json'),'Runtime app documents can
 const systemFonts=JSON.parse(fs.readFileSync(path.join(__dirname,'../../../platform/super_s3_216/littlefs/system/fonts/index.json'),'utf8'));
 assert.deepEqual(systemFonts.fonts.find(f=>f.id==='audiobook_title').fallbacks,['${font.zh_CN}']);
 ctx.brookesia_app.on_action('offlineSpeak');assert.equal(calls.filter(c=>c.n==='ListenNow').length,1);ctx.brookesia_app.on_timer();assert.equal(texts['/main/tools/voice/label'],'正在听');
-const tools=screen.children.find(n=>n.id==='tools');assert.equal(tools.children.find(n=>n.id==='voice').placement.height,48);
+const tools=screen.children.find(n=>n.id==='tools');assert.equal(tools.children.find(n=>n.id==='voice').placement.height,50);
 const choice=screen.children.find(n=>n.id==='sleep').children.find(n=>n.id==='choice');
 assert.equal(choice.type,'dropdown');assert.deepEqual(choice.dropdownProps.options,['关闭','15分钟','30分钟','45分钟']);
 assert.equal(choice.bindings['dropdownProps.selectedIndex'],'selected');
 assert.deepEqual(fs.readFileSync(path.join(__dirname,'../src/res/images/launcher_icon.png')),fs.readFileSync(path.join(__dirname,'../../../themes/cartoon-q-v1/flash-fallback/audiobook.png')),'App updates must keep the Q theme icon');
-assert(screen.children.reduce((sum,n)=>sum+n.placement.height,0)+(screen.children.length-1)*screen.layout.gap+2*screen.style.padding<=400);
+assert(screen.children.every(n=>n.placement.y+n.placement.height<=480&&n.placement.x+n.placement.width<=480));
 const audioStops=calls.filter(c=>c.n==='Stop').length;
 ctx.brookesia_app.on_action('lockScreen');assert(locked);
 assert.equal(calls.filter(c=>c.n==='Stop').length,audioStops,'Screen lock must not stop the story');
@@ -128,6 +128,46 @@ assert.equal(texts['/main/player/chapter'],'小蝌蚪找妈妈');
 assert.equal(JSON.parse(stored['/littlefs/audiobook-bookmark.json']).path,tracks[2].path);
 console.log('Story titles passed: legacy titles and 11 new Chinese filenames, chapter changes and bookmark resume');
 
+// Match by filename/title, never by scan order. The first legacy story is retired.
+const currentLibrary=JSON.parse(fs.readFileSync(path.join(__dirname,'../../../samples/stories/library-20261103.json'),'utf8'));
+const actualCases=storyCases.filter(([file])=>file!=='01-xiaoma-yueliang.mp3'&&!['另一篇故事.MP3','new-story.wav'].includes(file))
+ .concat(currentLibrary.stories.map(s=>[s.filename,s.title])).reverse();
+assert.equal(actualCases.length,30);
+const images=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/res/images/index.json'),'utf8')).images;
+const coverCalls=()=>calls.filter(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/player/cover');
+const coverId=()=>coverCalls().at(-1).a.Src;
+const distinct=new Map();
+tracks=actualCases.map(([file])=>({path:'/sdcard/audiobooks/bedtime/'+file}));
+stored={};state={path:'',state:'Idle',active:false,position:0,duration:0};
+vm.runInContext(code,ctx);ctx.brookesia_app.on_start();
+for(let i=0;i<tracks.length;i++){
+ state={...state,path:tracks[i].path,state:'Playing',active:true,position:8,duration:90};
+ ctx.brookesia_app.on_timer();
+ assert.equal(texts['/main/player/chapter'],actualCases[i][1]);
+ const id=coverId(),art=images.find(im=>im.id===id);
+ assert.match(id,/^story_/);
+ assert.equal(art.preload,false);
+ const png=fs.readFileSync(path.join(__dirname,'../src/res/images',art.src));
+ assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[204,136]);
+ distinct.set(require('node:crypto').createHash('sha256').update(png).digest('hex'),id);
+ const count=coverCalls().length;ctx.brookesia_app.on_timer();
+ assert.equal(coverCalls().length,count,'Do not decode an unchanged story every second');
+}
+assert.equal(distinct.size,30);
+const restored=coverId();ctx.brookesia_app.on_pause();ctx.brookesia_app.on_resume();
+assert.equal(coverId(),restored);
+ctx.brookesia_app.on_action('shelf');
+assert.equal(texts['/main/library/page'],'8 / 8');
+ctx.brookesia_app.on_action('shelfNext');
+assert.equal(texts['/main/library/page'],'1 / 8');
+ctx.brookesia_app.on_action('story2');
+assert.equal(state.path,tracks[2].path);
+assert.equal(texts['/main/player/chapter'],actualCases[2][1]);
+ctx.brookesia_app.on_action('mark');
+assert.equal(JSON.parse(stored['/littlefs/audiobook-bookmark.json']).path,tracks[2].path);
+ctx.brookesia_app.on_stop();
+console.log('Verified 30 distinct covers, phone transitions, shelf paging, resume and manual bookmark.');
+
 // Real EOF transitions: sequence stops at the end, shuffle excludes the current
 // chapter, and repeat-one restarts at zero without defeating sleep completion.
 function setup(mode,count=2){
@@ -137,7 +177,7 @@ function setup(mode,count=2){
  vm.runInContext(code,ctx);ctx.brookesia_app.on_start();ctx.brookesia_app.on_action('toggle');
 }
 function finish(){state={...state,state:'Ended',position:60,active:false};ctx.brookesia_app.on_timer();}
-setup('sequence');finish();assert.equal(state.path,tracks[1].path);assert.equal(state.position,0);
+setup('sequence');assert.equal(coverId(),'cover_book');finish();assert.equal(state.path,tracks[1].path);assert.equal(state.position,0);
 let before=calls.filter(c=>c.n==='Play').length;finish();ctx.brookesia_app.on_timer();
 assert.equal(calls.filter(c=>c.n==='Play').length,before,'Sequential last chapter must stop');
 ctx.brookesia_app.on_stop();assert.equal(JSON.parse(stored['/littlefs/audiobook-bookmark.json']).position,0);
@@ -158,19 +198,19 @@ setup('repeat_one',0);finish();assert.equal(state.path,'');
 setup('sequence');before=calls.filter(c=>c.n==='Play').length;
 for(const mode of ['random','repeat_one','sequence']){
  ctx.brookesia_app.on_action('playMode');assert.equal(JSON.parse(stored['/littlefs/audiobook-play-mode.json']).mode,mode);
- assert.equal(calls.filter(c=>c.n==='SetViewSrc').at(-1).a.Src,'mode_'+mode);
+ assert.equal(calls.filter(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/tools/mode/icon').at(-1).a.Src,'mode_'+mode);
 }
 assert.equal(calls.filter(c=>c.n==='Play').length,before,'Mode changes must not interrupt playback');
 setup('random');ctx.brookesia_app.on_stop();vm.runInContext(code,ctx);ctx.brookesia_app.on_start();
-assert.equal(calls.filter(c=>c.n==='SetViewSrc').at(-1).a.Src,'mode_random','Saved mode must survive app restart');
-setup('invalid');assert.equal(calls.filter(c=>c.n==='SetViewSrc').at(-1).a.Src,'mode_sequence');
+assert.equal(calls.filter(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/tools/mode/icon').at(-1).a.Src,'mode_random','Saved mode must survive app restart');
+setup('invalid');assert.equal(calls.filter(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/tools/mode/icon').at(-1).a.Src,'mode_sequence');
 const savedBookmark=stored['/littlefs/audiobook-bookmark.json'];
 state={...state,path:'/sdcard/audiobooks/removed.wav',state:'SleepEnded',active:false};ctx.brookesia_app.on_timer();
 assert.equal(stored['/littlefs/audiobook-bookmark.json'],savedBookmark,'Stale sleep completion for an absent track must not overwrite the bookmark');
 setup('sequence');
 ctx.brookesia.call_function('Audiobook','SetPlayMode',JSON.stringify({Mode:'repeat_one'}));
 ctx.brookesia_app.on_timer();
-assert.equal(calls.filter(c=>c.n==='SetViewSrc').at(-1).a.Src,'mode_repeat_one','Phone changes update the open device page');
+assert.equal(calls.filter(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/tools/mode/icon').at(-1).a.Src,'mode_repeat_one','Phone changes update the open device page');
 finish();assert.equal(state.path,tracks[0].path,'Phone-selected repeat mode applies at EOF without reopening');
 console.log('Playback modes passed: EOF ordering, shuffle exclusion, repeat-one, empty/single libraries, bookmarks, sleep/stop safeguards and persistence.');
 state={...state,speed:1};ctx.brookesia_app.on_timer();
@@ -183,8 +223,9 @@ assert.equal(calls.filter(c=>c.n==='Play').length,playsBeforeSpeed,'Speed change
 state={...state,speed:0.75};ctx.brookesia_app.on_timer();assert.equal(texts['/main/tools/speed/label'],'0.75x','Phone speed changes must reach the open device UI');
 console.log('Playback speed passed: default 1x, all six rates, cycling without restart and remote synchronization.');
 
-desktopTheme=1;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#101723'),'Dark desktop theme must reach the app background');
-desktopTheme=0;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#f4ebdd'),'Light desktop theme must reach the app background');
+desktopTheme=1;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#071626'),'Coast desktop theme must reach the app background');
+desktopTheme=0;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#101714'),'Jade desktop theme must reach the app background');
+desktopTheme=2;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#1A1411'),'Amber desktop theme must reach the player');
 
 setup('sequence');
 state={...state,position:18,bytes_written:1152000};ctx.brookesia_app.on_timer();ctx.brookesia_app.on_pause();ctx.brookesia_app.on_resume();

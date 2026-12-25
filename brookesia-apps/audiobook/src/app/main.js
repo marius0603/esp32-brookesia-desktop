@@ -12,6 +12,7 @@ const storyTitles={
   '09-xuehaizi.mp3':'雪孩子',
   '10-wangyangbulao.mp3':'亡羊补牢'
 };
+const storyCovers={"咕咚":"story_01","小蝌蚪找妈妈":"story_02","乌鸦喝水":"story_03","小猴子下山":"story_04","狐假虎威":"story_05","坐井观天":"story_06","小马过河":"story_07","雪孩子":"story_08","亡羊补牢":"story_09","小公鸡和小鸭子":"story_10","树和喜鹊":"story_11","要下雨了":"story_12","棉花姑娘":"story_13","小壁虎借尾巴":"story_14","动物王国开大会":"story_15","一分钟":"story_16","文具的家":"story_17","小松鼠找花生果":"story_18","小山羊和小灰兔":"story_19","狐狸和乌鸦":"story_20","自己去吧":"story_21","一次比一次有进步":"story_22","借生日":"story_23","小熊住山洞":"story_24","小柳树和小枣树":"story_25","酸的和甜的":"story_26","称赞":"story_27","纸船和风筝":"story_28","小鹿的玫瑰花":"story_29","小蜗牛":"story_30","小马和月亮灯":"story_31"};
 const sleepMinutes=[0,15,30,45];
 const speeds=[0.5,0.75,1,1.25,1.5,2];
 let speed=1;
@@ -19,40 +20,74 @@ const playModes=['sequence','random','repeat_one'];
 let playMode='sequence';
 let gui, audio, storage, modes, timer, playback, localVoice, tracks=[], index=0, current=null, playing=null, hidden=false, cache={}, volume=20, bookmark=null, lastSaved=0,sleepSelected=-1;
 // AUDIO_THEME_BEGIN
-let audioThemeDark=false,audioThemeIndex=-1,audioThemeCore;
-const audioThemeNodes=[["/main","audioThemebgColor","root"],["/main/header","audioThemebgColor","panel"],["/main/header","audioThemeborderColor","border"],["/main/header/volume","audioThemetextColor","text"],["/main/header/lock","audioThemebgColor","button"],["/main/header/lock","audioThemeborderColor","border"],["/main/header/lock/label","audioThemetextColor","text"],["/main/player","audioThemebgColor","panel"],["/main/player","audioThemeborderColor","border"],["/main/player","audioThemebgGradientColor","panel"],["/main/player/chapter","audioThemetextColor","text"],["/main/player/progress","audioThemetextColor","text"],["/main/player/status","audioThemetextColor","text"],["/main/transport/previous","audioThemebgColor","button"],["/main/transport/previous/label","audioThemetextColor","text"],["/main/transport/toggle","audioThemebgColor","button"],["/main/transport/toggle/label","audioThemetextColor","text"],["/main/transport/next","audioThemebgColor","button"],["/main/transport/next/label","audioThemetextColor","text"],["/main/sleep","audioThemebgColor","panel"],["/main/sleep","audioThemeborderColor","border"],["/main/sleep/label","audioThemetextColor","text"],["/main/sleep/choice","audioThemebgColor","button"],["/main/sleep/choice","audioThemetextColor","text"],["/main/sleep/choice","audioThemeborderColor","border"],["/main/sleep/sleepStatus","audioThemetextColor","text"],["/main/tools","audioThemebgColor","panel"],["/main/tools","audioThemeborderColor","border"],["/main/tools/voice","audioThemebgColor","button"],["/main/tools/voice","audioThemeborderColor","border"],["/main/tools/voice/label","audioThemetextColor","text"],["/main/tools/speed","audioThemebgColor","button"],["/main/tools/speed","audioThemeborderColor","border"],["/main/tools/speed/label","audioThemetextColor","text"],["/main/tools/mode","audioThemebgColor","button"],["/main/tools/mode","audioThemeborderColor","border"]];
+// The native foreground palette resolves the surface tokens for each layout.
+let audioThemeIndex=-1, audioThemeCore;
 function audioThemeColor(value){
- const selected=['#e8c477','#e5ad70','#ffedcf','#ffebc7'].includes(value);
- return selected?(audioThemeDark?'#715d3c':'#e8c477'):(audioThemeDark?'#27364b':'#fffaf1');
+ return ['#e8c477','#e5ad70','#ffedcf','#ffebc7'].includes(value)?'#273721':'#1D2922';
 }
 function applyAudioTheme(mode){
- if(!audioThemeCore)audioThemeCore=brookesia.start_service('SystemCore');
- const index=call(audioThemeCore,'GetEnvironment').theme_id==='dark'?1:0;
+ const index=Number(mode.desktop_theme_index)||0;
  if(audioThemeIndex===index&&cache.__audioTheme)return;
- audioThemeIndex=index;audioThemeDark=index===1;cache={};
- const palette=audioThemeDark?{root:'#101723',panel:'#192436',button:'#27364b',text:'#f6ecd9',border:'#52647c',accent:'#b99b65'}:{root:'#f4ebdd',panel:'#fff5e6',button:'#fffaf1',text:'#60442f',border:'#c8b18c',accent:'#d6ad6e'};
- for(const entry of audioThemeNodes)call(gui,'SetBinding',{Path:entry[0],Key:entry[1],Value:palette[entry[2]]});
+ audioThemeIndex=index;
+ call(gui,'SetBinding',{Path:'/main',Key:'audioThemebgColor',Value:['#101714','#071626','#1A1411'][index]||'#101714'});
  cache.__audioTheme=true;
- if(typeof view!=='undefined'&&view==='timer')renderTimer();
- if(typeof screen!=='undefined'&&screen==='timer')renderTimer();
- if(typeof screen!=='undefined'&&screen==='stations')renderList();
+}
+function closePlayer(){
+ if(!audioThemeCore)audioThemeCore=brookesia.start_service('SystemCore');
+ const a=call(audioThemeCore,'GetActiveApp');
+ if(a&&a.manifest&&a.manifest.id==='local.audiobook')call(audioThemeCore,'RequestCloseApp',{AppId:a.app_id});
+}
+function updateBar(s){
+ const pct=s.duration>0?Math.max(1,Math.min(394,Math.round((s.position||0)*394/s.duration))):1;
+ if(hidden||cache.bar===pct)return;
+ call(gui,'SetBinding',{Path:'/main/player/track/fill',Key:'width',Value:String(pct)});
+ cache.bar=pct;
 }
 // AUDIO_THEME_END
 function call(handle,name,args){const r=JSON.parse(brookesia.call_function(handle,name,JSON.stringify(args||{})));if(!r.success)throw new Error(r.error||r.error_message||name);return r.data;}
 const textPaths={volume:'header/volume',chapter:'player/chapter',progress:'player/progress',status:'player/status',sleepStatus:'sleep/sleepStatus'};
-function text(id,value){value=String(value);if(cache[id]===value||hidden)return;call(gui,'SetText',{Path:'/main/'+(textPaths[id]||id),Text:value});cache[id]=value;}
+function text(id,value){value=String(value);
+ if(id==='transport/toggle/label'&&!hidden&&cache.transportIcon!==value){
+  const symbol={'暂停':'pause','停止':'stop','重试':'retry'}[value]||'play';
+  call(gui,'SetViewSrc',{Path:'/main/transport/toggle/symbol',Src:'player_'+symbol});
+  cache.transportIcon=value;
+ }
+ if(cache[id]===value||hidden)return;call(gui,'SetText',{Path:'/main/'+(textPaths[id]||id),Text:value});cache[id]=value;}
 function clock(seconds){seconds=Math.max(0,Math.floor(Number(seconds)||0));return Math.floor(seconds/3600)+':'+String(Math.floor(seconds%3600/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');}
 function validBookmark(value){return value&&typeof value.path==='string'&&Number.isFinite(value.position)&&value.position>=0&&value.position<=86400;}
 function save(){
-  if(!playing||!tracks.some(track=>track.path===playing.path)||playing.state==='Loading'||(playing.state==='Error'&&!playing.bytes_written))return;
+  if(!playing||!tracks.some(track=>track.path===playing.path)||playing.state==='Loading'||(playing.state==='Error'&&!playing.bytes_written))return false;
   const next={path:playing.path,position:playing.state==='Ended'?0:playing.position||0};
   lastSaved=Date.now();
-  try{call(storage,'FSWriteText',{Path:'/littlefs/audiobook-bookmark.json',Data:JSON.stringify(next)});bookmark=next;}
+  try{call(storage,'FSWriteText',{Path:'/littlefs/audiobook-bookmark.json',Data:JSON.stringify(next)});bookmark=next;return true;}
   catch(_){text('status','书签未保存，请检查存储');}
 }
 function syncMode(){if(hidden||cache.mode===playMode)return;call(gui,'SetViewSrc',{Path:'/main/tools/mode/icon',Src:'mode_'+playMode});cache.mode=playMode;}
 function randomIndex(){if(tracks.length<2)return index;const at=Math.floor(Math.random()*(tracks.length-1));return at>=index?at+1:at;}
 function startAt(at){index=at;current=tracks[index];bookmark={path:current.path,position:0};play();}
+let shelfPage=0,shelfOpen=false;
+function setCover(track){
+ const image=track&&storyCovers[title(track)];
+ const src=typeof image==='string'?image:'cover_book';
+ if(hidden||cache.cover===src)return;
+ try{call(gui,'SetViewSrc',{Path:'/main/player/cover',Src:src});cache.cover=src;}
+ catch(_){try{call(gui,'SetViewSrc',{Path:'/main/player/cover',Src:'cover_book'});}catch(_){}}
+}
+function shelf(open,page){
+ const pages=Math.max(1,Math.ceil(tracks.length/4));
+ shelfPage=(page+pages)%pages;
+ if(open){
+  text('library/page',(shelfPage+1)+' / '+pages);
+  for(let i=0;i<4;i++){
+   const pos=shelfPage*4+i,track=tracks[pos],path='/main/library/row'+i;
+   if(track)text('library/row'+i+'/label',(pos+1)+'   '+title(track));
+   call(gui,'SetBinding',{Path:path,Key:'rowColor',Value:index===pos?'#273721':'#1B271F'});
+   call(gui,'SetBinding',{Path:path,Key:'hidden',Value:String(!track)});
+  }
+ }
+ if(open!==shelfOpen)call(gui,'SetBinding',{Path:'/main/library',Key:'hidden',Value:String(!open)});
+ shelfOpen=open;
+}
 function refresh(){
   const result=call(audio,'List');tracks=Array.isArray(result.tracks)?result.tracks:[];
   if(tracks.length){const at=bookmark?tracks.findIndex(t=>t.path===bookmark.path):-1;index=at>=0?at:Math.min(index,tracks.length-1);current=tracks[index];text('chapter',title(current));text('status','第 '+(index+1)+' / '+tracks.length+' 章');}
@@ -80,13 +115,15 @@ function poll(){
   speed=speeds.includes(next.speed)?next.speed:1;text('tools/speed/label',speed+'x');
   syncSleep(next);
   const actual=tracks.findIndex(t=>t.path===next.path);
-  if(actual>=0&&(!current||current.path!==next.path)){index=actual;current=tracks[index];text('chapter',title(current));}
+  if(actual>=0&&(next.active||next.state==='Ended'||next.state==='SleepEnded')&&(!current||current.path!==next.path)){index=actual;current=tracks[index];text('chapter',title(current));}
   if(playing&&playing.state!=='Ended'&&next.state==='Ended'&&actual>=0){
     playing=next;bookmark={path:next.path,position:0};save();
     if(playMode==='repeat_one'){startAt(index);return;}
     if(playMode==='random'){startAt(randomIndex());return;}
     if(index+1<tracks.length){startAt(index+1);return;}
   }
+  setCover(current);
+  updateBar(current&&next.path===current.path?next:{});
   const sleepJustEnded=next.state==='SleepEnded'&&(!playing||playing.state!=='SleepEnded');
   playing=next;
   if(next.path==='@tone'&&next.active)text('status','正在播放测试音');
@@ -99,11 +136,23 @@ function poll(){
   try{const sound=call(modes,'GetState');applyAudioTheme(sound);volume=call(playback,'GetVolume');text('volume',sound.do_not_disturb?'音量 '+sound.resume_volume+'% · 静音':'音量 '+volume+'%');}catch(_){}
   try{const local=call(localVoice,'GetState');text('tools/voice/label',local.listening?'正在听':'语音控制');if(local.error&&next.state!=='Error')text('status','离线语音：'+local.error);}catch(_){}
   if((sleepJustEnded||next.state==='Error'&&next.bytes_written&&Date.now()-lastSaved>15000)&&actual>=0)save();
-  text('progress',clock(next.position)+(next.duration?' / '+clock(next.duration):''));
+  text('progress',current&&next.path===current.path?clock(next.position)+(next.duration?' / '+clock(next.duration):''):clock(current&&bookmark&&current.path===bookmark.path?bookmark.position:0));
   text('transport/toggle/label',next.active&&next.state!=='Paused'?'暂停':'播放');
   if(next.active&&next.path!=='@tone'&&Date.now()-lastSaved>15000)save();
 }
 function action(name){
+  if(name==='returnHome'){closePlayer();return;}
+  if(name==='mark'){if(!playing||!tracks.some(t=>t.path===playing.path))text('status','请先播放');else if(save())text('status','书签已保存');return;}
+  if(name==='shelf'){shelf(true,Math.floor(index/4));return;}
+  if(name==='shelfClose'){shelf(false,0);return;}
+  if(name==='shelfNext'||name==='shelfPrev'){shelf(true,shelfPage+(name==='shelfNext'?1:-1));return;}
+  if(/^story[0-3]$/.test(name)){
+    const pos=shelfPage*4+Number(name.slice(-1));
+    if(!tracks[pos]||!shelfOpen)return;
+    shelf(false,0);save();if(pos===index&&playing&&playing.active)return;
+    if(pos===index)play();else startAt(pos);
+    return;
+  }
   if(name==='speed'){call(audio,'SetSpeed',{Speed:speeds[(speeds.indexOf(speed)+1)%speeds.length]});poll();return;}
   if(name==='playMode'){
     const shared=call(audio,'GetState');if(playModes.includes(shared.play_mode))playMode=shared.play_mode;
@@ -127,7 +176,7 @@ function action(name){
 }
 globalThis.brookesia_app={
   on_start(){gui=brookesia.start_service('SystemGui');audio=brookesia.start_service('Audiobook');modes=brookesia.start_service('DeviceModes');storage=brookesia.start_service('Storage');timer=brookesia.start_service('SystemTimer');playback=brookesia.start_service('AudioPlayback');localVoice=brookesia.start_service('OfflineVoice');
-    for(const name of ['previous','next','toggle','sleepChoice','offlineSpeak','lockScreen','playMode','speed'])call(gui,'SubscribeAction',{Action:name});
+    for(const name of ['previous','next','toggle','sleepChoice','offlineSpeak','lockScreen','playMode','speed','shelf','mark','returnHome','shelfClose','shelfNext','shelfPrev','story0','story1','story2','story3'])call(gui,'SubscribeAction',{Action:name});
     try{const saved=JSON.parse(call(storage,'FSReadText',{Path:'/littlefs/audiobook-play-mode.json'}));if(saved&&playModes.includes(saved.mode))playMode=saved.mode;}catch(_){}
     call(audio,'SetPlayMode',{Mode:playMode});
     try{const saved=JSON.parse(call(storage,'FSReadText',{Path:'/littlefs/audiobook-bookmark.json'}));bookmark=validBookmark(saved)?saved:null;}catch(_){bookmark=null;}
@@ -136,7 +185,7 @@ globalThis.brookesia_app={
   on_timer(){if(!hidden)try{poll();}catch(e){text('status',String(e));}return true;},
   on_action(name){try{action(name);}catch(e){text('status',String(e));}return true;},
   on_pause(){try{save();}catch(_){}hidden=true;return true;},
-  on_resume(){hidden=false;cache={};sleepSelected=-1;refresh();text('volume','音量 '+volume+'%');poll();return true;},
+  on_resume(){hidden=false;cache={};if(shelfOpen)shelf(false,0);sleepSelected=-1;refresh();text('volume','音量 '+volume+'%');poll();return true;},
   on_stop(){try{save();}catch(_){}try{call(audio,'Stop');}catch(_){}return true;}
 };
 })();

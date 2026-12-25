@@ -4908,9 +4908,9 @@
           "placement": {
             "mode": "absolute",
             "x": 26,
-            "y": 15,
-            "width": 66,
-            "height": 39
+            "y": 12,
+            "width": 70,
+            "height": 46
           },
           "commonProps": {
             "scrollable": false,
@@ -4919,8 +4919,8 @@
           "style": {
             "bgColor": "${color.surface.muted}",
             "borderColor": "${color.border.default}",
-            "borderWidth": 1,
-            "radius": 20,
+            "borderWidth": 0,
+            "radius": 17,
             "padding": 0
           },
           "children": [
@@ -4930,9 +4930,9 @@
               "placement": {
                 "mode": "absolute",
                 "x": 0,
-                "y": 7,
-                "width": 66,
-                "height": 28
+                "y": 8,
+                "width": 70,
+                "height": 31
               },
               "labelProps": {
                 "text": "返回"
@@ -4942,7 +4942,7 @@
               },
               "style": {
                 "textColor": "${color.text.default}",
-                "fontSize": 16,
+                "fontSize": 20,
                 "textAlign": "center"
               }
             }
@@ -4981,10 +4981,10 @@
           "id": "city",
           "placement": {
             "mode": "absolute",
-            "x": 300,
-            "y": 15,
-            "width": 154,
-            "height": 42
+            "x": 298,
+            "y": 12,
+            "width": 156,
+            "height": 46
           },
           "dropdownProps": {
             "options": [
@@ -5000,8 +5000,8 @@
             "bgColor": "${color.surface.base}",
             "textColor": "${color.text.default}",
             "borderColor": "${color.border.default}",
-            "borderWidth": 1,
-            "radius": 12,
+            "borderWidth": 0,
+            "radius": 17,
             "fontSize": 28,
             "padding": 5
           },
@@ -5047,8 +5047,8 @@
               "style": {
                 "bgColor": "${color.surface.raised}",
                 "borderColor": "${color.border.default}",
-                "borderWidth": 1,
-                "radius": 20,
+                "borderWidth": 0,
+                "radius": 17,
                 "padding": 0
               },
               "children": [
@@ -5057,10 +5057,10 @@
                   "id": "temperature",
                   "placement": {
                     "mode": "absolute",
-                    "x": 18,
-                    "y": 8,
-                    "width": 235,
-                    "height": 90
+                    "x": 17,
+                    "y": 5,
+                    "width": 260,
+                    "height": 96
                   },
                   "labelProps": {
                     "text": "--"
@@ -5070,7 +5070,7 @@
                   },
                   "style": {
                     "textColor": "${color.primary.fill}",
-                    "fontSize": 73,
+                    "fontSize": 78,
                     "textAlign": "left"
                   },
                   "bindings": {
@@ -5083,9 +5083,9 @@
                   "placement": {
                     "mode": "absolute",
                     "x": 20,
-                    "y": 101,
-                    "width": 300,
-                    "height": 27
+                    "y": 98,
+                    "width": 278,
+                    "height": 33
                   },
                   "labelProps": {
                     "text": "等待天气"
@@ -5095,7 +5095,7 @@
                   },
                   "style": {
                     "textColor": "${color.text.default}",
-                    "fontSize": 22,
+                    "fontSize": 24,
                     "textAlign": "left"
                   },
                   "bindings": {
@@ -5109,8 +5109,8 @@
                     "mode": "absolute",
                     "x": 20,
                     "y": 134,
-                    "width": 320,
-                    "height": 21
+                    "width": 392,
+                    "height": 28
                   },
                   "labelProps": {
                     "text": ""
@@ -5120,7 +5120,7 @@
                   },
                   "style": {
                     "textColor": "${color.text.muted}",
-                    "fontSize": 15,
+                    "fontSize": 17,
                     "textAlign": "left"
                   },
                   "bindings": {
@@ -5166,8 +5166,8 @@
               "style": {
                 "bgColor": "${color.surface.base}",
                 "borderColor": "${color.border.default}",
-                "borderWidth": 1,
-                "radius": 20,
+                "borderWidth": 0,
+                "radius": 17,
                 "padding": 0
               },
               "children": [
@@ -5235,7 +5235,7 @@
                   },
                   "style": {
                     "textColor": "${color.primary.fill}",
-                    "fontSize": 15,
+                    "fontSize": 17,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5261,7 +5261,7 @@
                   },
                   "style": {
                     "textColor": "${color.text.muted}",
-                    "fontSize": 14,
+                    "fontSize": 16,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5286,7 +5286,7 @@
                   },
                   "style": {
                     "textColor": "${color.primary.fill}",
-                    "fontSize": 15,
+                    "fontSize": 17,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5312,7 +5312,7 @@
                   },
                   "style": {
                     "textColor": "${color.text.muted}",
-                    "fontSize": 14,
+                    "fontSize": 16,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5337,7 +5337,7 @@
                   },
                   "style": {
                     "textColor": "${color.primary.fill}",
-                    "fontSize": 15,
+                    "fontSize": 17,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5363,7 +5363,7 @@
                   },
                   "style": {
                     "textColor": "${color.text.muted}",
-                    "fontSize": 14,
+                    "fontSize": 16,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5388,7 +5388,7 @@
                   },
                   "style": {
                     "textColor": "${color.primary.fill}",
-                    "fontSize": 15,
+                    "fontSize": 17,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5414,7 +5414,7 @@
                   },
                   "style": {
                     "textColor": "${color.text.muted}",
-                    "fontSize": 14,
+                    "fontSize": 16,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5439,7 +5439,7 @@
                   },
                   "style": {
                     "textColor": "${color.primary.fill}",
-                    "fontSize": 15,
+                    "fontSize": 17,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5465,7 +5465,7 @@
                   },
                   "style": {
                     "textColor": "${color.text.muted}",
-                    "fontSize": 14,
+                    "fontSize": 16,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5490,7 +5490,7 @@
                   },
                   "style": {
                     "textColor": "${color.primary.fill}",
-                    "fontSize": 15,
+                    "fontSize": 17,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5516,7 +5516,7 @@
                   },
                   "style": {
                     "textColor": "${color.text.muted}",
-                    "fontSize": 14,
+                    "fontSize": 16,
                     "textAlign": "center"
                   },
                   "bindings": {
@@ -5536,9 +5536,9 @@
           "placement": {
             "mode": "absolute",
             "x": 26,
-            "y": 434,
-            "width": 220,
-            "height": 23
+            "y": 426,
+            "width": 212,
+            "height": 32
           },
           "labelProps": {
             "text": ""
@@ -5548,7 +5548,7 @@
           },
           "style": {
             "textColor": "${color.text.muted}",
-            "fontSize": 14,
+            "fontSize": 16,
             "textAlign": "left"
           },
           "bindings": {
@@ -5560,10 +5560,10 @@
           "id": "refresh",
           "placement": {
             "mode": "absolute",
-            "x": 253,
-            "y": 423,
-            "width": 83,
-            "height": 43
+            "x": 240,
+            "y": 415,
+            "width": 91,
+            "height": 48
           },
           "commonProps": {
             "scrollable": false,
@@ -5572,8 +5572,8 @@
           "style": {
             "bgColor": "${color.surface.muted}",
             "borderColor": "${color.border.default}",
-            "borderWidth": 1,
-            "radius": 14,
+            "borderWidth": 0,
+            "radius": 17,
             "padding": 0
           },
           "children": [
@@ -5583,9 +5583,9 @@
               "placement": {
                 "mode": "absolute",
                 "x": 0,
-                "y": 7,
-                "width": 83,
-                "height": 34
+                "y": 8,
+                "width": 91,
+                "height": 32
               },
               "labelProps": {
                 "text": "刷新"
@@ -5595,7 +5595,7 @@
               },
               "style": {
                 "textColor": "${color.text.default}",
-                "fontSize": 17,
+                "fontSize": 20,
                 "textAlign": "center"
               }
             }
@@ -5612,10 +5612,10 @@
           "id": "detail",
           "placement": {
             "mode": "absolute",
-            "x": 346,
-            "y": 423,
-            "width": 108,
-            "height": 43
+            "x": 340,
+            "y": 415,
+            "width": 114,
+            "height": 48
           },
           "commonProps": {
             "scrollable": false,
@@ -5624,8 +5624,8 @@
           "style": {
             "bgColor": "${color.surface.muted}",
             "borderColor": "${color.border.default}",
-            "borderWidth": 1,
-            "radius": 14,
+            "borderWidth": 0,
+            "radius": 17,
             "padding": 0
           },
           "children": [
@@ -5635,9 +5635,9 @@
               "placement": {
                 "mode": "absolute",
                 "x": 0,
-                "y": 7,
-                "width": 108,
-                "height": 34
+                "y": 8,
+                "width": 114,
+                "height": 32
               },
               "labelProps": {
                 "text": "24 小时"
@@ -5647,7 +5647,7 @@
               },
               "style": {
                 "textColor": "${color.text.default}",
-                "fontSize": 17,
+                "fontSize": 20,
                 "textAlign": "center"
               }
             }

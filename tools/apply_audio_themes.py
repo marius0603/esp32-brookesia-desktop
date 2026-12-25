@@ -1,10 +1,12 @@
-"""Generate theme bindings for the three audio apps; rerun after UI generators."""
+"""Generate theme bindings for legacy audio layouts only."""
 import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
+    if 'storyCovers' in (ROOT/'brookesia-apps/audiobook/src/app/main.js').read_text(encoding='utf-8'):
+        raise SystemExit('Square players include native theme bindings. Use tools/package_square_apps.py.')
     for folder,handle,state_name in [('nursery-songs','device','d'),('audiobook','modes','sound'),('radio','modes','mode')]:
         src=ROOT/'brookesia-apps'/folder/'src'
         layout=src/'res/screens/main.json'

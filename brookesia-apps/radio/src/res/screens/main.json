@@ -5,7 +5,7 @@
     "scrollable": false
   },
   "style": {
-    "bgColor": "#fff6e8",
+    "bgColor": "#101714",
     "padding": 0,
     "borderWidth": 0
   },
@@ -34,14 +34,35 @@
       },
       "children": [
         {
+          "type": "container",
+          "id": "scene",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 18,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 24,
+            "y": 81,
+            "width": 432,
+            "height": 136
+          }
+        },
+        {
           "type": "label",
           "id": "brand",
           "placement": {
             "mode": "absolute",
-            "x": 52,
-            "y": 32,
-            "width": 220,
-            "height": 28
+            "x": 86,
+            "y": 22,
+            "width": 122,
+            "height": 42
           },
           "commonProps": {
             "scrollable": false
@@ -51,15 +72,12 @@
             "borderWidth": 0,
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
-            "fontSize": 24,
-            "textColor": "#573d30",
+            "fontSize": 26,
+            "textColor": "#F3F6ED",
             "textAlign": "left"
           },
           "labelProps": {
             "text": "小马电台"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -67,10 +85,10 @@
           "id": "connection",
           "placement": {
             "mode": "absolute",
-            "x": 310,
-            "y": 34,
-            "width": 120,
-            "height": 24
+            "x": 38,
+            "y": 94,
+            "width": 220,
+            "height": 30
           },
           "commonProps": {
             "scrollable": false
@@ -80,15 +98,12 @@
             "borderWidth": 0,
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
-            "fontSize": 15,
-            "textColor": "#638074",
-            "textAlign": "center"
+            "fontSize": 19,
+            "textColor": "#D5F588",
+            "textAlign": "left"
           },
           "labelProps": {
             "text": "Wi-Fi"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -96,10 +111,10 @@
           "id": "art",
           "placement": {
             "mode": "absolute",
-            "x": 157,
-            "y": 57,
-            "width": 166,
-            "height": 166
+            "x": 252,
+            "y": 81,
+            "width": 204,
+            "height": 136
           },
           "commonProps": {
             "scrollable": false
@@ -110,7 +125,7 @@
             "bgOpacity": 0
           },
           "imageProps": {
-            "src": "${image.radio_art}",
+            "src": "${image.cover_radio}",
             "innerAlign": "contain"
           }
         },
@@ -119,26 +134,26 @@
           "id": "lockScreen",
           "placement": {
             "mode": "absolute",
-            "x": 362,
-            "y": 143,
+            "x": 382,
+            "y": 16,
             "width": 74,
-            "height": 44
+            "height": 54
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fffaf1",
+            "bgColor": "#1B271F",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 16,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -152,10 +167,10 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 0,
-                "y": 9,
-                "width": 74,
-                "height": 27
+                "x": 2,
+                "y": 11,
+                "width": 70,
+                "height": 31
               },
               "commonProps": {
                 "scrollable": false
@@ -165,15 +180,12 @@
                 "borderWidth": 0,
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
-                "fontSize": 17,
-                "textColor": "#573d30",
+                "fontSize": 21,
+                "textColor": "#D5F588",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "锁屏"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -183,10 +195,10 @@
           "id": "title",
           "placement": {
             "mode": "absolute",
-            "x": 42,
-            "y": 215,
-            "width": 396,
-            "height": 44
+            "x": 38,
+            "y": 127,
+            "width": 231,
+            "height": 80
           },
           "commonProps": {
             "scrollable": false
@@ -196,15 +208,12 @@
             "borderWidth": 0,
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
-            "fontSize": 30,
-            "textColor": "#573d30",
-            "textAlign": "center"
+            "fontSize": 27,
+            "textColor": "#F3F6ED",
+            "textAlign": "left"
           },
           "labelProps": {
             "text": "苏州儿童广播"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -212,10 +221,10 @@
           "id": "meta",
           "placement": {
             "mode": "absolute",
-            "x": 42,
-            "y": 264,
-            "width": 396,
-            "height": 28
+            "x": 30,
+            "y": 224,
+            "width": 420,
+            "height": 26
           },
           "commonProps": {
             "scrollable": false
@@ -225,15 +234,12 @@
             "borderWidth": 0,
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
-            "fontSize": 16,
-            "textColor": "#87715e",
+            "fontSize": 18,
+            "textColor": "#A7B2A9",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "中文 · 亲子广播，按节目表播出"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -241,26 +247,26 @@
           "id": "previous",
           "placement": {
             "mode": "absolute",
-            "x": 64,
-            "y": 304,
-            "width": 102,
-            "height": 64
+            "x": 93,
+            "y": 298,
+            "width": 76,
+            "height": 76
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fffaf1",
+            "bgColor": "#1B271F",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 48,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -274,13 +280,14 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 0,
-                "y": 17,
-                "width": 102,
+                "x": 2,
+                "y": 22,
+                "width": 72,
                 "height": 32
               },
               "commonProps": {
-                "scrollable": false
+                "scrollable": false,
+                "hidden": true
               },
               "style": {
                 "padding": 0,
@@ -288,14 +295,35 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 22,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "上一台"
+              }
+            },
+            {
+              "type": "image",
+              "id": "symbol",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "style": {
+                "bgOpacity": 0,
+                "borderWidth": 0,
+                "padding": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 20,
+                "y": 20,
+                "width": 36,
+                "height": 36
+              },
+              "imageProps": {
+                "src": "${image.player_previous}",
+                "innerAlign": "contain"
               }
             }
           ]
@@ -305,26 +333,26 @@
           "id": "toggle",
           "placement": {
             "mode": "absolute",
-            "x": 180,
-            "y": 294,
-            "width": 120,
-            "height": 82
+            "x": 192,
+            "y": 288,
+            "width": 96,
+            "height": 96
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#dc9c55",
+            "bgColor": "#D5F588",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 48,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -338,28 +366,50 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 0,
-                "y": 23,
-                "width": 120,
-                "height": 37
+                "x": 2,
+                "y": 30,
+                "width": 92,
+                "height": 36
               },
               "commonProps": {
-                "scrollable": false
+                "scrollable": false,
+                "hidden": true
               },
               "style": {
                 "padding": 0,
                 "borderWidth": 0,
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
-                "fontSize": 27,
-                "textColor": "#573d30",
+                "fontSize": 26,
+                "textColor": "#172411",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "播放"
+              }
+            },
+            {
+              "type": "image",
+              "id": "symbol",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "style": {
+                "bgOpacity": 0,
+                "borderWidth": 0,
+                "padding": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 30,
+                "y": 30,
+                "width": 36,
+                "height": 36
+              },
+              "imageProps": {
+                "src": "${image.player_play}",
+                "innerAlign": "contain"
               }
             }
           ]
@@ -369,26 +419,26 @@
           "id": "next",
           "placement": {
             "mode": "absolute",
-            "x": 314,
-            "y": 304,
-            "width": 102,
-            "height": 64
+            "x": 311,
+            "y": 298,
+            "width": 76,
+            "height": 76
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fffaf1",
+            "bgColor": "#1B271F",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 48,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -402,13 +452,14 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 0,
-                "y": 17,
-                "width": 102,
+                "x": 2,
+                "y": 22,
+                "width": 72,
                 "height": 32
               },
               "commonProps": {
-                "scrollable": false
+                "scrollable": false,
+                "hidden": true
               },
               "style": {
                 "padding": 0,
@@ -416,14 +467,35 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 22,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "下一台"
+              }
+            },
+            {
+              "type": "image",
+              "id": "symbol",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "style": {
+                "bgOpacity": 0,
+                "borderWidth": 0,
+                "padding": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 20,
+                "y": 20,
+                "width": 36,
+                "height": 36
+              },
+              "imageProps": {
+                "src": "${image.player_next}",
+                "innerAlign": "contain"
               }
             }
           ]
@@ -433,10 +505,10 @@
           "id": "status",
           "placement": {
             "mode": "absolute",
-            "x": 42,
-            "y": 384,
-            "width": 396,
-            "height": 25
+            "x": 30,
+            "y": 254,
+            "width": 420,
+            "height": 29
           },
           "commonProps": {
             "scrollable": false
@@ -446,15 +518,12 @@
             "borderWidth": 0,
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
-            "fontSize": 17,
-            "textColor": "#87715e",
+            "fontSize": 19,
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "准备播放"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -462,10 +531,10 @@
           "id": "volume",
           "placement": {
             "mode": "absolute",
-            "x": 100,
-            "y": 5,
-            "width": 280,
-            "height": 24
+            "x": 206,
+            "y": 27,
+            "width": 174,
+            "height": 34
           },
           "commonProps": {
             "scrollable": false
@@ -475,15 +544,12 @@
             "borderWidth": 0,
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
-            "fontSize": 16,
-            "textColor": "#87715e",
+            "fontSize": 18,
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "音量 --%"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -491,26 +557,26 @@
           "id": "stations",
           "placement": {
             "mode": "absolute",
-            "x": 106,
-            "y": 435,
-            "width": 126,
-            "height": 31
+            "x": 24,
+            "y": 399,
+            "width": 210,
+            "height": 56
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fff6e8",
+            "bgColor": "#1B271F",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 16,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -524,10 +590,10 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 0,
-                "y": 1,
-                "width": 126,
-                "height": 30
+                "x": 2,
+                "y": 11,
+                "width": 206,
+                "height": 33
               },
               "commonProps": {
                 "scrollable": false
@@ -537,15 +603,12 @@
                 "borderWidth": 0,
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
-                "fontSize": 20,
-                "textColor": "#573d30",
+                "fontSize": 23,
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "选频道"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -555,26 +618,26 @@
           "id": "timer",
           "placement": {
             "mode": "absolute",
-            "x": 248,
-            "y": 435,
-            "width": 126,
-            "height": 31
+            "x": 246,
+            "y": 399,
+            "width": 210,
+            "height": 56
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fff6e8",
+            "bgColor": "#1B271F",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 16,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -588,10 +651,10 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 0,
-                "y": 1,
-                "width": 126,
-                "height": 30
+                "x": 2,
+                "y": 11,
+                "width": 206,
+                "height": 33
               },
               "commonProps": {
                 "scrollable": false
@@ -601,15 +664,64 @@
                 "borderWidth": 0,
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
-                "fontSize": 20,
-                "textColor": "#573d30",
+                "fontSize": 23,
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "定时"
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "id": "returnHome",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": true
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 16,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 24,
+            "y": 17,
+            "width": 52,
+            "height": 52
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "returnHome"
+            }
+          ],
+          "children": [
+            {
+              "type": "label",
+              "id": "label",
+              "labelProps": {
+                "text": "<"
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "commonProps": {
+                "clickable": false
+              },
+              "style": {
+                "font": "${font.zh_CN}",
+                "fontSize": 30,
+                "textColor": "#D5F588",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 3,
+                "y": 6,
+                "width": 46,
+                "height": 40
               }
             }
           ]
@@ -658,14 +770,11 @@
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
             "fontSize": 27,
-            "textColor": "#573d30",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "选频道"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -683,16 +792,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fff6e8",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -720,14 +829,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 20,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "返回"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -747,16 +853,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#e5ad70",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -784,14 +890,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 21,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "儿童"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -811,16 +914,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#f4e7d4",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -848,14 +951,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 21,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "音乐"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -875,16 +975,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#f4e7d4",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -912,14 +1012,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 21,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "资讯"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -939,16 +1036,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#f4e7d4",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -976,14 +1073,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 21,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "收藏"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1003,16 +1097,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fffaf1",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -1040,14 +1134,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 26,
-                "textColor": "#6d805f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "童"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             },
             {
@@ -1069,14 +1160,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 23,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "left"
               },
               "labelProps": {
                 "text": "频道"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             },
             {
@@ -1085,9 +1173,9 @@
               "placement": {
                 "mode": "absolute",
                 "x": 74,
-                "y": 43,
-                "width": 302,
-                "height": 22
+                "y": 40,
+                "width": 313,
+                "height": 28
               },
               "commonProps": {
                 "scrollable": false
@@ -1097,15 +1185,12 @@
                 "borderWidth": 0,
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
-                "fontSize": 14,
-                "textColor": "#937b65",
+                "fontSize": 16,
+                "textColor": "#F3F6ED",
                 "textAlign": "left"
               },
               "labelProps": {
                 "text": "频道说明"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1125,16 +1210,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fffaf1",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -1162,14 +1247,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 26,
-                "textColor": "#6d805f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "童"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             },
             {
@@ -1191,14 +1273,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 23,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "left"
               },
               "labelProps": {
                 "text": "频道"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             },
             {
@@ -1207,9 +1286,9 @@
               "placement": {
                 "mode": "absolute",
                 "x": 74,
-                "y": 43,
-                "width": 302,
-                "height": 22
+                "y": 40,
+                "width": 313,
+                "height": 28
               },
               "commonProps": {
                 "scrollable": false
@@ -1219,15 +1298,12 @@
                 "borderWidth": 0,
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
-                "fontSize": 14,
-                "textColor": "#937b65",
+                "fontSize": 16,
+                "textColor": "#F3F6ED",
                 "textAlign": "left"
               },
               "labelProps": {
                 "text": "频道说明"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1247,16 +1323,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fffaf1",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -1284,14 +1360,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 26,
-                "textColor": "#6d805f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "童"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             },
             {
@@ -1313,14 +1386,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 23,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "left"
               },
               "labelProps": {
                 "text": "频道"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             },
             {
@@ -1329,9 +1399,9 @@
               "placement": {
                 "mode": "absolute",
                 "x": 74,
-                "y": 43,
-                "width": 302,
-                "height": 22
+                "y": 40,
+                "width": 313,
+                "height": 28
               },
               "commonProps": {
                 "scrollable": false
@@ -1341,15 +1411,12 @@
                 "borderWidth": 0,
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
-                "fontSize": 14,
-                "textColor": "#937b65",
+                "fontSize": 16,
+                "textColor": "#F3F6ED",
                 "textAlign": "left"
               },
               "labelProps": {
                 "text": "频道说明"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1369,16 +1436,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fff6e8",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -1406,14 +1473,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 16,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "中文优先 · 英语已标注"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1462,14 +1526,11 @@
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
             "fontSize": 27,
-            "textColor": "#573d30",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "睡眠定时"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1487,16 +1548,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fff6e8",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -1524,14 +1585,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 20,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "返回"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1555,14 +1613,11 @@
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
             "fontSize": 19,
-            "textColor": "#87715e",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "到时停止播放，陪你安心入睡"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1584,14 +1639,11 @@
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
             "fontSize": 30,
-            "textColor": "#b47f4a",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "晚安电台"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1609,16 +1661,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fffaf1",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -1646,14 +1698,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 28,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "关闭"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1673,16 +1722,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fffaf1",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -1710,14 +1759,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 28,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "15 分钟"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1737,16 +1783,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fffaf1",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -1774,14 +1820,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 28,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "30 分钟"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1801,16 +1844,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#fffaf1",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -1838,14 +1881,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 28,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "45 分钟"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1869,14 +1909,11 @@
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
             "fontSize": 16,
-            "textColor": "#937b65",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "持续收听，不自动停止"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1894,16 +1931,16 @@
           },
           "style": {
             "padding": 0,
-            "borderWidth": 1,
+            "borderWidth": 0,
             "bgOpacity": 255,
-            "bgColor": "#dca05e",
+            "bgColor": "#1D2922",
             "borderColor": "#e1cdb5",
-            "radius": 20
+            "radius": 15,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -1931,14 +1968,11 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 25,
-                "textColor": "#573d30",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "确定"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]

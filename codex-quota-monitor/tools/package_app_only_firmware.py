@@ -22,7 +22,7 @@ def main():
     revision = int(match[1]) if match else -1
 
     def since(first):
-        return first <= revision <= 101
+        return first <= revision <= 102
 
     config = json.loads((build / 'flasher_args.json').read_text(encoding='utf-8'))
     keep = {offset: name for offset, name in config['flash_files'].items()
@@ -108,6 +108,10 @@ def main():
     if since(101):
         manifest['features'].update(aquarium_opaque_rows=True, aquarium_swim_phases=6,
                                     aquarium_living_reef=True, aquarium_app='0.1.10')
+    if since(102):
+        manifest['features'].update(reclaim_decoded_images_before_app_start=True,
+                                    aquarium_app=versions['apps']['local.aquarium'],
+                                    square_apps=versions['apps'])
     if since(91):
         manifest['features'].update(weather_surface_palette=True)
         if since(100):
@@ -257,6 +261,8 @@ def main():
             'The partition table is included for comparison; the updater writes only the application.\n'
             'NVS, LittleFS, installed apps and SD contents are preserved.\n'
             'After reboot install the matching application packages described in the release documentation.\n'
+            + ('For the s3.101 desktop, run deploy_square_control_themes.py --home-only and deploy_square_suite.py over USB, then restart.\n'
+               if since(102) else '')
             + ('When upgrading from s3.99 run deploy_square_control_themes.py --home-only then restart.\n'
                if since(100) else '')
             + ('On s3.92, run deploy_square_control_themes.py --controls-ui-only after flashing an s3.91 installation, then restart. Earlier releases also need the matching s3.91 resources.\n'

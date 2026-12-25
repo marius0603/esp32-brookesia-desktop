@@ -1834,9 +1834,9 @@
           "id": "page0",
           "placement": {
             "mode": "absolute",
-            "x": 218,
+            "x": 191,
             "y": 465,
-            "width": 8,
+            "width": 9,
             "height": 8
           },
           "commonProps": {
@@ -1851,7 +1851,9 @@
             "radius": 4
           },
           "bindings": {
-            "style.bgColor": "color"
+            "style.bgColor": "color",
+            "placement.width": "width",
+            "placement.x": "x"
           }
         },
         {
@@ -1859,9 +1861,9 @@
           "id": "page1",
           "placement": {
             "mode": "absolute",
-            "x": 236,
+            "x": 232,
             "y": 465,
-            "width": 8,
+            "width": 9,
             "height": 8
           },
           "commonProps": {
@@ -1876,7 +1878,9 @@
             "radius": 4
           },
           "bindings": {
-            "style.bgColor": "color"
+            "style.bgColor": "color",
+            "placement.width": "width",
+            "placement.x": "x"
           }
         },
         {
@@ -1884,9 +1888,9 @@
           "id": "page2",
           "placement": {
             "mode": "absolute",
-            "x": 254,
+            "x": 273,
             "y": 465,
-            "width": 8,
+            "width": 9,
             "height": 8
           },
           "commonProps": {
@@ -1901,7 +1905,9 @@
             "radius": 4
           },
           "bindings": {
-            "style.bgColor": "color"
+            "style.bgColor": "color",
+            "placement.width": "width",
+            "placement.x": "x"
           }
         }
       ],

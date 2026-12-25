@@ -33,17 +33,17 @@
       "id": "title",
       "placement": {
         "mode": "absolute",
-        "x": 36,
-        "y": 22,
-        "width": 230,
-        "height": 32
+        "x": 25,
+        "y": 17,
+        "width": 226,
+        "height": 40
       },
       "commonProps": {
         "scrollable": false
       },
       "style": {
         "font": "${font.zh_CN}",
-        "fontSize": 25,
+        "fontSize": 26,
         "textColor": "#584734",
         "textAlign": "center",
         "padding": 0,
@@ -62,17 +62,17 @@
       "id": "count",
       "placement": {
         "mode": "absolute",
-        "x": 266,
-        "y": 28,
-        "width": 130,
-        "height": 28
+        "x": 242,
+        "y": 18,
+        "width": 132,
+        "height": 36
       },
       "commonProps": {
         "scrollable": false
       },
       "style": {
         "font": "${font.zh_CN}",
-        "fontSize": 19,
+        "fontSize": 20,
         "textColor": "#584734",
         "textAlign": "center",
         "padding": 0,
@@ -91,10 +91,10 @@
       "id": "pause",
       "placement": {
         "mode": "absolute",
-        "x": 394,
-        "y": 22,
-        "width": 62,
-        "height": 38
+        "x": 374,
+        "y": 14,
+        "width": 81,
+        "height": 46
       },
       "commonProps": {
         "scrollable": false,
@@ -105,7 +105,8 @@
         "padding": 0,
         "borderWidth": 0,
         "radius": 16,
-        "bgColor": "#e4ebcf"
+        "bgColor": "#1B271F",
+        "bgOpacity": 255
       },
       "bindings": {
         "placement.x": "x",
@@ -127,10 +128,10 @@
           "id": "label",
           "placement": {
             "mode": "absolute",
-            "x": 0,
-            "y": 5,
-            "width": 62,
-            "height": 28
+            "x": 2,
+            "y": 7,
+            "width": 77,
+            "height": 31
           },
           "commonProps": {
             "scrollable": false
@@ -138,7 +139,7 @@
           "style": {
             "font": "${font.zh_CN}",
             "fontSize": 21,
-            "textColor": "#584734",
+            "textColor": "#F3F6ED",
             "textAlign": "center",
             "padding": 0,
             "bgOpacity": 0,
@@ -158,17 +159,17 @@
       "id": "status",
       "placement": {
         "mode": "absolute",
-        "x": 42,
-        "y": 57,
-        "width": 396,
-        "height": 24
+        "x": 25,
+        "y": 65,
+        "width": 430,
+        "height": 29
       },
       "commonProps": {
         "scrollable": false
       },
       "style": {
         "font": "${font.zh_CN}",
-        "fontSize": 17,
+        "fontSize": 18,
         "textColor": "#584734",
         "textAlign": "center",
         "padding": 0,
@@ -187,8 +188,8 @@
       "id": "viewport",
       "placement": {
         "mode": "absolute",
-        "x": 78,
-        "y": 82,
+        "x": 24,
+        "y": 115,
         "width": 324,
         "height": 324
       },
@@ -281,8 +282,8 @@
                     "mode": "absolute",
                     "x": 0,
                     "y": 0,
-                    "width": 360,
-                    "height": 360
+                    "width": 180,
+                    "height": 180
                   },
                   "commonProps": {
                     "scrollable": false,
@@ -314,10 +315,10 @@
                   "id": "tile1",
                   "placement": {
                     "mode": "absolute",
-                    "x": 360,
+                    "x": 180,
                     "y": 0,
-                    "width": 360,
-                    "height": 360
+                    "width": 180,
+                    "height": 180
                   },
                   "commonProps": {
                     "scrollable": false,
@@ -349,10 +350,10 @@
                   "id": "tile2",
                   "placement": {
                     "mode": "absolute",
-                    "x": 0,
-                    "y": 360,
-                    "width": 360,
-                    "height": 360
+                    "x": 360,
+                    "y": 0,
+                    "width": 180,
+                    "height": 180
                   },
                   "commonProps": {
                     "scrollable": false,
@@ -384,10 +385,185 @@
                   "id": "tile3",
                   "placement": {
                     "mode": "absolute",
+                    "x": 0,
+                    "y": 180,
+                    "width": 180,
+                    "height": 180
+                  },
+                  "commonProps": {
+                    "scrollable": false,
+                    "clickable": false,
+                    "hidden": false
+                  },
+                  "style": {
+                    "padding": 0,
+                    "borderWidth": 0,
+                    "radius": 0,
+                    "bgColor": "#94b181",
+                    "bgOpacity": 0
+                  },
+                  "bindings": {
+                    "placement.x": "x",
+                    "placement.y": "y",
+                    "placement.width": "w",
+                    "placement.height": "h",
+                    "style.bgColor": "bg",
+                    "commonProps.hidden": "hidden",
+                    "canvasProps.commands": "draw"
+                  },
+                  "canvasProps": {
+                    "commands": []
+                  }
+                },
+                {
+                  "type": "canvas",
+                  "id": "tile4",
+                  "placement": {
+                    "mode": "absolute",
+                    "x": 180,
+                    "y": 180,
+                    "width": 180,
+                    "height": 180
+                  },
+                  "commonProps": {
+                    "scrollable": false,
+                    "clickable": false,
+                    "hidden": false
+                  },
+                  "style": {
+                    "padding": 0,
+                    "borderWidth": 0,
+                    "radius": 0,
+                    "bgColor": "#94b181",
+                    "bgOpacity": 0
+                  },
+                  "bindings": {
+                    "placement.x": "x",
+                    "placement.y": "y",
+                    "placement.width": "w",
+                    "placement.height": "h",
+                    "style.bgColor": "bg",
+                    "commonProps.hidden": "hidden",
+                    "canvasProps.commands": "draw"
+                  },
+                  "canvasProps": {
+                    "commands": []
+                  }
+                },
+                {
+                  "type": "canvas",
+                  "id": "tile5",
+                  "placement": {
+                    "mode": "absolute",
+                    "x": 360,
+                    "y": 180,
+                    "width": 180,
+                    "height": 180
+                  },
+                  "commonProps": {
+                    "scrollable": false,
+                    "clickable": false,
+                    "hidden": false
+                  },
+                  "style": {
+                    "padding": 0,
+                    "borderWidth": 0,
+                    "radius": 0,
+                    "bgColor": "#94b181",
+                    "bgOpacity": 0
+                  },
+                  "bindings": {
+                    "placement.x": "x",
+                    "placement.y": "y",
+                    "placement.width": "w",
+                    "placement.height": "h",
+                    "style.bgColor": "bg",
+                    "commonProps.hidden": "hidden",
+                    "canvasProps.commands": "draw"
+                  },
+                  "canvasProps": {
+                    "commands": []
+                  }
+                },
+                {
+                  "type": "canvas",
+                  "id": "tile6",
+                  "placement": {
+                    "mode": "absolute",
+                    "x": 0,
+                    "y": 360,
+                    "width": 180,
+                    "height": 180
+                  },
+                  "commonProps": {
+                    "scrollable": false,
+                    "clickable": false,
+                    "hidden": false
+                  },
+                  "style": {
+                    "padding": 0,
+                    "borderWidth": 0,
+                    "radius": 0,
+                    "bgColor": "#94b181",
+                    "bgOpacity": 0
+                  },
+                  "bindings": {
+                    "placement.x": "x",
+                    "placement.y": "y",
+                    "placement.width": "w",
+                    "placement.height": "h",
+                    "style.bgColor": "bg",
+                    "commonProps.hidden": "hidden",
+                    "canvasProps.commands": "draw"
+                  },
+                  "canvasProps": {
+                    "commands": []
+                  }
+                },
+                {
+                  "type": "canvas",
+                  "id": "tile7",
+                  "placement": {
+                    "mode": "absolute",
+                    "x": 180,
+                    "y": 360,
+                    "width": 180,
+                    "height": 180
+                  },
+                  "commonProps": {
+                    "scrollable": false,
+                    "clickable": false,
+                    "hidden": false
+                  },
+                  "style": {
+                    "padding": 0,
+                    "borderWidth": 0,
+                    "radius": 0,
+                    "bgColor": "#94b181",
+                    "bgOpacity": 0
+                  },
+                  "bindings": {
+                    "placement.x": "x",
+                    "placement.y": "y",
+                    "placement.width": "w",
+                    "placement.height": "h",
+                    "style.bgColor": "bg",
+                    "commonProps.hidden": "hidden",
+                    "canvasProps.commands": "draw"
+                  },
+                  "canvasProps": {
+                    "commands": []
+                  }
+                },
+                {
+                  "type": "canvas",
+                  "id": "tile8",
+                  "placement": {
+                    "mode": "absolute",
                     "x": 360,
                     "y": 360,
-                    "width": 360,
-                    "height": 360
+                    "width": 180,
+                    "height": 180
                   },
                   "commonProps": {
                     "scrollable": false,
@@ -847,10 +1023,10 @@
       "id": "hint",
       "placement": {
         "mode": "absolute",
-        "x": 78,
-        "y": 416,
-        "width": 148,
-        "height": 42
+        "x": 360,
+        "y": 162,
+        "width": 96,
+        "height": 88
       },
       "commonProps": {
         "scrollable": false,
@@ -861,7 +1037,8 @@
         "padding": 0,
         "borderWidth": 0,
         "radius": 16,
-        "bgColor": "#e4ebcf"
+        "bgColor": "#1B271F",
+        "bgOpacity": 255
       },
       "bindings": {
         "placement.x": "x",
@@ -883,18 +1060,18 @@
           "id": "label",
           "placement": {
             "mode": "absolute",
-            "x": 0,
-            "y": 7,
-            "width": 148,
-            "height": 28
+            "x": 3,
+            "y": 15,
+            "width": 90,
+            "height": 60
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 21,
-            "textColor": "#584734",
+            "fontSize": 20,
+            "textColor": "#F3F6ED",
             "textAlign": "center",
             "padding": 0,
             "bgOpacity": 0,
@@ -914,10 +1091,10 @@
       "id": "start",
       "placement": {
         "mode": "absolute",
-        "x": 254,
-        "y": 416,
-        "width": 148,
-        "height": 42
+        "x": 360,
+        "y": 274,
+        "width": 96,
+        "height": 88
       },
       "commonProps": {
         "scrollable": false,
@@ -928,7 +1105,8 @@
         "padding": 0,
         "borderWidth": 0,
         "radius": 16,
-        "bgColor": "#e4ebcf"
+        "bgColor": "#1B271F",
+        "bgOpacity": 255
       },
       "bindings": {
         "placement.x": "x",
@@ -950,18 +1128,18 @@
           "id": "label",
           "placement": {
             "mode": "absolute",
-            "x": 0,
-            "y": 7,
-            "width": 148,
-            "height": 28
+            "x": 3,
+            "y": 15,
+            "width": 90,
+            "height": 60
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 21,
-            "textColor": "#584734",
+            "fontSize": 20,
+            "textColor": "#F3F6ED",
             "textAlign": "center",
             "padding": 0,
             "bgOpacity": 0,

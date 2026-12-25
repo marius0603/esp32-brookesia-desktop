@@ -2,27 +2,32 @@
 const categories=['儿童','音乐','资讯','收藏'],timerOptions=[0,15,30,45];
 let gui,storage,audio,volume,modes,wifi,timer,stations=[],current=0,category='儿童',favorites=[],minutes=0,draft=0,page=0,rows=[],available=[],hidden=false,screen='player',state={},cache={};
 // AUDIO_THEME_BEGIN
-let audioThemeDark=false,audioThemeIndex=-1,audioThemeCore;
-const audioThemeNodes=[["/main","audioThemebgColor","root"],["/main/player/brand","audioThemetextColor","text"],["/main/player/connection","audioThemetextColor","text"],["/main/player/lockScreen","bg","button"],["/main/player/lockScreen","audioThemeborderColor","border"],["/main/player/lockScreen/label","audioThemetextColor","text"],["/main/player/title","audioThemetextColor","text"],["/main/player/meta","audioThemetextColor","text"],["/main/player/previous","bg","button"],["/main/player/previous","audioThemeborderColor","border"],["/main/player/previous/label","audioThemetextColor","text"],["/main/player/toggle","bg","button"],["/main/player/toggle","audioThemeborderColor","border"],["/main/player/toggle/label","audioThemetextColor","text"],["/main/player/next","bg","button"],["/main/player/next","audioThemeborderColor","border"],["/main/player/next/label","audioThemetextColor","text"],["/main/player/status","audioThemetextColor","text"],["/main/player/volume","audioThemetextColor","text"],["/main/player/stations","bg","button"],["/main/player/stations","audioThemeborderColor","border"],["/main/player/stations/label","audioThemetextColor","text"],["/main/player/timer","bg","button"],["/main/player/timer","audioThemeborderColor","border"],["/main/player/timer/label","audioThemetextColor","text"],["/main/stations/title","audioThemetextColor","text"],["/main/stations/back","bg","button"],["/main/stations/back","audioThemeborderColor","border"],["/main/stations/back/label","audioThemetextColor","text"],["/main/stations/cat0","bg","button"],["/main/stations/cat0","audioThemeborderColor","border"],["/main/stations/cat0/label","audioThemetextColor","text"],["/main/stations/cat1","bg","button"],["/main/stations/cat1","audioThemeborderColor","border"],["/main/stations/cat1/label","audioThemetextColor","text"],["/main/stations/cat2","bg","button"],["/main/stations/cat2","audioThemeborderColor","border"],["/main/stations/cat2/label","audioThemetextColor","text"],["/main/stations/cat3","bg","button"],["/main/stations/cat3","audioThemeborderColor","border"],["/main/stations/cat3/label","audioThemetextColor","text"],["/main/stations/row0","bg","button"],["/main/stations/row0","audioThemeborderColor","border"],["/main/stations/row0/symbol","audioThemetextColor","text"],["/main/stations/row0/name","audioThemetextColor","text"],["/main/stations/row0/sub","audioThemetextColor","text"],["/main/stations/row1","bg","button"],["/main/stations/row1","audioThemeborderColor","border"],["/main/stations/row1/symbol","audioThemetextColor","text"],["/main/stations/row1/name","audioThemetextColor","text"],["/main/stations/row1/sub","audioThemetextColor","text"],["/main/stations/row2","bg","button"],["/main/stations/row2","audioThemeborderColor","border"],["/main/stations/row2/symbol","audioThemetextColor","text"],["/main/stations/row2/name","audioThemetextColor","text"],["/main/stations/row2/sub","audioThemetextColor","text"],["/main/stations/footer","bg","button"],["/main/stations/footer","audioThemeborderColor","border"],["/main/stations/footer/label","audioThemetextColor","text"],["/main/timer/title","audioThemetextColor","text"],["/main/timer/back","bg","button"],["/main/timer/back","audioThemeborderColor","border"],["/main/timer/back/label","audioThemetextColor","text"],["/main/timer/sub","audioThemetextColor","text"],["/main/timer/moon","audioThemetextColor","text"],["/main/timer/choice0","bg","button"],["/main/timer/choice0","audioThemeborderColor","border"],["/main/timer/choice0/label","audioThemetextColor","text"],["/main/timer/choice1","bg","button"],["/main/timer/choice1","audioThemeborderColor","border"],["/main/timer/choice1/label","audioThemetextColor","text"],["/main/timer/choice2","bg","button"],["/main/timer/choice2","audioThemeborderColor","border"],["/main/timer/choice2/label","audioThemetextColor","text"],["/main/timer/choice3","bg","button"],["/main/timer/choice3","audioThemeborderColor","border"],["/main/timer/choice3/label","audioThemetextColor","text"],["/main/timer/note","audioThemetextColor","text"],["/main/timer/confirm","bg","button"],["/main/timer/confirm","audioThemeborderColor","border"],["/main/timer/confirm/label","audioThemetextColor","text"]];
+// The native foreground palette resolves the surface tokens for each layout.
+let audioThemeIndex=-1, audioThemeCore;
 function audioThemeColor(value){
- const selected=['#e8c477','#e5ad70','#ffedcf','#ffebc7'].includes(value);
- return selected?(audioThemeDark?'#715d3c':'#e8c477'):(audioThemeDark?'#27364b':'#fffaf1');
+ return ['#e8c477','#e5ad70','#ffedcf','#ffebc7'].includes(value)?'#273721':'#1D2922';
 }
 function applyAudioTheme(mode){
- if(!audioThemeCore)audioThemeCore=brookesia.start_service('SystemCore');
- const index=call(audioThemeCore,'GetEnvironment').theme_id==='dark'?1:0;
+ const index=Number(mode.desktop_theme_index)||0;
  if(audioThemeIndex===index&&cache.__audioTheme)return;
- audioThemeIndex=index;audioThemeDark=index===1;cache={};
- const palette=audioThemeDark?{root:'#101723',panel:'#192436',button:'#27364b',text:'#f6ecd9',border:'#52647c',accent:'#b99b65'}:{root:'#f4ebdd',panel:'#fff5e6',button:'#fffaf1',text:'#60442f',border:'#c8b18c',accent:'#d6ad6e'};
- for(const entry of audioThemeNodes)call(gui,'SetBinding',{Path:entry[0],Key:entry[1],Value:palette[entry[2]]});
+ audioThemeIndex=index;
+ call(gui,'SetBinding',{Path:'/main',Key:'audioThemebgColor',Value:['#101714','#071626','#1A1411'][index]||'#101714'});
  cache.__audioTheme=true;
- if(typeof view!=='undefined'&&view==='timer')renderTimer();
- if(typeof screen!=='undefined'&&screen==='timer')renderTimer();
- if(typeof screen!=='undefined'&&screen==='stations')renderList();
+}
+function closePlayer(){
+ if(!audioThemeCore)audioThemeCore=brookesia.start_service('SystemCore');
+ const a=call(audioThemeCore,'GetActiveApp');
+ if(a&&a.manifest&&a.manifest.id==='local.radio')call(audioThemeCore,'RequestCloseApp',{AppId:a.app_id});
 }
 // AUDIO_THEME_END
 function call(h,n,p){const r=JSON.parse(brookesia.call_function(h,n,JSON.stringify(p||{})));if(!r.success)throw Error(r.error||r.error_message||n);return r.data;}
-function text(path,value){value=String(value);if(hidden||cache[path]===value)return;call(gui,'SetText',{Path:'/main/'+path,Text:value});cache[path]=value;}
+function text(path,value){value=String(value);
+ if(path==='player/toggle/label'&&!hidden&&cache.transportIcon!==value){
+  const symbol={'暂停':'pause','停止':'stop','重试':'retry'}[value]||'play';
+  call(gui,'SetViewSrc',{Path:'/main/player/toggle/symbol',Src:'player_'+symbol});
+  cache.transportIcon=value;
+ }
+ if(hidden||cache[path]===value)return;call(gui,'SetText',{Path:'/main/'+path,Text:value});cache[path]=value;}
 function bind(path,key,value){if(key==='bg')value=audioThemeColor(value);value=String(value);const k=path+':'+key;if(hidden||cache[k]===value)return;call(gui,'SetBinding',{Path:'/main/'+path,Key:key,Value:value});cache[k]=value;}
 function save(){try{call(storage,'FSWriteText',{Path:'/littlefs/radio-settings.json',Data:JSON.stringify({station:stations[current].id,favorites:favorites})});}catch(_){text('player/status','设置保存失败');}}
 function show(next){screen=next;for(const p of ['player','stations','timer'])bind(p,'hidden',p!==next);if(next==='stations')renderList();if(next==='timer'){draft=minutes;renderTimer();}}
@@ -68,6 +73,7 @@ function poll(){
  renderPlayer();
 }
 function action(name){
+ if(name==='returnHome'){closePlayer();return;}
  if(name==='stations'){page=0;show('stations');return;}if(name==='back'||name==='timerBack'){show('player');return;}if(name==='timer'){show('timer');return;}
  if(name.indexOf('cat')===0){category=categories[Number(name.slice(3))];page=0;renderList();return;}
  if(name.indexOf('row')===0){const r=rows[Number(name.slice(3))];if(r)play(r.i);return;}
@@ -83,7 +89,7 @@ globalThis.brookesia_app={
   available=[];current=0;
   try{stations=JSON.parse(call(storage,'FSReadText',{Path:'/littlefs/apps/local.radio/app/catalog.json'}));}catch(_){stations=JSON.parse(call(storage,'FSReadText',{Path:'/sdcard/apps/local.radio/app/catalog.json'}));}
   try{const saved=JSON.parse(call(storage,'FSReadText',{Path:'/littlefs/radio-settings.json'}));favorites=Array.isArray(saved.favorites)?saved.favorites.filter(id=>stations.some(s=>s.id===id)):[];const at=stations.findIndex(s=>s.id===saved.station);if(at>=0)current=at;}catch(_){}
-  const actions=['stations','back','timerBack','timer','timerConfirm','listNext','lockScreen','previous','next','toggle','cat0','cat1','cat2','cat3','row0','row1','row2','choice0','choice1','choice2','choice3'];
+  const actions=['returnHome','stations','back','timerBack','timer','timerConfirm','listNext','lockScreen','previous','next','toggle','cat0','cat1','cat2','cat3','row0','row1','row2','choice0','choice1','choice2','choice3'];
   for(const n of actions)call(gui,'SubscribeAction',{Action:n});hidden=false;cache={};show('player');poll();call(timer,'StartPeriodic',{Name:'radio',IntervalMs:1000});return true;},
  on_action(name){try{action(name);}catch(e){if(screen==='stations')show('player');text('player/status',String(e));if(screen==='timer')text('timer/note',String(e));}return true;},
  on_timer(){if(!hidden)try{poll();}catch(_){text('player/status','服务不可用');}return true;},

@@ -147,7 +147,8 @@ def launcher():
     index = load('square-control-themes/shell/images/square-images.json')
     for src,id_,w,h in [('ocean','home.ocean',214,106),('book','home.book',214,106),
                         ('coast','home.coast',480,174),('fish','local.aquarium',43,43)]:
-        index['images'].append(dict(id='square.'+id_,src='home-'+src+'.png',width=w,height=h,preload=src=='fish'))
+        ext = '.png' if src == 'fish' else '.bin'
+        index['images'].append(dict(id='square.'+id_,src='home-'+src+ext,width=w,height=h,preload=src=='fish'))
     save('shell/images/square-images.json',index)
 
 
@@ -175,7 +176,22 @@ def controls():
         child(page,name)['bindings']={'commonProps.hidden':'home_hidden'}
     for name in ['quiet','lock']:
         child(child(page,'quick_controls'),name)['bindings']={'style.bgColor':'home_fill'}
+    # The 480px panel has no scrolling here. Preserve independent hit boxes
+    # for the sliders and the six settings shortcuts on all three layouts.
+    quick = child(page,'quick_controls')
+    for key in ('brightness','volume'):
+        row = child(quick,key)
+        child(row,'title')['style']['fontSize'] = 21
+        child(row,'amount')['style']['fontSize'] = 23
+        child(row,'slider')['placement'].update(x=101,width=229)
+    for name in ('quiet','lock'):
+        label = child(child(quick,name),'title')
+        label['style']['fontSize'] = 21
+        label['placement'].update(y=17,height=33)
     for entry in child(page,'main_list')['children']:
+        label = child(child(entry,'title_box'),'title')
+        label['style']['fontSize'] = 20
+        child(entry,'icon')['placement'].update(x=10,y=15,width=25,height=25)
         entry['bindings']={'style.radius':'home_radius'}
     save('control/screens/settings_home.json',controls)
 

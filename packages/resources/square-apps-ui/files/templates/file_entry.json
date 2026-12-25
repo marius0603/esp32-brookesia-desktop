@@ -14,7 +14,9 @@
       "app.listItem"
     ],
     "style": {
-      "padding": "0dp"
+      "padding": "0dp",
+      "radius": 17,
+      "borderWidth": 0
     },
     "events": [
       {
@@ -32,7 +34,7 @@
     "placement": {
       "mode": "flow",
       "width": "match",
-      "height": 64,
+      "height": 72,
       "alignSelf": "stretch"
     },
     "children": [
@@ -115,7 +117,7 @@
                   "labelProps.text": "labelProps.text"
                 },
                 "style": {
-                  "fontSize": 19,
+                  "fontSize": 22,
                   "textColor": "#F3F6ED"
                 },
                 "labelProps": {
@@ -129,7 +131,7 @@
                   "labelProps.text": "labelProps.text"
                 },
                 "style": {
-                  "fontSize": 15,
+                  "fontSize": 16,
                   "textColor": "#A7B2A9"
                 },
                 "labelProps": {

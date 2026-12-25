@@ -73,8 +73,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -128,8 +128,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -183,8 +183,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -238,8 +238,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -293,8 +293,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -348,8 +348,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -403,8 +403,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -458,8 +458,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -513,8 +513,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -568,8 +568,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -623,8 +623,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -678,8 +678,8 @@
           "style": {
             "bgColor": "#D5F588",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -757,8 +757,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 16,
+            "borderWidth": 0,
+            "radius": 19,
             "padding": 0
           },
           "children": [
@@ -767,10 +767,10 @@
               "id": "caption",
               "placement": {
                 "mode": "absolute",
-                "x": 14,
-                "y": 15,
-                "width": 212,
-                "height": 31
+                "x": 16,
+                "y": 6,
+                "width": 249,
+                "height": 36
               },
               "commonProps": {
                 "clickable": false
@@ -779,7 +779,7 @@
                 "text": "儿童模式"
               },
               "style": {
-                "fontSize": 20,
+                "fontSize": 23,
                 "textColor": "#F3F6ED",
                 "textAlign": "left"
               }
@@ -789,10 +789,10 @@
               "id": "usage",
               "placement": {
                 "mode": "absolute",
-                "x": 14,
-                "y": 57,
+                "x": 16,
+                "y": 45,
                 "width": 398,
-                "height": 23
+                "height": 33
               },
               "commonProps": {
                 "clickable": false
@@ -801,7 +801,7 @@
                 "text": "今日还可使用"
               },
               "style": {
-                "fontSize": 16,
+                "fontSize": 22,
                 "textColor": "#A7B2A9",
                 "textAlign": "left"
               },
@@ -866,10 +866,10 @@
           "id": "mode",
           "placement": {
             "mode": "absolute",
-            "x": 332,
-            "y": 101,
-            "width": 104,
-            "height": 39
+            "x": 318,
+            "y": 95,
+            "width": 119,
+            "height": 45
           },
           "commonProps": {
             "scrollable": false,
@@ -878,8 +878,8 @@
           "style": {
             "bgColor": "#273721",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -888,10 +888,10 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 4,
-                "y": 5,
-                "width": 96,
-                "height": 28
+                "x": 3,
+                "y": 7,
+                "width": 113,
+                "height": 31
               },
               "commonProps": {
                 "clickable": false
@@ -900,7 +900,7 @@
                 "text": "已开启"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#D5F588",
                 "textAlign": "center"
               },
@@ -937,8 +937,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 16,
+            "borderWidth": 0,
+            "radius": 19,
             "padding": 0
           },
           "children": []
@@ -960,7 +960,7 @@
             "text": "音量上限"
           },
           "style": {
-            "fontSize": 16,
+            "fontSize": 19,
             "textColor": "#A7B2A9",
             "textAlign": "left"
           }
@@ -980,9 +980,9 @@
             "clickable": true
           },
           "style": {
-            "bgColor": "#16221A",
+            "bgColor": "#273721",
             "borderColor": "#304036",
-            "borderWidth": 1,
+            "borderWidth": 0,
             "radius": 13,
             "padding": 0
           },
@@ -1037,7 +1037,7 @@
             "text": "30%"
           },
           "style": {
-            "fontSize": 19,
+            "fontSize": 21,
             "textColor": "#F3F6ED",
             "textAlign": "center"
           },
@@ -1060,9 +1060,9 @@
             "clickable": true
           },
           "style": {
-            "bgColor": "#16221A",
+            "bgColor": "#273721",
             "borderColor": "#304036",
-            "borderWidth": 1,
+            "borderWidth": 0,
             "radius": 13,
             "padding": 0
           },
@@ -1117,8 +1117,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 16,
+            "borderWidth": 0,
+            "radius": 19,
             "padding": 0
           },
           "children": []
@@ -1140,7 +1140,7 @@
             "text": "每日时长"
           },
           "style": {
-            "fontSize": 16,
+            "fontSize": 19,
             "textColor": "#A7B2A9",
             "textAlign": "left"
           }
@@ -1160,9 +1160,9 @@
             "clickable": true
           },
           "style": {
-            "bgColor": "#16221A",
+            "bgColor": "#273721",
             "borderColor": "#304036",
-            "borderWidth": 1,
+            "borderWidth": 0,
             "radius": 13,
             "padding": 0
           },
@@ -1217,7 +1217,7 @@
             "text": "30 分钟"
           },
           "style": {
-            "fontSize": 19,
+            "fontSize": 21,
             "textColor": "#F3F6ED",
             "textAlign": "center"
           },
@@ -1240,9 +1240,9 @@
             "clickable": true
           },
           "style": {
-            "bgColor": "#16221A",
+            "bgColor": "#273721",
             "borderColor": "#304036",
-            "borderWidth": 1,
+            "borderWidth": 0,
             "radius": 13,
             "padding": 0
           },
@@ -1297,8 +1297,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1319,7 +1319,7 @@
                 "text": "允许使用的应用  ›"
               },
               "style": {
-                "fontSize": 19,
+                "fontSize": 21,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -1352,8 +1352,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1374,7 +1374,7 @@
                 "text": "休息时间与 PIN  ›"
               },
               "style": {
-                "fontSize": 19,
+                "fontSize": 21,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -1407,8 +1407,8 @@
           "style": {
             "bgColor": "#D5F588",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1429,7 +1429,7 @@
                 "text": "完成并锁定"
               },
               "style": {
-                "fontSize": 20,
+                "fontSize": 21,
                 "textColor": "#172411",
                 "textAlign": "center"
               },
@@ -1486,8 +1486,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1508,7 +1508,7 @@
                 "text": "听书"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -1541,8 +1541,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1563,7 +1563,7 @@
                 "text": "儿歌"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -1596,8 +1596,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1618,7 +1618,7 @@
                 "text": "电台"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -1651,8 +1651,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1673,7 +1673,7 @@
                 "text": "频道白名单"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -1706,8 +1706,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1728,7 +1728,7 @@
                 "text": "天气"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -1761,8 +1761,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1783,7 +1783,7 @@
                 "text": "时钟"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -1816,8 +1816,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1838,7 +1838,7 @@
                 "text": "小马助手"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -1871,8 +1871,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1893,7 +1893,7 @@
                 "text": "学习与迷宫"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -1926,8 +1926,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -1948,7 +1948,7 @@
                 "text": "返回"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -2005,8 +2005,8 @@
           "style": {
             "bgColor": "#273721",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2027,7 +2027,7 @@
                 "text": "夜间休息"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#D5F588",
                 "textAlign": "center"
               },
@@ -2060,8 +2060,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 16,
+            "borderWidth": 0,
+            "radius": 19,
             "padding": 0
           },
           "children": []
@@ -2105,8 +2105,8 @@
           "style": {
             "bgColor": "#16221A",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2185,8 +2185,8 @@
           "style": {
             "bgColor": "#16221A",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2240,8 +2240,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 16,
+            "borderWidth": 0,
+            "radius": 19,
             "padding": 0
           },
           "children": []
@@ -2285,8 +2285,8 @@
           "style": {
             "bgColor": "#16221A",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2365,8 +2365,8 @@
           "style": {
             "bgColor": "#16221A",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2420,8 +2420,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2442,7 +2442,7 @@
                 "text": "重置今日时长"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -2475,8 +2475,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2497,7 +2497,7 @@
                 "text": "修改家长 PIN"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -2530,8 +2530,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2552,7 +2552,7 @@
                 "text": "返回"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -2609,8 +2609,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2631,7 +2631,7 @@
                 "text": ""
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -2667,8 +2667,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2689,7 +2689,7 @@
                 "text": ""
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -2725,8 +2725,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2747,7 +2747,7 @@
                 "text": ""
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -2783,8 +2783,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2805,7 +2805,7 @@
                 "text": ""
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -2863,8 +2863,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2885,7 +2885,7 @@
                 "text": "返回"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -2918,8 +2918,8 @@
           "style": {
             "bgColor": "#1B271F",
             "borderColor": "#304036",
-            "borderWidth": 1,
-            "radius": 13,
+            "borderWidth": 0,
+            "radius": 16,
             "padding": 0
           },
           "children": [
@@ -2940,7 +2940,7 @@
                 "text": "下一页"
               },
               "style": {
-                "fontSize": 18,
+                "fontSize": 20,
                 "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
@@ -2988,10 +2988,10 @@
       "id": "status",
       "placement": {
         "mode": "absolute",
-        "x": 26,
-        "y": 56,
-        "width": 428,
-        "height": 31
+        "x": 24,
+        "y": 54,
+        "width": 432,
+        "height": 30
       },
       "commonProps": {
         "clickable": false
@@ -3000,7 +3000,7 @@
         "text": "请由家长操作"
       },
       "style": {
-        "fontSize": 16,
+        "fontSize": 18,
         "textColor": "#A7B2A9",
         "textAlign": "left"
       },

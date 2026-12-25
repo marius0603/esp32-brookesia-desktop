@@ -14,6 +14,55 @@
       "width": 166,
       "height": 166,
       "preload": true
+    },
+    {
+      "id": "cover_radio",
+      "src": "cover_radio.png",
+      "width": 204,
+      "height": 136,
+      "preload": false
+    },
+    {
+      "id": "player_next",
+      "src": "player_next.png",
+      "width": 36,
+      "height": 36,
+      "preload": true
+    },
+    {
+      "id": "player_pause",
+      "src": "player_pause.png",
+      "width": 36,
+      "height": 36,
+      "preload": true
+    },
+    {
+      "id": "player_play",
+      "src": "player_play.png",
+      "width": 36,
+      "height": 36,
+      "preload": true
+    },
+    {
+      "id": "player_previous",
+      "src": "player_previous.png",
+      "width": 36,
+      "height": 36,
+      "preload": true
+    },
+    {
+      "id": "player_retry",
+      "src": "player_retry.png",
+      "width": 36,
+      "height": 36,
+      "preload": true
+    },
+    {
+      "id": "player_stop",
+      "src": "player_stop.png",
+      "width": 36,
+      "height": 36,
+      "preload": true
     }
   ]
 }

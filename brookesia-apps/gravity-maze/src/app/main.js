@@ -85,6 +85,11 @@ const plans=[{"n":3,"route":[0,1,4,3,6,7,8],"branches":[[1,2],[2,5]],"stars":[1,
 })();
 if(typeof module!=='undefined')module.exports=MazeCore;
 
+// A 324 px viewport touches at most three 180 px tiles per axis. The first
+// and last tiles can share a slot. Keep 36 px of hysteresis between swaps.
+function farEdge(camera,wasFar){
+ return camera>216 || (camera>=180 && wasFar);
+}
 function tileCommands(commands,x,y,size){
  const result=[{type:'fill',x:0,y:0,width:size,height:size,color:commands[0].color}];
  for(const c of commands.slice(1)){
@@ -103,7 +108,7 @@ function flush(){if(!queue.length)return;const q=queue;queue=[];try{for(let i=0;
 function text(id,value){const k='text:'+id;if(cache[k]===value)return;call(gui,'SetText',{Path:'/main/'+id,Text:value});cache[k]=value;}
 function xy(path,x,y){bind(path,'x',Math.round(x));bind(path,'y',Math.round(y));}
 function box(path,x,y,w,h){xy(path,x,y);bind(path,'w',Math.max(1,Math.round(w)));bind(path,'h',Math.max(1,Math.round(h)));}
-function report(){try{call(storage,'FSWriteText',{Path:ROOT+'state.json',Data:JSON.stringify({version:'0.1.8',level,unlocked,mode,frames,elapsed_ms:Date.now()-startMs,wall_count:wallCount,wall_views:5,cache_bytes:m?1048352:0,lease:!!token,error,x:m?m.x:0,y:m?m.y:0,stars:m?m.stars.filter(s=>s.got).length:0,signature:m?m.signature:'',camera_follow:!!m&&m.n>6,camera_x:m?m.cameraX:0,camera_y:m?m.cameraY:0})});lastReport=Date.now();}catch(_){} }
+function report(){try{call(storage,'FSWriteText',{Path:ROOT+'state.json',Data:JSON.stringify({version:'0.1.9',level,unlocked,mode,frames,elapsed_ms:Date.now()-startMs,wall_count:wallCount,wall_views:10,cache_bytes:m?594752:0,lease:!!token,error,x:m?m.x:0,y:m?m.y:0,stars:m?m.stars.filter(s=>s.got).length:0,signature:m?m.signature:'',camera_follow:!!m&&m.n>6,camera_x:m?m.cameraX:0,camera_y:m?m.cameraY:0})});lastReport=Date.now();}catch(_){} }
 function checkpoint(){try{call(storage,'FSWriteText',{Path:ROOT+'progress.json',Data:JSON.stringify({schema:1,level,unlocked,last_level:m?m.level:level,last_signature:m?m.signature:''})});}catch(_){} }
 function cue(which){try{call(audio,'PlayGameCue',{Cue:which});}catch(_){} }
 function release(){if(token){try{call(sensor,'ReleaseMotion',{Token:token});}catch(_){}token=0;}try{call(audio,'StopGameCue');}catch(_){} }
@@ -115,20 +120,33 @@ function calibrate(){
  const state=call(modes,'GetState');if(state.screen_locked||state.screen_asleep){pause('请先解锁设备');return;}
  release();const lease=call(sensor,'AcquireMotion');token=lease.token;cal=[];base=null;mode='calibrating';error='';text('status','按舒服的角度拿稳，正在校准');text('pause/label','暂停');text('start/label','校准');startTimer();report();
 }
-function theme(){dark=call(core,'GetEnvironment').theme_id==='dark';bind('','bg',dark?'#1d2d33':'#fbf3e1');bind('/viewport','bg',dark?'#2e4542':'#eff1d7');
- for(const p of ['title','status','count','finish/title','finish/note','finish/next/label','start/label','hint/label','pause/label'])bind('/'+p,'ink',dark?'#fff4dc':'#392b23');
- for(const p of ['pause','hint','start','finish/next','viewport/map'])bind('/'+p,'bg',dark?'#35544a':'#e4ebcf');bind('/finish','bg',dark?'#1d2d33':'#fbf3e1');
- bind('/viewport/map/goal','bg',dark?'#fff4dc':'#392b23');
+function theme(){dark=call(core,'GetEnvironment').theme_id==='dark';bind('','bg',dark?'#0b1019':'#e9f2f8');bind('/viewport','bg',dark?'#172232':'#f7fbff');
+ for(const p of ['title','status','count','finish/title','finish/note','finish/next/label','start/label','hint/label','pause/label'])bind('/'+p,'ink',dark?'#f5f8ff':'#132b3a');
+ for(const p of ['pause','hint','start','finish/next','viewport/map'])bind('/'+p,'bg',dark?'#243850':'#cce3ef');bind('/finish','bg',dark?'#0b1019':'#e9f2f8');
+ bind('/viewport/map/goal','bg',dark?'#f5f8ff':'#132b3a');
  if(m&&!building)cacheScene();
+}
+let walls=[],farX=false,farY=false;
+function syncTiles(force){
+ const x=farEdge(m.cameraX,farX),y=farEdge(m.cameraY,farY);
+ if(!force&&farX===x&&farY===y)return;
+ for(let row=0;row<3;row++)for(let col=0;col<3;col++){
+  if(!force&&(col!==0||x===farX)&&(row!==0||y===farY))continue;
+  const left=col===0&&x?540:col*180,top=row===0&&y?540:row*180;
+  const path='/viewport/world/walls/tile'+(3*row+col);
+  xy(path,left,top);
+  bind(path,'draw',JSON.stringify(tileCommands(walls,left,top,180)));
+ }
+ farX=x;farY=y;
 }
 function cacheScene(){
  const key=m.signature+':'+dark;if(key===cachedScene)return;
  for(const parent of ['world','map']){
   const mini=parent==='map',size=mini?76:720,scale=mini?68/m.world:1,pad=mini?4:0,width=mini?1:8,path='/viewport/'+parent+'/walls';
-  box(path,0,0,size,size);const commands=[{type:'fill',x:0,y:0,width:size,height:size,color:mini?(dark?'#35544a':'#e4ebcf'):(dark?'#2e4542':'#eff1d7')}];
-  for(let i=0;i<m.walls.length;i++){const w=m.walls[i];commands.push({type:'rect',x:Math.round(Math.min(w[0],w[2])*scale-width/2+pad),y:Math.round(Math.min(w[1],w[3])*scale-width/2+pad),width:Math.max(1,Math.round(Math.abs(w[2]-w[0])*scale+width)),height:Math.max(1,Math.round(Math.abs(w[3]-w[1])*scale+width)),color:dark?'#68927a':'#94b181'});}
+  box(path,0,0,size,size);const commands=[{type:'fill',x:0,y:0,width:size,height:size,color:mini?(dark?'#243850':'#cce3ef'):(dark?'#172232':'#f7fbff')}];
+  for(let i=0;i<m.walls.length;i++){const w=m.walls[i];commands.push({type:'rect',x:Math.round(Math.min(w[0],w[2])*scale-width/2+pad),y:Math.round(Math.min(w[1],w[3])*scale-width/2+pad),width:Math.max(1,Math.round(Math.abs(w[2]-w[0])*scale+width)),height:Math.max(1,Math.round(Math.abs(w[3]-w[1])*scale+width)),color:dark?'#538fb1':'#547f99'});}
   if(mini)bind(path,'draw',JSON.stringify(commands));
-  else for(let t=0;t<4;t++)bind(path+'/tile'+t,'draw',JSON.stringify(tileCommands(commands,(t%2)*360,Math.floor(t/2)*360,360)));
+  else {walls=commands;syncTiles(true);}
  }
  cachedScene=key;
 }
@@ -146,7 +164,7 @@ function buildStep(){
 }
 function route(at){const graph=[];for(let i=0;i<m.n*m.n;i++)graph.push([]);const pairs=m.plan.branches.slice();for(let i=1;i<m.plan.route.length;i++)pairs.push([m.plan.route[i-1],m.plan.route[i]]);pairs.forEach(e=>{graph[e[0]].push(e[1]);graph[e[1]].push(e[0]);});const q=[at],prev={};prev[at]=-1;for(let i=0;i<q.length;i++)for(const b of graph[q[i]])if(prev[b]===undefined){prev[b]=q[i];q.push(b);}const path=[];for(let k=m.n*m.n-1;k!==-1;k=prev[k])path.unshift(k);return path.slice(0,4);}
 function render(){
- if(!m)return;MazeCore.camera(m);xy('/viewport/world',-m.cameraX,-m.cameraY);xy('/viewport/world/pony',m.x-m.radius,m.y-m.radius);xy('/viewport/map/marker',4+m.x*68/m.world-3,4+m.y*68/m.world-3);
+ if(!m)return;MazeCore.camera(m);syncTiles(false);xy('/viewport/world',-m.cameraX,-m.cameraY);xy('/viewport/world/pony',m.x-m.radius,m.y-m.radius);xy('/viewport/map/marker',4+m.x*68/m.world-3,4+m.y*68/m.world-3);
  for(let i=0;i<3;i++)bind('/viewport/world/star'+i,'hidden',m.stars[i].got);for(let i=0;i<4;i++){const at=hintCells[i],show=at!==undefined&&Date.now()<hintEnd;bind('/viewport/world/dot'+i,'hidden',!show);if(show)xy('/viewport/world/dot'+i,(at%m.n+.5)*m.cell-5,(Math.floor(at/m.n)+.5)*m.cell-5);}
  text('count','星星 '+m.stars.filter(s=>s.got).length+' / 3');flush();
 }

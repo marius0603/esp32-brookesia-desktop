@@ -9,7 +9,7 @@ APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP.parents[1] / "tools"))
 from build_cyberpunk_theme import native
 
-BLUE = "#76D7FA"
+BLUE = "#7ADAFF"
 PIXEL = 10
 PARTS = {
     "ear": ["##....", "###...", "####..", "##.##.", "##..##",

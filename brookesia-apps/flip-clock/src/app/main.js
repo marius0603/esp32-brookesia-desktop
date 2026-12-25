@@ -138,7 +138,7 @@ function status(now){
  icon('status/network',online?'icon_wifi_on':'icon_wifi_off');
  try{const m=call(modes,'GetState');asleep=!!m.screen_asleep;icon('status/battery',batterySymbol(m.battery_status));}catch(_){}
  const city=(place.city||'上海').slice(0,4);text('status/weather/city',city);
- if(face===2){const size=city.length<=2?28:22,width=Math.max(58,city.length*size+2),left=Math.round((688-(width+134))/2);set('status/weather/city','fontSize',size);set('status/weather/city','width',width);set('status/weather/city','x',left);set('status/weather/symbol','x',left+width+6);set('status/weather/temperature','x',left+width+52);}
+ if(face!==1){const size=city.length<=2?28:22,width=Math.max(58,city.length*size+2),left=Math.round((688-(width+134))/2);set('status/weather/city','fontSize',size);set('status/weather/city','width',width);set('status/weather/city','x',left);set('status/weather/symbol','x',left+width+6);set('status/weather/temperature','x',left+width+52);}
  text('status/weather/temperature',weather?weather.temperature.toFixed(0)+'°C':'--°C');weatherIcon(now);
  if(weather)text('status/weatherAge',(now-weather.received_at>1800000?'天气缓存已过期':online?'':'离线天气缓存'));
  else text('status/weatherAge',online?'正在获取天气':'请连接 Wi-Fi');
@@ -152,9 +152,10 @@ function status(now){
 }
 function extraTick(){
  if(Date.now()<touchUntil)return; // Prioritize touch delivery over cat-frame decoding.
- if(paused)return;const now=Date.now();status(now);if(asleep){finish();second=-1;shown=null;return;}if(face===0){tick();return;}
+ if(paused)return;const now=Date.now();status(now);if(asleep){finish();second=-1;shown=null;return;}
  const d=new Date(now+8*3600000),valid=now>=1704067200000;
  text('status/date',valid?(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日  周'+'日一二三四五六'[d.getUTCDay()]:'等待校时');
+ if(face===0){tick();return;}
  if(face===1){
   const sec=Math.floor(now/1000);if(sec===lastSecond)return;lastSecond=sec;
   const h=d.getUTCHours()%12,m=d.getUTCMinutes(),v=d.getUTCSeconds();
@@ -175,14 +176,17 @@ function extraTick(){
 function select(next,persist){
  finish();face=(next+3)%3;cache={};lastSecond=-1;pawFrame=-1;second=-1;shown=null;nextStatus=0;
  for(const [id,i] of [['flip',0],['analog',1],['companion',2]])set(id,'hidden',face!==i);
- set('status','hidden',face===0);set('status/date','y',face===1?410:77);
+ set('status','hidden',false);set('status/date','y',face===1?410:77);
  for(const [key,value] of [['x',face===1?80:32],['width',face===1?320:205],['fontSize',face===1?19:28]])set('status/date',key,value);
  set('status/weather','y',face===1?437:77);set('status/weatherAge','hidden',true);
- for(const [id,x,width] of face===2?[['city',248,58],['temperature',358,82]]:[['city',143,70],['temperature',262,80]]){
-  set('status/weather/'+id,'x',x);set('status/weather/'+id,'width',width);set('status/weather/'+id,'fontSize',face===2?28:20);
+ for(const [id,x,width] of face!==1?[['city',248,58],['temperature',358,82]]:[['city',143,70],['temperature',262,80]]){
+  set('status/weather/'+id,'x',x);set('status/weather/'+id,'width',width);set('status/weather/'+id,'fontSize',face!==1?28:20);
  }
- set('status/weather/symbol','x',face===2?312:216);
- for(let i=0;i<3;i++)set('pager/page'+i,'color',i===face?'#d7e3f9':'#536078');
+ set('status/weather/symbol','x',face!==1?312:216);
+ for(let i=0;i<3;i++){
+  const path='pager/page'+i;
+  set(path,'color',i===face?'#ffca78':'#656b78');set(path,'width',i===face?28:9);set(path,'x',240+(i-1)*42-(i===face?14:4));
+ }
  if(face===0)cancel();extraTick();
  if(persist)try{call(storage,'FSWriteText',{Path:'/littlefs/clock-face.json',Data:JSON.stringify({face})});}catch(_){}
  record();

@@ -19,10 +19,10 @@
       },
       "placement": {
         "mode": "absolute",
-        "x": 139,
-        "y": 25,
-        "width": 202,
-        "height": 30
+        "x": 225,
+        "y": 21,
+        "width": 222,
+        "height": 42
       },
       "style": {
         "bgColor": "#172a28",
@@ -31,14 +31,12 @@
         "radius": 15,
         "padding": 0
       },
-      "layout": {
-        "type": "flex",
-        "flexFlow": "row",
-        "mainAlign": "center",
-        "crossAlign": "center",
-        "gap": 8
-      },
-      "events": [{"type":"clicked","action":"refresh"}],
+      "events": [
+        {
+          "type": "clicked",
+          "action": "refresh"
+        }
+      ],
       "children": [
         {
           "type": "container",
@@ -84,10 +82,21 @@
         {
           "type": "label",
           "id": "refresh",
-          "placement": {"width":"wrap","height":"wrap"},
-          "style": {"font":"${font.zh_CN}","fontSize":14,"textColor":"#91dfbb"},
-          "bindings": {"style.textColor":"themetextColor"},
-          "labelProps": {"text":"刷新"}
+          "placement": {
+            "width": "wrap",
+            "height": "wrap"
+          },
+          "style": {
+            "font": "${font.zh_CN}",
+            "fontSize": 14,
+            "textColor": "#91dfbb"
+          },
+          "bindings": {
+            "style.textColor": "themetextColor"
+          },
+          "labelProps": {
+            "text": "刷新"
+          }
         }
       ],
       "bindings": {
@@ -111,8 +120,8 @@
       "style": {
         "bgColor": "#151e2c",
         "borderColor": "#2a3648",
-        "borderWidth": 1,
-        "radius": 25,
+        "borderWidth": 0,
+        "radius": 22,
         "padding": 0
       },
       "children": [
@@ -129,7 +138,7 @@
           "style": {
             "textColor": "#edf2f8",
             "font": "${font.zh_CN}",
-            "fontSize": 26,
+            "fontSize": 27,
             "textAlign": "left"
           },
           "labelProps": {
@@ -295,7 +304,7 @@
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 18,
+            "fontSize": 19,
             "textAlign": "left",
             "textColor": "#a6b4c7"
           },
@@ -319,7 +328,7 @@
           "style": {
             "textColor": "#edf2f8",
             "font": "${font.zh_CN}",
-            "fontSize": 27,
+            "fontSize": 28,
             "textAlign": "left"
           },
           "labelProps": {
@@ -941,8 +950,8 @@
       "style": {
         "bgColor": "#151e2c",
         "borderColor": "#2a3648",
-        "borderWidth": 1,
-        "radius": 25,
+        "borderWidth": 0,
+        "radius": 22,
         "padding": 0
       },
       "children": [
@@ -959,7 +968,7 @@
           "style": {
             "textColor": "#edf2f8",
             "font": "${font.zh_CN}",
-            "fontSize": 26,
+            "fontSize": 27,
             "textAlign": "left"
           },
           "labelProps": {
@@ -1125,7 +1134,7 @@
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 18,
+            "fontSize": 19,
             "textAlign": "left",
             "textColor": "#a6b4c7"
           },
@@ -1149,7 +1158,7 @@
           "style": {
             "textColor": "#edf2f8",
             "font": "${font.zh_CN}",
-            "fontSize": 27,
+            "fontSize": 28,
             "textAlign": "left"
           },
           "labelProps": {
@@ -1752,6 +1761,29 @@
       "bindings": {
         "style.bgColor": "themebgColor",
         "style.borderColor": "themeborderColor"
+      }
+    },
+    {
+      "type": "label",
+      "id": "title",
+      "labelProps": {
+        "text": "额度显示"
+      },
+      "commonProps": {
+        "clickable": false
+      },
+      "style": {
+        "font": "${font.zh_CN}",
+        "fontSize": 27,
+        "textColor": "${color.text.default}",
+        "textAlign": "left"
+      },
+      "placement": {
+        "mode": "absolute",
+        "x": 32,
+        "y": 20,
+        "width": 184,
+        "height": 43
       }
     }
   ],

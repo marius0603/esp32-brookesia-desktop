@@ -224,34 +224,39 @@ def main():
         {"type": event, "action": name}
         for event, name in (("pressed", "waterPress"), ("released", "waterRelease"), ("pressLost", "waterCancel"))
     ]
-    book = button("book", "鱼册", 18, 16, 68, 46)
-    book["style"].update(bgColor="#072B36", borderColor="#15515C", radius=9)
+    book = button("book", "鱼册", 24, 21, 86, 51)
+    book["style"].update(bgColor="#072B36", borderColor="#15515C", radius=16)
     book["children"][0]["style"]["textColor"] = "#BFE8C6"
     nodes.extend([touch, book])
 
-    options = [button(name, text, 18 + i % 4 * 111, 48 + i // 4 * 46, 105, 42)
+    options = [button(name, text, 24 + i % 2 * 222, 75 + i // 2 * 78, 210, 68)
                for i, (name, text) in enumerate((
-                   ("gold", "金鳞"), ("moon", "月影"), ("school", "蓝线"), ("jelly", "水母"),
+                   ("gold", "金鳞"), ("moon", "月影"), ("school", "蓝线鱼"), ("jelly", "水母"),
                    ("shark", "鲨鱼"), ("ray", "魔鬼鱼"), ("clown", "小丑鱼"), ("turtle", "海龟")))]
     for option in options:
         option["bindings"] = {"style.bgColor": "color", "style.borderColor": "edge"}
-        chosen = container("chosen", 91, 7, 7, 7, bindings={"commonProps.hidden": "hidden"})
+        option["style"].update(radius=17, borderWidth=1)
+        option["children"][0]["placement"] = place(74, 19, 95, 32)
+        name = option["id"]
+        icon = picture("preview", "jelly0" if name == "jelly" else name + "_r0", 8, 8, 62, 52)
+        icon["imageProps"]["innerAlign"] = "contain"
+        option["children"].append(icon)
+        chosen = container("chosen", 177, 24, 19, 19, bindings={"commonProps.hidden": "hidden"})
         chosen["commonProps"]["hidden"] = True
-        chosen["style"].update(bgColor="#A0D2B2", bgOpacity=255, radius=4)
+        chosen["style"].update(bgColor="#85F3DC", bgOpacity=255, radius=10)
         option["children"].append(chosen)
-    description = label("description", "好奇 · 喜欢靠近水波", 18, 141, 444, 30, 20)
+    description = label("description", "好奇 · 喜欢靠近水波", 22, 394, 436, 32, 21, True)
     description["bindings"] = {"labelProps.text": "text"}
-    stock_status = label("stockStatus", "", 18, 178, 444, 27, 20)
+    stock_status = label("stockStatus", "", 138, 30, 218, 29, 19, True)
     stock_status["bindings"] = {"labelProps.text": "text"}
-    panel = container("sheet", 0, 222, 480, 218, children=[
-        label("heading", "鱼册", 18, 7, 128, 32, 25),
-        button("dismiss", "关闭", 373, 3, 82, 42),
-        *options,
-        description,
-        stock_status,
+    stock_status["style"]["textColor"] = "#85F3DC"
+    dismiss = button("dismiss", "关闭", 368, 18, 88, 49)
+    dismiss["style"].update(radius=16)
+    panel = container("sheet", 0, 0, 480, 440, children=[
+        label("heading", "鱼册", 28, 22, 108, 40, 28), dismiss, *options, description, stock_status,
     ])
     panel["commonProps"].update(clickable=True, hidden=True)
-    panel["style"].update(bgColor="#082831", bgOpacity=255, borderColor="#3F7A74", borderWidth=1)
+    panel["style"].update(bgColor="#032432", bgOpacity=255)
     panel["bindings"] = {"commonProps.hidden": "hidden"}
     nodes.append(panel)
     write_json(RES / "screens/main.json", {"type": "viewScreen", "id": "main",

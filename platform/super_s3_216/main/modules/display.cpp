@@ -335,6 +335,9 @@ void maintain_launcher_snapshot(lv_timer_t *)
 {
     if (launcher_assets_changed.exchange(false)) {
         release_launcher_snapshot();
+        // A new header needs decode space before the first tile is captured.
+        // This timer runs on the LVGL thread, outside any active draw pass.
+        if (launcher_is_visible()) lv_image_cache_drop(nullptr);
         return;
     }
     if (!launcher_is_visible()) {
@@ -741,6 +744,10 @@ extern "C" void brookesia_board_launcher_app_start(bool starting)
     launcher_app_start_depth.fetch_add(1);
     if (esp_lv_adapter_lock(-1) == ESP_OK) {
         release_launcher_snapshot();
+        // Encoded app assets remain owned by Brookesia. Release disposable
+        // decodes here, before GUI parsing fragments the space needed by a
+        // clock face or a game canvas. Never evict from a drawing callback.
+        lv_image_cache_drop(nullptr);
         esp_lv_adapter_unlock();
     }
 }

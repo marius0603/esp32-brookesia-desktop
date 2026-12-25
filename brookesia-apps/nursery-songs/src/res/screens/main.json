@@ -5,7 +5,7 @@
     "scrollable": false
   },
   "style": {
-    "bgColor": "#e8f2e4",
+    "bgColor": "#101714",
     "borderWidth": 0,
     "padding": 0
   },
@@ -15,10 +15,10 @@
       "id": "header",
       "placement": {
         "mode": "absolute",
-        "x": 73,
-        "y": 48,
-        "width": 340,
-        "height": 48
+        "x": 24,
+        "y": 16,
+        "width": 432,
+        "height": 54
       },
       "commonProps": {
         "scrollable": false
@@ -34,22 +34,19 @@
           "id": "volume",
           "placement": {
             "mode": "absolute",
-            "x": 0,
-            "y": 6,
-            "width": 160,
-            "height": 36
+            "x": 122,
+            "y": 10,
+            "width": 158,
+            "height": 35
           },
           "style": {
             "font": "${font.audiobook_title}",
-            "fontSize": 22,
-            "textColor": "#60442f",
+            "fontSize": 18,
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "音量 --%"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -57,30 +54,26 @@
           "id": "lock",
           "placement": {
             "mode": "absolute",
-            "x": 250,
+            "x": 354,
             "y": 0,
-            "width": 76,
-            "height": 46
+            "width": 78,
+            "height": 54
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1B271F",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 16,
+            "padding": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -93,20 +86,20 @@
               "type": "label",
               "id": "label",
               "placement": {
-                "width": 98,
-                "height": 36
+                "mode": "absolute",
+                "x": 2,
+                "y": 11,
+                "width": 74,
+                "height": 31
               },
               "style": {
                 "font": "${font.audiobook_title}",
-                "fontSize": 22,
-                "textColor": "#60442f",
+                "fontSize": 21,
+                "textColor": "#D5F588",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "锁屏"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -116,30 +109,26 @@
           "id": "collections",
           "placement": {
             "mode": "absolute",
-            "x": 168,
+            "x": 280,
             "y": 0,
-            "width": 76,
-            "height": 46
+            "width": 68,
+            "height": 54
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1B271F",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 16,
+            "padding": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -152,23 +141,98 @@
               "type": "label",
               "id": "label",
               "placement": {
+                "mode": "absolute",
+                "x": 2,
+                "y": 12,
                 "width": 64,
-                "height": 36
+                "height": 30
               },
               "style": {
                 "font": "${font.audiobook_title}",
-                "fontSize": 22,
-                "textColor": "#60442f",
+                "fontSize": 20,
+                "textColor": "#D5F588",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "专区"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
+        },
+        {
+          "type": "button",
+          "id": "returnHome",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": true
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 16,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 1,
+            "width": 52,
+            "height": 52
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "returnHome"
+            }
+          ],
+          "children": [
+            {
+              "type": "label",
+              "id": "label",
+              "labelProps": {
+                "text": "<"
+              },
+              "commonProps": {
+                "clickable": false
+              },
+              "style": {
+                "font": "${font.zh_CN}",
+                "fontSize": 30,
+                "textColor": "#D5F588",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 3,
+                "y": 6,
+                "width": 46,
+                "height": 40
+              }
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "id": "appName",
+          "labelProps": {
+            "text": "儿歌"
+          },
+          "commonProps": {
+            "clickable": false
+          },
+          "style": {
+            "font": "${font.zh_CN}",
+            "fontSize": 28,
+            "textColor": "#F3F6ED",
+            "textAlign": "left"
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 64,
+            "y": 7,
+            "width": 92,
+            "height": 42
+          }
         }
       ]
     },
@@ -208,14 +272,11 @@
           "style": {
             "font": "${font.audiobook_title}",
             "fontSize": 32,
-            "textColor": "#60442f",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "音乐专区"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -232,16 +293,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#273721",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -265,14 +326,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 30,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "快乐儿歌 · 20首"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -291,16 +349,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#e4def3",
+            "bgColor": "#273721",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -324,14 +382,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 30,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "摇篮曲 · 10首"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -350,16 +405,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -383,14 +438,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 21,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "音乐来源"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -402,10 +454,10 @@
       "id": "player",
       "placement": {
         "mode": "absolute",
-        "x": 43,
-        "y": 94,
-        "width": 400,
-        "height": 340
+        "x": 24,
+        "y": 81,
+        "width": 432,
+        "height": 385
       },
       "commonProps": {
         "scrollable": false,
@@ -421,26 +473,68 @@
       },
       "children": [
         {
+          "type": "container",
+          "id": "scene",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "style": {
+            "bgColor": "#1B271F",
+            "radius": 18,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 0,
+            "width": 432,
+            "height": 136
+          }
+        },
+        {
+          "type": "image",
+          "id": "cover",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "style": {
+            "bgOpacity": 0,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 228,
+            "y": 0,
+            "width": 204,
+            "height": 136
+          },
+          "imageProps": {
+            "src": "${image.cover_nursery}",
+            "innerAlign": "contain"
+          }
+        },
+        {
           "type": "label",
           "id": "title",
           "placement": {
             "mode": "absolute",
-            "x": 12,
-            "y": 4,
-            "width": 376,
-            "height": 50
+            "x": 14,
+            "y": 45,
+            "width": 236,
+            "height": 82
           },
           "style": {
             "font": "${font.audiobook_title}",
-            "fontSize": 34,
-            "textColor": "#60442f",
-            "textAlign": "center"
+            "fontSize": 27,
+            "textColor": "#F3F6ED",
+            "textAlign": "left"
           },
           "labelProps": {
             "text": "儿歌"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -448,22 +542,19 @@
           "id": "count",
           "placement": {
             "mode": "absolute",
-            "x": 10,
-            "y": 58,
-            "width": 380,
-            "height": 30
+            "x": 14,
+            "y": 11,
+            "width": 235,
+            "height": 32
           },
           "style": {
             "font": "${font.audiobook_title}",
-            "fontSize": 20,
-            "textColor": "#60442f",
-            "textAlign": "center"
+            "fontSize": 19,
+            "textColor": "#D5F588",
+            "textAlign": "left"
           },
           "labelProps": {
             "text": "暂无歌曲"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -471,22 +562,19 @@
           "id": "progress",
           "placement": {
             "mode": "absolute",
-            "x": 10,
-            "y": 91,
-            "width": 380,
-            "height": 32
+            "x": 118,
+            "y": 143,
+            "width": 212,
+            "height": 30
           },
           "style": {
             "font": "${font.audiobook_title}",
-            "fontSize": 24,
-            "textColor": "#60442f",
+            "fontSize": 20,
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "0:00 / 0:00"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -494,22 +582,19 @@
           "id": "status",
           "placement": {
             "mode": "absolute",
-            "x": 10,
-            "y": 128,
-            "width": 380,
-            "height": 30
+            "x": 4,
+            "y": 144,
+            "width": 122,
+            "height": 29
           },
           "style": {
             "font": "${font.audiobook_title}",
-            "fontSize": 22,
-            "textColor": "#60442f",
+            "fontSize": 18,
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "准备播放"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -517,30 +602,26 @@
           "id": "previous",
           "placement": {
             "mode": "absolute",
-            "x": 8,
-            "y": 170,
-            "width": 112,
-            "height": 58
+            "x": 69,
+            "y": 214,
+            "width": 76,
+            "height": 76
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1B271F",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 48,
+            "padding": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -553,20 +634,47 @@
               "type": "label",
               "id": "label",
               "placement": {
-                "width": 100,
-                "height": 36
+                "mode": "absolute",
+                "x": 2,
+                "y": 22,
+                "width": 72,
+                "height": 32
               },
               "style": {
                 "font": "${font.audiobook_title}",
-                "fontSize": 26,
-                "textColor": "#60442f",
+                "fontSize": 22,
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "上一首"
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "commonProps": {
+                "hidden": true
+              }
+            },
+            {
+              "type": "image",
+              "id": "symbol",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgOpacity": 0,
+                "borderWidth": 0,
+                "padding": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 20,
+                "y": 20,
+                "width": 36,
+                "height": 36
+              },
+              "imageProps": {
+                "src": "${image.player_previous}",
+                "innerAlign": "contain"
               }
             }
           ]
@@ -576,30 +684,26 @@
           "id": "toggle",
           "placement": {
             "mode": "absolute",
-            "x": 126,
-            "y": 164,
-            "width": 148,
-            "height": 70
+            "x": 168,
+            "y": 204,
+            "width": 96,
+            "height": 96
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
-            "bgColor": "#e8c477",
+            "bgColor": "#D5F588",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 48,
+            "padding": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -612,20 +716,47 @@
               "type": "label",
               "id": "label",
               "placement": {
-                "width": 136,
+                "mode": "absolute",
+                "x": 2,
+                "y": 30,
+                "width": 92,
                 "height": 36
               },
               "style": {
                 "font": "${font.audiobook_title}",
-                "fontSize": 30,
-                "textColor": "#60442f",
+                "fontSize": 26,
+                "textColor": "#172411",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "播放"
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "commonProps": {
+                "hidden": true
+              }
+            },
+            {
+              "type": "image",
+              "id": "symbol",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgOpacity": 0,
+                "borderWidth": 0,
+                "padding": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 30,
+                "y": 30,
+                "width": 36,
+                "height": 36
+              },
+              "imageProps": {
+                "src": "${image.player_play}",
+                "innerAlign": "contain"
               }
             }
           ]
@@ -635,30 +766,26 @@
           "id": "next",
           "placement": {
             "mode": "absolute",
-            "x": 280,
-            "y": 170,
-            "width": 112,
-            "height": 58
+            "x": 287,
+            "y": 214,
+            "width": 76,
+            "height": 76
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1B271F",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 48,
+            "padding": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -671,20 +798,47 @@
               "type": "label",
               "id": "label",
               "placement": {
-                "width": 100,
-                "height": 36
+                "mode": "absolute",
+                "x": 2,
+                "y": 22,
+                "width": 72,
+                "height": 32
               },
               "style": {
                 "font": "${font.audiobook_title}",
-                "fontSize": 26,
-                "textColor": "#60442f",
+                "fontSize": 22,
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "下一首"
               },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
+              "commonProps": {
+                "hidden": true
+              }
+            },
+            {
+              "type": "image",
+              "id": "symbol",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgOpacity": 0,
+                "borderWidth": 0,
+                "padding": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 20,
+                "y": 20,
+                "width": 36,
+                "height": 36
+              },
+              "imageProps": {
+                "src": "${image.player_next}",
+                "innerAlign": "contain"
               }
             }
           ]
@@ -694,30 +848,26 @@
           "id": "songs",
           "placement": {
             "mode": "absolute",
-            "x": 8,
-            "y": 248,
-            "width": 112,
-            "height": 58
+            "x": 0,
+            "y": 315,
+            "width": 130,
+            "height": 60
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1B271F",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 16,
+            "padding": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -730,20 +880,20 @@
               "type": "label",
               "id": "label",
               "placement": {
-                "width": 100,
-                "height": 36
+                "mode": "absolute",
+                "x": 2,
+                "y": 14,
+                "width": 126,
+                "height": 32
               },
               "style": {
                 "font": "${font.audiobook_title}",
-                "fontSize": 26,
-                "textColor": "#60442f",
+                "fontSize": 22,
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "选歌"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -753,30 +903,26 @@
           "id": "mode",
           "placement": {
             "mode": "absolute",
-            "x": 126,
-            "y": 248,
-            "width": 148,
-            "height": 58
+            "x": 140,
+            "y": 315,
+            "width": 152,
+            "height": 60
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1B271F",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 16,
+            "padding": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -789,20 +935,20 @@
               "type": "label",
               "id": "label",
               "placement": {
-                "width": 136,
-                "height": 36
+                "mode": "absolute",
+                "x": 2,
+                "y": 14,
+                "width": 148,
+                "height": 32
               },
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 22,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "顺序播放"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -812,30 +958,26 @@
           "id": "sleepButton",
           "placement": {
             "mode": "absolute",
-            "x": 280,
-            "y": 248,
-            "width": 112,
-            "height": 58
+            "x": 302,
+            "y": 315,
+            "width": 130,
+            "height": 60
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1B271F",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 16,
+            "padding": 0,
+            "textColor": "#F3F6ED",
+            "bgOpacity": 255
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
-          },
-          "layout": {
-            "type": "flex",
-            "mainAlign": "center",
-            "crossAlign": "center"
+            "commonProps.hidden": "hidden"
           },
           "events": [
             {
@@ -848,20 +990,20 @@
               "type": "label",
               "id": "label",
               "placement": {
-                "width": 100,
-                "height": 36
+                "mode": "absolute",
+                "x": 2,
+                "y": 14,
+                "width": 126,
+                "height": 32
               },
               "style": {
                 "font": "${font.audiobook_title}",
-                "fontSize": 26,
-                "textColor": "#60442f",
+                "fontSize": 22,
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "定时"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -871,23 +1013,67 @@
           "id": "sleep",
           "placement": {
             "mode": "absolute",
-            "x": 10,
-            "y": 312,
-            "width": 380,
-            "height": 26
+            "x": 334,
+            "y": 144,
+            "width": 94,
+            "height": 29
           },
           "style": {
             "font": "${font.audiobook_title}",
-            "fontSize": 20,
-            "textColor": "#60442f",
+            "fontSize": 18,
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": ""
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
+        },
+        {
+          "type": "container",
+          "id": "track",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "style": {
+            "bgColor": "#273721",
+            "radius": 4,
+            "borderWidth": 0,
+            "padding": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 19,
+            "y": 179,
+            "width": 394,
+            "height": 8
+          },
+          "children": [
+            {
+              "type": "container",
+              "id": "fill",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgColor": "#D5F588",
+                "radius": 4,
+                "borderWidth": 0,
+                "padding": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 1,
+                "height": 8
+              },
+              "bindings": {
+                "placement.width": "width"
+              }
+            }
+          ]
         }
       ]
     },
@@ -927,14 +1113,11 @@
           "style": {
             "font": "${font.audiobook_title}",
             "fontSize": 28,
-            "textColor": "#60442f",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "儿歌列表"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -951,16 +1134,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -984,14 +1167,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 24,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": ""
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1010,16 +1190,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1043,14 +1223,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 24,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": ""
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1069,16 +1246,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1102,14 +1279,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 24,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": ""
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1128,16 +1302,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1161,14 +1335,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 24,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": ""
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1187,16 +1358,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1220,14 +1391,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 22,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "上一页"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1245,14 +1413,11 @@
           "style": {
             "font": "${font.audiobook_title}",
             "fontSize": 22,
-            "textColor": "#60442f",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "1 / 5"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1269,16 +1434,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1302,14 +1467,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 22,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "下一页"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1328,16 +1490,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1361,14 +1523,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 22,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "返回"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1411,14 +1570,11 @@
           "style": {
             "font": "${font.audiobook_title}",
             "fontSize": 30,
-            "textColor": "#60442f",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "睡眠定时"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1435,16 +1591,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1468,14 +1624,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 26,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "关闭"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1494,16 +1647,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1527,14 +1680,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 26,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "15分钟"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1553,16 +1703,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1586,14 +1736,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 26,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "30分钟"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1612,16 +1759,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1645,14 +1792,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 26,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "45分钟"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1670,14 +1814,11 @@
           "style": {
             "font": "${font.audiobook_title}",
             "fontSize": 22,
-            "textColor": "#60442f",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "最后两分钟渐弱"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1694,16 +1835,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1727,14 +1868,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 26,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "返回"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1753,16 +1891,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#e8c477",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -1786,14 +1924,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 26,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "确定"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
@@ -1836,14 +1971,11 @@
           "style": {
             "font": "${font.audiobook_title}",
             "fontSize": 30,
-            "textColor": "#60442f",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "音乐来源"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1859,14 +1991,11 @@
           "style": {
             "font": "${font.audiobook_title}",
             "fontSize": 22,
-            "textColor": "#60442f",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "摇篮曲：Alexander Blu"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1882,14 +2011,11 @@
           "style": {
             "font": "${font.audiobook_title}",
             "fontSize": 20,
-            "textColor": "#60442f",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "orangefreesounds.com"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1905,14 +2031,11 @@
           "style": {
             "font": "${font.audiobook_title}",
             "fontSize": 20,
-            "textColor": "#60442f",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "CC BY / BY-NC 4.0"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1928,14 +2051,11 @@
           "style": {
             "font": "${font.audiobook_title}",
             "fontSize": 21,
-            "textColor": "#60442f",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "已作单声道和响度处理"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1951,14 +2071,11 @@
           "style": {
             "font": "${font.audiobook_title}",
             "fontSize": 19,
-            "textColor": "#60442f",
+            "textColor": "#F3F6ED",
             "textAlign": "center"
           },
           "labelProps": {
             "text": "原儿歌：悟空教育公开音频"
-          },
-          "bindings": {
-            "style.textColor": "audioThemetextColor"
           }
         },
         {
@@ -1975,16 +2092,16 @@
             "scrollable": false
           },
           "style": {
-            "bgColor": "#fff6e2",
+            "bgColor": "#1D2922",
             "borderColor": "#c8b18c",
-            "borderWidth": 1,
-            "radius": 18,
-            "padding": 0
+            "borderWidth": 0,
+            "radius": 15,
+            "padding": 0,
+            "textColor": "#F3F6ED"
           },
           "bindings": {
             "style.bgColor": "bg",
-            "commonProps.hidden": "hidden",
-            "style.borderColor": "audioThemeborderColor"
+            "commonProps.hidden": "hidden"
           },
           "layout": {
             "type": "flex",
@@ -2008,14 +2125,11 @@
               "style": {
                 "font": "${font.audiobook_title}",
                 "fontSize": 24,
-                "textColor": "#60442f",
+                "textColor": "#F3F6ED",
                 "textAlign": "center"
               },
               "labelProps": {
                 "text": "返回"
-              },
-              "bindings": {
-                "style.textColor": "audioThemetextColor"
               }
             }
           ]
