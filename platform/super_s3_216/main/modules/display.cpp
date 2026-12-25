@@ -649,7 +649,10 @@ extern "C" esp_err_t brookesia_board_prepare_lvgl_flush(
     const auto output_pixels = uint64_t(ROW_CACHE_WIDTH) * (bottom - top);
     if (full_frame) display_rows.repaint = false;
     const auto now = esp_timer_get_time();
-    if (!display_rows.pixels && now >= display_rows.next_allocation_check) {
+    // The aquarium already owns a complete RGB565 buffer in eight bands.
+    // Keep LVGL's full-row invalidation for the CO5300 without allocating a
+    // second 460800-byte shadow or copying its unchanged gaps.
+    if (!display_rows.pixels && !brookesia_board_aquarium_visible() && now >= display_rows.next_allocation_check) {
         // App handover can briefly fragment PSRAM. Keep sending full rows
         // until there is room for a shadow buffer, then prime it once.
         display_rows.next_allocation_check = now + ROW_CACHE_RETRY_US;

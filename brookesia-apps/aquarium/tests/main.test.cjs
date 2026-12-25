@@ -53,10 +53,13 @@ for (let band = 0; band < 8; band++) {
   const {y, width, height} = views.get('/main/legacy/backdrop' + band).placement;
   assert.deepEqual([y, width, height], [band * 60, 480, 60]);
 }
+for (const node of legacy.children.filter(n => n.type === 'image')) {
+  assert.equal(node.imageProps.src, '${image.launcher_icon}');
+}
 for (const [id, resource] of images) {
   const file = fs.readFileSync(path.join(src, 'res/images', resource.src));
   assert(file.length > 100);
-  assert(resource.preload);
+  assert.equal(resource.preload, id === 'launcher_icon', 'Fallback art should load only if needed');
   if (id === 'launcher_icon' || /^(gold_[lr]|moon_[lr]|jelly|shark_[lr]|ray_[lr]|clown_[lr]|turtle_[lr])[01]$/.test(id)) {
     assert.equal(path.extname(resource.src), '.png');
     assert.equal(file.subarray(1, 4).toString(), 'PNG');
@@ -99,6 +102,7 @@ let nativeStartAvailable = true;
 let firmwareNative = false, nativeActive = false, nativeNight = false, nativeTap = '', lightChanges = 0;
 const stockSettings = '/littlefs/aquarium-stock.json';
 let nativeStock = 0;
+let living = false, holds = [], skies = [];
 const positions = new Map(), sources = new Map(), words = new Map();
 class Clock extends Date { static now() { return now; } }
 const context = vm.createContext({
@@ -112,7 +116,7 @@ const context = vm.createContext({
         case 'SubscribeAction': assert(actions.has(args.Action)); break;
         case 'GetState':
           assert.equal(service, 'DeviceModes');
-          data = { aquarium_row_cache: firmwareRowCache, aquarium_stock: firmwareNative };
+          data = { aquarium_row_cache: firmwareRowCache, aquarium_stock: firmwareNative, aquarium_living_reef: living };
           break;
         case 'AquariumStart':
           assert(firmwareNative);
@@ -131,6 +135,8 @@ const context = vm.createContext({
           nativeNight = args.Night;
           lightChanges++;
           break;
+        case 'AquariumSky': assert(living && nativeActive); skies.push(args.Sky); break;
+        case 'AquariumHold': assert(living && nativeActive); holds.push(args.Down); break;
         case 'AquariumTap':
           assert(nativeActive);
           data = nativeTap;
@@ -392,5 +398,48 @@ for (let i = 0; i < 10; i++) {
 }
 assert(timer && visible('legacy') && !visible('nativeSurface'));
 assertBackdrop('day');
+app.on_stop();
+// New firmware gets local weather and hold gestures. The preceding cases
+// exercise an old firmware and a failed native mount with the same app.
+living = true;
+nativeStartAvailable = true;
+now = local('12:00:00');
+const sunny = JSON.parse(forecast('shanghai','06:35','16:55'));
+sunny.received_at = now;
+sunny.data.current = { weather_code: 0 };
+files.set(shanghai, JSON.stringify(sunny));
+app.on_start();
+assert.equal(skies.at(-1), 1);
+checkLight();
+assert.equal(skies.length, 1, 'No full repaint for unchanged weather');
+sunny.data.current.weather_code = 3;
+files.set(shanghai, JSON.stringify(sunny));
+checkLight();
+assert.equal(skies.at(-1), 2);
+sunny.data.hourly = { time: [day + 'T12:00'], weather_code: [63] };
+files.set(shanghai, JSON.stringify(sunny));
+checkLight();
+assert.equal(skies.at(-1), 3);
+now = local('15:00:01');
+checkLight();
+assert.equal(skies.at(-1), 0, 'Discard stale rain');
+now = local('16:28:00');
+checkLight();
+assert.equal(skies.at(-1), 4);
+now = local('16:55:00');
+checkLight();
+assert(nativeNight);
+assert.equal(skies.at(-1), 0);
+nativeTap = 'jelly';
+app.on_action('waterPress', '', {x: 150, y: 120});
+now += 500;
+app.on_action('waterRelease', '', {x: 150, y: 120});
+assert.deepEqual(holds, [true,false]);
+assert(!visible('sheet'), 'Hold must not open the catalog');
+app.on_action('waterPress', '', {x: 150, y: 120});
+app.on_action('waterCancel', '', {});
+assert.deepEqual(holds, [true,false,true,false]);
+tap(150,120);
+assert(visible('sheet'));
 app.on_stop();
 console.log('Aquarium passed: native lifecycle, fallback rows, lighting, and the five-species catalog limit.');

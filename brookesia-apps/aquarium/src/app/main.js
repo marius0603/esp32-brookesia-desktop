@@ -51,7 +51,7 @@ const ACTIONS = ['waterPress', 'waterRelease', 'waterCancel', 'book', 'dismiss',
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 let gui, timer, storage, modes;
 let nativeAvailable = false, nativeRendering = false;
-let nativeRetryAt = 0;
+let nativeRetryAt = 0, livingReef = false, atmosphere = 0, appliedSky = -1;
 let cachedRows = false;
 let timerId = 0, lightTimer = 0, paused = true, night = false, panel = false, selected = 'gold';
 let stock = DEFAULT_STOCK, stockError = '';
@@ -106,6 +106,38 @@ function estimatedNight(localMs, localDate, city) {
   return cosineZenith < Math.cos(90.833 * radians);
 }
 
+// The weather app owns network access. Use its same-city forecast and
+// ignore stale conditions; solar boundaries remain valid for the whole day.
+function skyFor(cache, city, localTime, now, dark) {
+  if (cache?.version !== 2 || cache.mode !== city) return 0;
+  let code = null;
+  if (Number.isFinite(cache.received_at) && now >= cache.received_at &&
+      now - cache.received_at <= 3 * 3600000) {
+    const h = cache.data?.hourly;
+    const i = Array.isArray(h?.time) ? h.time.indexOf(localTime.slice(0, 13) + ':00') : -1;
+    code = h?.weather_code?.[i] ?? cache.data?.current?.weather_code;
+  }
+  if (Number.isInteger(code) && code >= 51 && code <= 99) return 3;
+  if (dark) return 0;
+  const daily = cache.data?.daily;
+  const day = localTime.slice(0,10);
+  const set = daily?.sunset?.[daily?.time?.indexOf?.(day)];
+  if (typeof set === 'string' && set.startsWith(day + 'T') && cachedNight(cache, city, localTime) === false) {
+    const minutes = value => Number(value.slice(11,13)) * 60 + Number(value.slice(14,16));
+    if (minutes(set) - minutes(localTime) <= 35) return 4;
+  }
+  if (!Number.isInteger(code) || code < 0) return 0;
+  return code <= 1 ? 1 : code <= 48 ? 2 : 0;
+}
+
+function applySky() {
+  if (!livingReef || !nativeRendering || appliedSky === atmosphere) return;
+  try {
+    call(modes, 'AquariumSky', { Sky: atmosphere });
+    appliedSky = atmosphere;
+  } catch (_) {} // Retry at the next lighting tick or resume.
+}
+
 function syncLighting(now) {
   // The board may start with an unset clock while its RTC or Wi-Fi time sync loads.
   if (now < Date.UTC(2024, 0, 1) || now >= Date.UTC(2100, 0, 1)) return false;
@@ -113,14 +145,18 @@ function syncLighting(now) {
   const city = SOLAR_CITIES[mode];
   const localMs = now + CITY_OFFSET_HOURS * 3600000;
   const localDate = new Date(localMs);
-  const cached = cachedNight(readJson(city.cache), mode, localDate.toISOString().slice(0, 19));
+  const localTime = localDate.toISOString().slice(0, 19);
+  const cache = readJson(city.cache);
+  const cached = cachedNight(cache, mode, localTime);
   const next = cached ?? estimatedNight(localMs, localDate, city);
-  if (night === next) return false;
+  atmosphere = skyFor(cache, mode, localTime, now, next);
+  if (night === next) { applySky(); return false; }
   if (nativeRendering) {
     try { call(modes, 'AquariumLight', { Night: next }); }
     catch (_) { return false; }
   }
   night = next;
+  applySky();
   return true;
 }
 
@@ -340,16 +376,23 @@ function action(name, payload, now) {
   if (name === 'dismiss') panel = false;
   if (panel && Object.prototype.hasOwnProperty.call(NOTES, name)) toggleStock(name);
   if (name === 'waterCancel') touch = null;
+  if (nativeRendering && livingReef && (name === 'waterRelease' || name === 'waterCancel')) {
+    try { call(modes, 'AquariumHold', { Down: false }); } catch (_) {}
+  }
   if (name === 'waterPress' || name === 'waterRelease') {
     let point;
     try { point = typeof payload === 'string' ? JSON.parse(payload) : payload; } catch (_) {}
     const inside = Number.isFinite(point?.x) && Number.isFinite(point?.y) && point.x >= 0 &&
       point.x < 480 && point.y >= 0 && point.y < RETURN_EDGE;
     if (name === 'waterPress') {
-      touch = inside ? point : null;
+      touch = inside ? { x: point.x, y: point.y, at: now } : null;
+      if (inside && !panel && nativeRendering && livingReef) {
+        try { call(modes, 'AquariumHold', { Down: true }); } catch (_) {}
+      }
       return;
     }
-    if (inside && touch && Math.hypot(point.x - touch.x, point.y - touch.y) <= 22) tap(point, now);
+    if (inside && touch && (!livingReef || !nativeRendering || panel || now - touch.at < 320) &&
+        Math.hypot(point.x - touch.x, point.y - touch.y) <= 22) tap(point, now);
     touch = null;
   }
   draw(now);
@@ -358,6 +401,8 @@ function action(name, payload, now) {
 function startNative(now) {
   try { nativeRendering = call(modes, 'AquariumStart', { Night: night, Stock: stock }) === true; }
   catch (_) { nativeRendering = false; }
+  appliedSky = -1;
+  applySky();
   nativeRetryAt = !nativeRendering && now - started < NATIVE_RETRY_LIMIT_MS ? now + NATIVE_RETRY_MS : 0;
 }
 
@@ -411,6 +456,7 @@ globalThis.brookesia_app = {
       const state = call(modes, 'GetState');
       cachedRows = state.aquarium_row_cache === true;
       nativeAvailable = state.aquarium_stock === true;
+      livingReef = state.aquarium_living_reef === true;
     } catch (_) { cachedRows = nativeAvailable = false; }
     fish = START.map(([kind, x, y, facing]) => ({ kind, x, y, home: y, facing, cruise: facing }));
     for (const action of ACTIONS) call(gui, 'SubscribeAction', { Action: action });

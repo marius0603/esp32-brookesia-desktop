@@ -135,7 +135,7 @@ def main():
             write_native_image(art, dest, compressed)
         else:
             art.save(dest, optimize=True)
-        images.append(dict(id=name, src=filename, width=art.width, height=art.height, preload=True))
+        images.append(dict(id=name, src=filename, width=art.width, height=art.height, preload=(name == "launcher_icon")))
 
     for light in ("day", "night"):
         with Image.open(ART / (light + ".png")) as art:
@@ -190,7 +190,9 @@ def main():
                             bindings={"placement.y": "y", "placement.height": "h", "style.bgColor": "color"})
     bubble_rows["style"]["bgColor"] = "#000000"
     nodes.append(bubble_rows)
-    nodes.extend(picture(f"backdrop{band}", f"day{band}", 0, y, 480, BAND_HEIGHT)
+    # The legacy subtree is hidden during native rendering. Bind only the
+    # already resident icon until JS actually needs its fallback images.
+    nodes.extend(picture(f"backdrop{band}", "launcher_icon", 0, y, 480, BAND_HEIGHT)
                  for band, y in enumerate(range(0, 480, BAND_HEIGHT)))
     bubble = container("bubble", 394, 388, 7, 7, bindings={"placement.y": "y"})
     bubble["style"].update(radius=4, borderWidth=1, borderColor="#87C8BC")
@@ -202,10 +204,9 @@ def main():
     ripple["commonProps"]["hidden"] = True
     ripple["style"].update(radius=32767, borderWidth=2, borderColor="#A5EAD8")
     nodes.append(ripple)
-    for i, (kind, x, y, facing) in enumerate(FISH):
+    for i, (kind, x, y, _) in enumerate(FISH):
         w, h = sizes[kind]
-        source = "jelly0" if kind == "jelly" else f"{kind}_{'r' if facing > 0 else 'l'}0"
-        nodes.append(picture(f"fish{i}", source, x * 3 - w // 2, y * 3 - h // 2, w, h, True))
+        nodes.append(picture(f"fish{i}", "launcher_icon", x * 3 - w // 2, y * 3 - h // 2, w, h, True))
 
     legacy = container("legacy", 0, 0, 480, 480, children=nodes,
                        bindings={"commonProps.hidden": "hidden"})

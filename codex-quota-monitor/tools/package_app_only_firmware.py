@@ -22,7 +22,7 @@ def main():
     revision = int(match[1]) if match else -1
 
     def since(first):
-        return first <= revision <= 100
+        return first <= revision <= 101
 
     config = json.loads((build / 'flasher_args.json').read_text(encoding='utf-8'))
     keep = {offset: name for offset, name in config['flash_files'].items()
@@ -51,7 +51,7 @@ def main():
         manifest['features'].update(launcher_full_width_refresh_on_scroll_end=True,launcher_margin_dma_cache_psram_bytes=122880)
     if since(71):
         manifest['features']['weather_full_width_dirty_rows']=True
-    if since(93):
+    if since(93) and revision < 101:
         manifest['features']['aquarium_full_width_row_cache'] = True
     if since(94):
         manifest['features']['aquarium_native_rgb565'] = True
@@ -105,9 +105,12 @@ def main():
                                     settings_service_ui_on_app_worker=True)
     if since(90):
         manifest['features'].update(square_app_store=True, foreground_app_background_palette=True)
+    if since(101):
+        manifest['features'].update(aquarium_opaque_rows=True, aquarium_swim_phases=6,
+                                    aquarium_living_reef=True, aquarium_app='0.1.10')
     if since(91):
         manifest['features'].update(weather_surface_palette=True)
-        if revision == 100:
+        if since(100):
             manifest['features'].update(desktop_layouts=['jade', 'coast', 'amber'], themed_subpages=True,
                                         launcher_page_sizes=[9, 8, 6], square_tile_cache='RGB565')
         else:
@@ -196,7 +199,7 @@ def main():
             entries['square-control-themes/desktop-theme-extra.ttf'] = (
                 ROOT / 'platform/super_s3_216/littlefs/system/fonts/desktop-theme-extra.ttf')
             for name, source in entries.items():
-                if revision == 100 and name.endswith((
+                if since(100) and name.endswith((
                         '/display.json', '/settings_home.json', '/app_launcher.json',
                         '/launcher_app_button.json', '/square-images.json')):
                     continue
@@ -208,7 +211,7 @@ def main():
             for source in sorted(overlay.rglob('*')):
                 if source.is_file():
                     name = 'square-apps-ui/' + source.relative_to(overlay).as_posix()
-                    if revision == 100 and name.endswith('/app_launcher.json'):
+                    if since(100) and name.endswith('/app_launcher.json'):
                         continue
                     payload = source.read_bytes()
                     archive.writestr(name, payload)
@@ -218,7 +221,7 @@ def main():
             for source in sorted(controls.rglob('*')):
                 if source.is_file():
                     name = 'square-controls-center/' + source.relative_to(controls).as_posix()
-                    if revision == 100 and name.endswith((
+                    if since(100) and name.endswith((
                             '/settings_home.json', '/display.json', '/controls-palettes.json')):
                         continue
                     payload = source.read_bytes()
@@ -231,7 +234,7 @@ def main():
                 payload = source.read_bytes()
                 archive.writestr(name, payload)
                 manifest['files'][name] = {'bytes': len(payload), 'sha256': hashlib.sha256(payload).hexdigest()}
-        if revision == 100:
+        if since(100):
             home = ROOT / 'packages/resources/square-home'
             for source in sorted(p for p in home.rglob('*') if p.is_file()):
                 name = 'square-home/' + source.relative_to(home).as_posix()
@@ -254,8 +257,8 @@ def main():
             'The partition table is included for comparison; the updater writes only the application.\n'
             'NVS, LittleFS, installed apps and SD contents are preserved.\n'
             'After reboot install the matching application packages described in the release documentation.\n'
-            + ('On s3.100 upgrading from s3.99 run deploy_square_control_themes.py --home-only then restart.\n'
-               if revision == 100 else '')
+            + ('When upgrading from s3.99 run deploy_square_control_themes.py --home-only then restart.\n'
+               if since(100) else '')
             + ('On s3.92, run deploy_square_control_themes.py --controls-ui-only after flashing an s3.91 installation, then restart. Earlier releases also need the matching s3.91 resources.\n'
                if desc['project_version'] == '0.8.3-s3.92' else '')
             + ('On s3.91 install the desktop and Controls resources using deploy_square_control_themes.py --apps-ui-only and --controls-ui-only. Update Weather with deploy_network_status.py --weather-only, then restart.\n'

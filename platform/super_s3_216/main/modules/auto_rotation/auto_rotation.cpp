@@ -23,6 +23,9 @@ using namespace esp_brookesia::service;
 namespace {
 std::atomic<bool> enabled{true}, available{false}, dirty{false};
 std::atomic<int> angle{0}, offset{0}, pending{-1};
+// Read-only copy of the filtered gravity. The aquarium must not acquire
+// a motion lease or block rotation while it is on screen.
+std::atomic<int> water_roll_mg{0};
 constexpr uint32_t STACK_BYTES = 6144;
 constexpr int64_t SETTLE_US = 500000, COOLDOWN_US = 1000000;
 const char *TAG = "AutoRotate";
@@ -153,6 +156,11 @@ private:
                     ++samples_;
                     if(!filtered) {fx=x;fy=y;fz=z;filtered=true;}
                     else {fx+=.25F*(x-fx);fy+=.25F*(y-fy);fz+=.25F*(z-fz);}
+                    const auto rotation = (angle.load() + offset.load()) % 360;
+                    const float horizontal = rotation == 90 ? fy : rotation == 180 ? fx :
+                                             rotation == 270 ? -fy : -fx;
+                    const float g2 = fx * fx + fy * fy + fz * fz;
+                    water_roll_mg = g2 >= .55f && g2 <= 1.65f ? int(horizontal * 1000) : 0;
                     const int64_t now=esp_timer_get_time();
                     int requested=pending.load();
                     if(requested>=0 && !motion_active() && apply(requested)) {
@@ -238,6 +246,7 @@ private:
 };
 }
 std::shared_ptr<ServiceBase> make_auto_rotation_service() {return std::make_shared<AutoRotation>();}
+extern "C" int brookesia_board_water_roll_mg() { return available ? water_roll_mg.load() : 0; }
 extern "C" bool brookesia_board_auto_rotation_available() {return available;}
 extern "C" bool brookesia_board_auto_rotation_enabled() {return enabled;}
 extern "C" void brookesia_board_auto_rotation_set_enabled(bool value) {enabled=value;dirty=true;}

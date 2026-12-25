@@ -9,6 +9,8 @@ bool start(bool night, int stock = -1);
 bool choose_stock(unsigned stock);
 bool stop();
 bool light(bool night);
+bool sky(int value);
+bool hold(bool down);
 const char *tap(int x, int y);
 FeedResult feed();
 boost::json::object profile();

@@ -88,7 +88,7 @@ private:
         const auto uptime_ms = esp_timer_get_time() / 1000;
         const auto idle_ms = static_cast<uint32_t>(uptime_ms) - last_touch;
         return {{"firmware_version",esp_app_get_description()->version},{"maze_canvas_cache",true},
-                {"aquarium_row_cache",true},{"aquarium_native_render",true},{"aquarium_stock",true},
+                {"aquarium_living_reef",true},{"aquarium_row_cache",true},{"aquarium_native_render",true},{"aquarium_stock",true},
                 {"reset_reason",static_cast<int>(esp_reset_reason())},{"uptime_ms",uptime_ms},
                 {"clock_unix",std::time(nullptr)},{"clock_restored_from_rtc",board_clock::restored_from_rtc()},
                 {"clock_rtc_current",board_clock::rtc_current()},{"app_background_follows_theme",true},
@@ -233,6 +233,8 @@ private:
                 {"AquariumStock","Change the visible species",{{"Stock","Species mask",FunctionValueType::Number}}},
                 {"AquariumStop","Stop the mounted aquarium animation",{}},
                 {"AquariumLight","Select aquarium lighting",{{"Night","Use night artwork",FunctionValueType::Boolean}}},
+                {"AquariumSky","Select cached water lighting",{{"Sky","Default, sunny, cloudy, rain or sunset",FunctionValueType::Number}}},
+                {"AquariumHold","Track a press in the water",{{"Down","Pointer held",FunctionValueType::Boolean}}},
                 {"AquariumTap","Hit test a creature or create a ripple",{{"X","Horizontal pixel",FunctionValueType::Number},{"Y","Vertical pixel",FunctionValueType::Number}},false,std::nullopt,FunctionReturnSchema{FunctionValueType::String,"Creature key"}},
                 {"AquariumProfile","Read aquarium rendering and behavior counters",{},true,std::nullopt,FunctionReturnSchema{FunctionValueType::Object,"Aquarium counters"}},
                 {"GetResourceUsage","Read cached per-second CPU and heap RAM use",{},true,std::nullopt,FunctionReturnSchema{FunctionValueType::Object,"CPU and memory"}},
@@ -289,6 +291,13 @@ private:
                     return {.success=aquarium::stop(),.error_message="Aquarium stop failed"};}},
                 {"AquariumLight",[](FunctionParameterMap &&p)->FunctionResult{
                     return {.success=aquarium::light(std::get<bool>(p.at("Night"))),.error_message="Aquarium lighting unavailable"};}},
+                {"AquariumSky",[](FunctionParameterMap &&p)->FunctionResult{
+                    const double sky=std::get<double>(p.at("Sky"));
+                    if(!std::isfinite(sky)||sky<0||sky>4||std::floor(sky)!=sky)
+                        return {.success=false,.error_message="Invalid aquarium lighting"};
+                    return {.success=aquarium::sky(int(sky)),.error_message="Aquarium lighting unavailable"};}},
+                {"AquariumHold",[](FunctionParameterMap &&p)->FunctionResult{
+                    return {.success=aquarium::hold(std::get<bool>(p.at("Down"))),.error_message="Aquarium is not active"};}},
                 {"AquariumTap",[](FunctionParameterMap &&p)->FunctionResult{
                     const double x=std::get<double>(p.at("X")), y=std::get<double>(p.at("Y"));
                     if(!std::isfinite(x)||!std::isfinite(y)||x<0||x>=480||y<0||y>=440)

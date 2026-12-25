@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / "codex-quota-monitor/runtime"
 APP_ID = "local.aquarium"
 INSTALL_DIR = f"/sdcard/apps/{APP_ID}"
-SETTINGS = "/littlefs/aquarium-settings.json"
+SETTINGS = ('/littlefs/aquarium-stock.json', '/littlefs/aquarium-settings.json')
 FONT_ROOT = ROOT / "platform/super_s3_216/littlefs/system/fonts"
 FONT_ID = "zh_CN_aquarium"
 FONT_DIR = "/littlefs/system/fonts"
@@ -104,9 +104,8 @@ def main():
 
         package, version, files = read_package()
         before = list_apps()
-        preference = None
-        if call("Storage", "FSStat", Path=SETTINGS)["exists"]:
-            preference = call("Storage", "FSReadText", Path=SETTINGS)
+        preferences = {p: call("Storage", "FSReadText", Path=p) for p in SETTINGS
+                       if call("Storage", "FSStat", Path=p)["exists"]}
         prior = before.get(APP_ID)
         backup = None
         if prior:
@@ -129,8 +128,8 @@ def main():
         assert set(before).issubset(installed)
         installed_hash = digest(INSTALL_DIR)
         assert installed_hash == tree_hash(files)
-        if preference is not None:
-            assert call("Storage", "FSReadText", Path=SETTINGS) == preference
+        for path, value in preferences.items():
+            assert call("Storage", "FSReadText", Path=path) == value
         install_font(client, call)
     RUNTIME.mkdir(parents=True, exist_ok=True)
     (RUNTIME / "aquarium-deployment.json").write_text(

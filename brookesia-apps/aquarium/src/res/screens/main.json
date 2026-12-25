@@ -284,7 +284,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.day0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           }
         },
@@ -308,7 +308,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.day1}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           }
         },
@@ -332,7 +332,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.day2}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           }
         },
@@ -356,7 +356,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.day3}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           }
         },
@@ -380,7 +380,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.day4}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           }
         },
@@ -404,7 +404,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.day5}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           }
         },
@@ -428,7 +428,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.day6}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           }
         },
@@ -452,7 +452,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.day7}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           }
         },
@@ -531,7 +531,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.gold_r0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           },
           "bindings": {
@@ -560,7 +560,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.moon_l0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           },
           "bindings": {
@@ -589,7 +589,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.school_r0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           },
           "bindings": {
@@ -618,7 +618,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.school_r0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           },
           "bindings": {
@@ -647,7 +647,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.school_r0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           },
           "bindings": {
@@ -676,7 +676,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.school_r0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           },
           "bindings": {
@@ -705,7 +705,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.jelly0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           },
           "bindings": {
@@ -734,7 +734,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.shark_r0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           },
           "bindings": {
@@ -763,7 +763,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.ray_l0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           },
           "bindings": {
@@ -792,7 +792,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.clown_r0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           },
           "bindings": {
@@ -821,7 +821,7 @@
             "borderWidth": 0
           },
           "imageProps": {
-            "src": "${image.turtle_l0}",
+            "src": "${image.launcher_icon}",
             "innerAlign": "center"
           },
           "bindings": {

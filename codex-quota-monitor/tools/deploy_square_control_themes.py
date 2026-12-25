@@ -48,7 +48,7 @@ def main():
         current = call('DeviceModes', 'GetState')
         version = current['firmware_version']
         # Only the reviewed square builds have compatible shell resources.
-        builds = {f'0.8.3-s3.{n}': n for n in range(84, 101)}
+        builds = {f'0.8.3-s3.{n}': n for n in range(84, 102)}
         if version not in builds or current['screen_locked']:
             raise SystemExit('Start the supported firmware and unlock the screen before installing these resources')
         build = builds[version]
@@ -56,9 +56,9 @@ def main():
         controls_ui = build >= 88
         store_ui = build >= 90
         full = not (args.apps_ui_only or args.controls_ui_only or args.store_ui_only or args.home_only)
-        layouts = version == '0.8.3-s3.100'
+        layouts = build >= 100
         if args.home_only and not layouts:
-            raise SystemExit('Install the s3.100 firmware before its home resources')
+            raise SystemExit('Install a supported s3.100 or newer firmware before its home resources')
         if layouts and not args.store_ui_only:
             if call('SystemCore', 'GetActiveApp').get('manifest', {}).get('id') not in (None, 'brookesia.system.super.shell'):
                 raise SystemExit('Return to the desktop before updating home resources')

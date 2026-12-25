@@ -6,322 +6,322 @@
       "src": "day0.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "day1",
       "src": "day1.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "day2",
       "src": "day2.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "day3",
       "src": "day3.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "day4",
       "src": "day4.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "day5",
       "src": "day5.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "day6",
       "src": "day6.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "day7",
       "src": "day7.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "night0",
       "src": "night0.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "night1",
       "src": "night1.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "night2",
       "src": "night2.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "night3",
       "src": "night3.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "night4",
       "src": "night4.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "night5",
       "src": "night5.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "night6",
       "src": "night6.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "night7",
       "src": "night7.bin",
       "width": 480,
       "height": 60,
-      "preload": true
+      "preload": false
     },
     {
       "id": "gold_r0",
       "src": "gold_r0.png",
       "width": 150,
       "height": 117,
-      "preload": true
+      "preload": false
     },
     {
       "id": "gold_l0",
       "src": "gold_l0.png",
       "width": 150,
       "height": 117,
-      "preload": true
+      "preload": false
     },
     {
       "id": "gold_r1",
       "src": "gold_r1.png",
       "width": 150,
       "height": 117,
-      "preload": true
+      "preload": false
     },
     {
       "id": "gold_l1",
       "src": "gold_l1.png",
       "width": 150,
       "height": 117,
-      "preload": true
+      "preload": false
     },
     {
       "id": "moon_r0",
       "src": "moon_r0.png",
       "width": 114,
       "height": 120,
-      "preload": true
+      "preload": false
     },
     {
       "id": "moon_l0",
       "src": "moon_l0.png",
       "width": 114,
       "height": 120,
-      "preload": true
+      "preload": false
     },
     {
       "id": "moon_r1",
       "src": "moon_r1.png",
       "width": 114,
       "height": 120,
-      "preload": true
+      "preload": false
     },
     {
       "id": "moon_l1",
       "src": "moon_l1.png",
       "width": 114,
       "height": 120,
-      "preload": true
+      "preload": false
     },
     {
       "id": "school_r0",
       "src": "school_r0.bin",
       "width": 50,
       "height": 28,
-      "preload": true
+      "preload": false
     },
     {
       "id": "school_l0",
       "src": "school_l0.bin",
       "width": 50,
       "height": 28,
-      "preload": true
+      "preload": false
     },
     {
       "id": "school_r1",
       "src": "school_r1.bin",
       "width": 50,
       "height": 28,
-      "preload": true
+      "preload": false
     },
     {
       "id": "school_l1",
       "src": "school_l1.bin",
       "width": 50,
       "height": 28,
-      "preload": true
+      "preload": false
     },
     {
       "id": "jelly0",
       "src": "jelly0.png",
       "width": 60,
       "height": 66,
-      "preload": true
+      "preload": false
     },
     {
       "id": "jelly1",
       "src": "jelly1.png",
       "width": 60,
       "height": 66,
-      "preload": true
+      "preload": false
     },
     {
       "id": "shark_r0",
       "src": "shark_r0.png",
       "width": 186,
       "height": 84,
-      "preload": true
+      "preload": false
     },
     {
       "id": "shark_l0",
       "src": "shark_l0.png",
       "width": 186,
       "height": 84,
-      "preload": true
+      "preload": false
     },
     {
       "id": "shark_r1",
       "src": "shark_r1.png",
       "width": 186,
       "height": 84,
-      "preload": true
+      "preload": false
     },
     {
       "id": "shark_l1",
       "src": "shark_l1.png",
       "width": 186,
       "height": 84,
-      "preload": true
+      "preload": false
     },
     {
       "id": "ray_r0",
       "src": "ray_r0.png",
       "width": 126,
       "height": 84,
-      "preload": true
+      "preload": false
     },
     {
       "id": "ray_l0",
       "src": "ray_l0.png",
       "width": 126,
       "height": 84,
-      "preload": true
+      "preload": false
     },
     {
       "id": "ray_r1",
       "src": "ray_r1.png",
       "width": 126,
       "height": 84,
-      "preload": true
+      "preload": false
     },
     {
       "id": "ray_l1",
       "src": "ray_l1.png",
       "width": 126,
       "height": 84,
-      "preload": true
+      "preload": false
     },
     {
       "id": "clown_r0",
       "src": "clown_r0.png",
       "width": 48,
       "height": 36,
-      "preload": true
+      "preload": false
     },
     {
       "id": "clown_l0",
       "src": "clown_l0.png",
       "width": 48,
       "height": 36,
-      "preload": true
+      "preload": false
     },
     {
       "id": "clown_r1",
       "src": "clown_r1.png",
       "width": 48,
       "height": 36,
-      "preload": true
+      "preload": false
     },
     {
       "id": "clown_l1",
       "src": "clown_l1.png",
       "width": 48,
       "height": 36,
-      "preload": true
+      "preload": false
     },
     {
       "id": "turtle_r0",
       "src": "turtle_r0.png",
       "width": 72,
       "height": 48,
-      "preload": true
+      "preload": false
     },
     {
       "id": "turtle_l0",
       "src": "turtle_l0.png",
       "width": 72,
       "height": 48,
-      "preload": true
+      "preload": false
     },
     {
       "id": "turtle_r1",
       "src": "turtle_r1.png",
       "width": 72,
       "height": 48,
-      "preload": true
+      "preload": false
     },
     {
       "id": "turtle_l1",
       "src": "turtle_l1.png",
       "width": 72,
       "height": 48,
-      "preload": true
+      "preload": false
     },
     {
       "id": "launcher_icon",
