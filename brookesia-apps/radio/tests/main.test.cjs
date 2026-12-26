@@ -15,7 +15,7 @@ let calls=[],texts={},bindings={},saved={'/littlefs/radio-settings.json':JSON.st
 let state={station:'',active:false,paused:false,state:'Idle',sleep_active:false};
 let link='Connected',desktopTheme=0,allowedIds=stations.map(s=>s.id);
 const brookesia={start_service:n=>n,call_function(h,n,json){
- const a=JSON.parse(json);calls.push({h,n,a});let data=null;if(n==='GetEnvironment')data={theme_id:desktopTheme===1?'dark':'light'};
+ const a=JSON.parse(json);calls.push({h,n,a});let data=null;if(n==='StartPeriodic')data=a.Name==='wave'?2:1;if(n==='GetEnvironment')data={theme_id:desktopTheme===1?'dark':'light'};
  if(h==='SystemGui'&&a.Path){assert(views.has(a.Path),'Unknown view '+a.Path);if(n==='SetBinding')assert(Object.values(views.get(a.Path).bindings||{}).includes(a.Key),'Unbound property '+a.Path+':'+a.Key);}
  if(n==='FSReadText'){
   if(a.Path.endsWith('/app/catalog.json'))data=JSON.stringify(stations);
@@ -37,23 +37,28 @@ const brookesia={start_service:n=>n,call_function(h,n,json){
 }};
 const ctx=vm.createContext({brookesia});function start(){vm.runInContext(code,ctx);ctx.brookesia_app.on_start();}function action(n){ctx.brookesia_app.on_action(n);}
 start();assert.equal(calls.filter(c=>c.h==='Radio'&&c.n==='Play').length,0,'Opening must be silent');
-assert.equal(texts['/main/player/title'],'苏州儿童广播');
+assert.equal(texts['/main/player/detail/title'],'苏州儿童广播');
 action('toggle');assert.equal(state.station,stations[0].id);action('toggle');assert.equal(state.paused,true);action('toggle');assert.equal(state.paused,false);
 action('next');assert.equal(state.station,stations[1].id);action('previous');assert.equal(state.station,stations[0].id);
 action('previous');assert.equal(state.station,stations[2].id,'Previous wraps within category');
 const playbackBefore={...state},settingsBefore=saved['/littlefs/radio-settings.json'],lockCallBefore=calls.length;
-action('lockScreen');assert.equal(calls.slice(lockCallBefore).filter(c=>c.h==='DeviceModes'&&c.n==='LockScreen').length,1);assert.deepEqual(state,playbackBefore,'Lock must not stop/pause playback or change its timer');assert.equal(saved['/littlefs/radio-settings.json'],settingsBefore,'Lock must preserve selection/favorites');assert(views.has('/main/player/lockScreen'));assert(!views.has('/main/player/favorite'));assert.equal(views.get('/main/player/lockScreen/label').labelProps.text,'锁屏');
-action('stations');action('cat3');assert.equal(texts['/main/stations/row0/name'],'Story Quest');assert.equal(bindings['/main/stations/row1:hidden'],'true');action('row0');
+action('lockScreen');assert.equal(calls.slice(lockCallBefore).filter(c=>c.h==='DeviceModes'&&c.n==='LockScreen').length,1);assert.deepEqual(state,playbackBefore,'Lock must not stop/pause playback or change its timer');assert.equal(saved['/littlefs/radio-settings.json'],settingsBefore,'Lock must preserve selection/favorites');assert.equal(views.get('/main/player/lock').events[0].action,'lockScreen');assert(views.has('/main/player/favorite'));
+action('favorite');assert.equal(texts['/main/player/favorite/label'],'收藏');
+assert(!JSON.parse(saved['/littlefs/radio-settings.json']).favorites.includes(stations[2].id));
+action('favorite');assert.equal(texts['/main/player/favorite/label'],'已收藏');
+ctx.brookesia_app.on_timer(2,'wave');
+assert.match(calls.filter(c=>c.a.Path==='/main/player/wave').at(-1).a.Src,/ui_wave[1-8]/);
+action('favorites');assert.equal(texts['/main/stations/row0/name'],'Story Quest');assert.equal(bindings['/main/stations/row1:hidden'],'true');action('row0');
 action('timer');action('choice2');action('timerConfirm');assert.equal(state.sleep_remaining_seconds,1800);assert.equal(texts['/main/player/timer/label'],'30分钟');
-volume=15;quiet=true;ctx.brookesia_app.on_timer();assert.equal(texts['/main/player/volume'],'音量 15% · 静音');
+volume=15;quiet=true;ctx.brookesia_app.on_timer();assert.equal(texts['/main/player/volume'],'静音');
 ctx.brookesia_app.on_pause();const before=calls.length;ctx.brookesia_app.on_timer();assert.equal(calls.length,before);ctx.brookesia_app.on_resume();
-state={...state,active:false,state:'TimerEnded',sleep_active:false};ctx.brookesia_app.on_timer();assert.equal(texts['/main/player/status'],'定时结束，已停止');assert.equal(texts['/main/player/timer/label'],'定时');
+state={...state,active:false,state:'TimerEnded',sleep_active:false};ctx.brookesia_app.on_timer();assert.equal(texts['/main/player/status'],'定时结束');assert.equal(texts['/main/player/timer/label'],'定时');
 action('stations');action('cat1');action('row1');assert.equal(state.station,'naps-0');
-ctx.brookesia_app.on_stop();assert.equal(state.active,false);start();assert.equal(texts['/main/player/title'],'Fun Kids Naps','Selection persists');
+ctx.brookesia_app.on_stop();assert.equal(state.active,false);start();assert.equal(texts['/main/player/detail/title'],'Fun Kids Naps','Selection persists');
 saved['/littlefs/radio-settings.json']=JSON.stringify({station:stations[0].id,favorites:stations.map(s=>s.id)});start();
 action('stations');action('cat3');action('listNext');assert.equal(bindings['/main/stations/row2:hidden'],'false');action('listNext');assert.equal(bindings['/main/stations/row2:hidden'],'true');assert.equal(texts['/main/stations/footer/label'],'下一页 3/3');
 state={...state,state:'Error',error:'network error',active:false};ctx.brookesia_app.on_timer();assert.equal(texts['/main/player/status'],'服务不可用');
-assert.equal(texts['/main/player/toggle/label'],'重试');
+assert.equal(calls.filter(c=>c.a.Path==='/main/player/toggle/symbol').at(-1).a.Src,'player_retry');
 console.log('Radio lifecycle, silent start, playback controls, all categories, favorites pagination, persistence, timer and hardware-volume refresh passed.');
 
 desktopTheme=1;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#071626'),'Coast desktop theme must reach the app background');
@@ -62,7 +67,7 @@ desktopTheme=2;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBindi
 
 ctx.brookesia_app.on_stop();
 allowedIds=['junior-0','naps-0'];start();
-assert.equal(texts['/main/player/title'],'Fun Kids Junior','A saved channel outside the whitelist must not be selected');
+assert.equal(texts['/main/player/detail/title'],'Fun Kids Junior','A saved channel outside the whitelist must not be selected');
 action('toggle');assert.equal(state.station,'junior-0');
 action('previous');assert.equal(state.station,'junior-0');
 action('stations');action('cat3');assert.equal(texts['/main/stations/row0/name'],'Fun Kids Junior');
@@ -72,7 +77,7 @@ action('cat1');assert.equal(texts['/main/stations/row0/name'],'Fun Kids Naps');
 allowedIds=[];state={...state,active:false,state:'Idle'};
 ctx.brookesia_app.on_timer();
 assert.equal(bindings['/main/stations/row0:hidden'],'true');
-action('back');assert.equal(texts['/main/player/title'],'暂无可播放频道');
+action('back');assert.equal(texts['/main/player/detail/title'],'暂无可播放频道');
 const playCount=calls.filter(c=>c.h==='Radio'&&c.n==='Play').length;
 action('toggle');action('next');action('previous');
 assert.equal(calls.filter(c=>c.h==='Radio'&&c.n==='Play').length,playCount);
@@ -80,9 +85,9 @@ console.log('Radio whitelist filters saved selections, browsing, favorites, prev
 
 allowedIds=stations.map(s=>s.id);ctx.brookesia_app.on_timer();action('toggle');
 link='Started';state={...state,active:true,state:'Offline',network_pending:true};ctx.brookesia_app.on_timer();
-assert.equal(texts['/main/player/connection'],'未联网');
-assert.equal(texts['/main/player/toggle/label'],'停止');
-link='Connecting';ctx.brookesia_app.on_timer();assert.equal(texts['/main/player/connection'],'连接中');
+assert.equal(texts['/main/player/detail/connection'],'未联网');
+assert.equal(calls.filter(c=>c.a.Path==='/main/player/toggle/symbol').at(-1).a.Src,'player_stop');
+link='Connecting';ctx.brookesia_app.on_timer();assert.equal(texts['/main/player/detail/connection'],'连接中');
 link='Connected';state={...state,state:'Reconnecting'};ctx.brookesia_app.on_timer();
 assert.equal(texts['/main/player/status'],'连接中');
 action('toggle');assert(!state.active,'The player can cancel a pending connection');

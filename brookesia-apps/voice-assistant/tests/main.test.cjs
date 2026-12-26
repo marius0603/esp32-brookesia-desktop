@@ -24,6 +24,9 @@ const ctx=vm.createContext({brookesia:{start_service:n=>{assert.ok(declared.has(
  if(n==='Disconnect')state={state:'Idle',active:false,channel:false};
  if(n==='StartListening')state={state:'Listening',active:true,channel:true,level:50};
  if(n==='StopListening')state={state:'Thinking',active:true,channel:true};
+ if(n==='SetBindings')for(const u of a.Updates){
+  assert(Object.values(views.get(u.Path).bindings).includes(u.Key));values[u.Path+':'+u.Key]=u.Value;
+ }
  if(n==='SetText')texts[a.Path]=a.Text;
  if(n==='SetBinding'){const node=views.get(a.Path);assert(Object.values(node.bindings||{}).includes(a.Key),'Missing binding key: '+a.Key);values[a.Path+':'+a.Key]=a.Value;}
  if(n==='StartPeriodic')data=7;
@@ -33,9 +36,9 @@ vm.runInContext(source,ctx);ctx.brookesia_app.on_start();
 assert.equal(book,false);
 assert.equal(calls.filter(c=>c.n==='Connect').at(-1).h,'LocalVoice');
 assert.equal(texts['/main/header/state/status'],'就绪');
-assert.equal(texts['/main/footer/backend/label'],'电脑模式');
+assert.equal(texts['/main/controls/backend/label'],'电脑模式');
 assert.equal(texts['/main/conversation/welcome'],'你好，我是小马。');
-assert.equal(values['/main/conversation/avatar:hidden'],'false');
+assert.equal(values['/main/conversation/welcome:hidden'],'false');
 assert.equal(values['/main/conversation/answer:hidden'],'true');
 assert(!Object.values(texts).some(t=>t.includes('点击说话')));
 assert.deepEqual(calls.filter(c=>c.n==='SubscribeAction').map(c=>c.a.Action),['talk','backend']);
@@ -47,15 +50,19 @@ assert.equal(calls.filter(c=>c.n==='StartListening').length,0,'Activation must n
 state={state:'Ready',active:true,channel:true};ctx.brookesia_app.on_timer();ctx.brookesia_app.on_action('talk');
 assert.equal(state.state,'Listening');
 assert.equal(values['/main/meter/fill:width'],'180');
+assert.equal(values['/main/meter:hidden'],'false');
+const orb=()=>calls.filter(c=>c.a.Path==='/main/conversation/orb').at(-1).a.Src;
+assert.equal(orb(),'ui_orb_listen');
+assert(Number(values['/main/conversation/bar2:h'])>8);
 assert.equal(texts['/main/controls/talk/label'],'发送');
-ctx.brookesia_app.on_action('talk');assert.equal(state.state,'Thinking');
+ctx.brookesia_app.on_action('talk');assert.equal(state.state,'Thinking');assert.equal(orb(),'ui_orb_think');
 for(const stage of ['Starting','Uploading']){
  state={state:stage,active:true,channel:true};ctx.brookesia_app.on_timer();
  const before=calls.filter(c=>c.n==='StartListening').length;
  ctx.brookesia_app.on_action('talk');assert.equal(calls.filter(c=>c.n==='StartListening').length,before);
 }
 state={state:'Speaking',active:true,channel:true,user_text:'你好',answer:'你好，我是小马。'};ctx.brookesia_app.on_timer();
-assert.equal(values['/main/conversation/avatar:hidden'],'true');
+assert.equal(values['/main/conversation/welcome:hidden'],'true');
 assert.equal(values['/main/conversation/answer:hidden'],'false');
 assert.equal(texts['/main/conversation/user'],'你：你好');
 ctx.brookesia_app.on_action('talk');assert.equal(state.state,'Listening','Main action can start the next turn during playback');
@@ -63,8 +70,8 @@ const countBefore=calls.length;
 for(const action of ['connect','cancel','test','quieter','louder'])ctx.brookesia_app.on_action(action);
 assert.equal(calls.length,countBefore,'Removed controls must not retain hidden actions');
 assert.equal(calls.filter(c=>c.n==='SetVolume'||c.n==='TestMicrophone').length,0);
-volume=65;ctx.brookesia_app.on_timer();assert.equal(texts['/main/header/volume'],'音量 65%');
-quiet=true;ctx.brookesia_app.on_timer();assert.equal(texts['/main/header/volume'],'音量 70% · 静音');quiet=false;
+volume=65;ctx.brookesia_app.on_timer();assert.equal(texts['/main/header/volume'],'65%');
+quiet=true;ctx.brookesia_app.on_timer();assert.equal(texts['/main/header/volume'],'静音');quiet=false;
 state={state:'Error',active:false,channel:false,error:'电脑未连接'};ctx.brookesia_app.on_timer();
 assert.equal(texts['/main/conversation/answer'],'电脑未连接');
 assert.equal(texts['/main/controls/talk/label'],'重试');

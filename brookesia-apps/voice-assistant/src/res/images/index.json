@@ -6,6 +6,62 @@
       "src": "launcher_icon.png",
       "width": 96,
       "height": 96
+    },
+    {
+      "id": "ui_volume",
+      "src": "ui_volume.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_orb_ready",
+      "src": "ui_orb_ready.png",
+      "width": 148,
+      "height": 148,
+      "preload": false
+    },
+    {
+      "id": "ui_orb_listen",
+      "src": "ui_orb_listen.png",
+      "width": 148,
+      "height": 148,
+      "preload": false
+    },
+    {
+      "id": "ui_orb_think",
+      "src": "ui_orb_think.png",
+      "width": 148,
+      "height": 148,
+      "preload": false
+    },
+    {
+      "id": "ui_orb_speak",
+      "src": "ui_orb_speak.png",
+      "width": 148,
+      "height": 148,
+      "preload": false
+    },
+    {
+      "id": "ui_mic",
+      "src": "ui_mic.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_send",
+      "src": "ui_send.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_swap",
+      "src": "ui_swap.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
     }
   ]
 }

@@ -1,6 +1,6 @@
 (function(){'use strict';
 const categories=['儿童','音乐','资讯','收藏'],timerOptions=[0,15,30,45];
-let gui,storage,audio,volume,modes,wifi,timer,stations=[],current=0,category='儿童',favorites=[],minutes=0,draft=0,page=0,rows=[],available=[],hidden=false,screen='player',state={},cache={};
+let gui,storage,audio,modes,wifi,timer,waveTimer=0,phase=0,stations=[],current=0,category='儿童',favorites=[],minutes=0,draft=0,page=0,rows=[],available=[],hidden=false,screen='player',state={},cache={};
 // AUDIO_THEME_BEGIN
 // The native foreground palette resolves the surface tokens for each layout.
 let audioThemeIndex=-1, audioThemeCore;
@@ -27,13 +27,33 @@ function text(path,value){value=String(value);
   call(gui,'SetViewSrc',{Path:'/main/player/toggle/symbol',Src:'player_'+symbol});
   cache.transportIcon=value;
  }
+ if(path==='player/toggle/label')return;
  if(hidden||cache[path]===value)return;call(gui,'SetText',{Path:'/main/'+path,Text:value});cache[path]=value;}
 function bind(path,key,value){if(key==='bg')value=audioThemeColor(value);value=String(value);const k=path+':'+key;if(hidden||cache[k]===value)return;call(gui,'SetBinding',{Path:'/main/'+path,Key:key,Value:value});cache[k]=value;}
-function save(){try{call(storage,'FSWriteText',{Path:'/littlefs/radio-settings.json',Data:JSON.stringify({station:stations[current].id,favorites:favorites})});}catch(_){text('player/status','设置保存失败');}}
+function save(){try{call(storage,'FSWriteText',{Path:'/littlefs/radio-settings.json',Data:JSON.stringify({station:stations[current].id,favorites:favorites})});return true;}catch(_){text('player/status','设置保存失败');}}
 function show(next){screen=next;for(const p of ['player','stations','timer'])bind(p,'hidden',p!==next);if(next==='stations')renderList();if(next==='timer'){draft=minutes;renderTimer();}}
 function connecting(){return state.active&&!state.paused&&(state.network_pending||['Offline','Connecting','Buffering','Reconnecting'].includes(state.state));}
+function waveform(){
+ if(hidden||screen!=='player')return;
+ const frame=waveTimer?1+(phase++%8):0;
+ if(cache.wave===frame)return;
+ call(gui,'SetViewSrc',{Path:'/main/player/wave',Src:'ui_wave'+frame});
+ cache.wave=frame;
+}
+function animate(active){
+ if(active&&!waveTimer){waveTimer=call(timer,'StartPeriodic',{Name:'wave',IntervalMs:160});}
+ if(!active&&waveTimer){call(timer,'Stop',{TimerId:waveTimer});waveTimer=0;}
+ if(!active||cache.wave===undefined)waveform();
+}
 function renderPlayer(){const s=available.includes(current)?stations[current]:null;
- text('player/title',s?(s.display_name||s.name):'暂无可播放频道');text('player/meta',s?s.sub:'请家长检查电台和频道白名单');text('player/toggle/label',connecting()?'停止':state.active&&!state.paused?'暂停':state.state==='Error'?'重试':'播放');text('player/timer/label',state.sleep_active?Math.ceil(state.sleep_remaining_seconds/60)+'分钟':'定时');}
+ const title=s?(s.display_name||s.name):'暂无可播放频道',fav=!!s&&favorites.includes(s.id);
+ bind('player/detail/title','size',title.length>12?24:title.length>6?27:32);
+ text('player/detail/title',title);text('player/detail/meta',s?s.group+'频道':'请检查频道授权');
+ if(cache.fav!==fav){
+  call(gui,'SetViewSrc',{Path:'/main/player/favorite/icon',Src:fav?'ui_star_on':'ui_star'});
+  text('player/favorite/label',fav?'已收藏':'收藏');cache.fav=fav;
+ }
+ text('player/toggle/label',connecting()?'停止':state.active&&!state.paused?'暂停':state.state==='Error'?'重试':'播放');text('player/timer/label',state.sleep_active?Math.ceil(state.sleep_remaining_seconds/60)+'分钟':'定时');}
 function filteredStations(){
  return available.map(i=>({s:stations[i],i:i})).filter(r=>category==='收藏'?favorites.includes(r.s.id):r.s.group===category);
 }
@@ -59,22 +79,34 @@ function poll(){
  if(available.includes(at)&&state.active)current=at;
  if(!available.includes(current))current=available.length?available[0]:-1;
  if(changed&&screen==='stations')renderList();
- const labels={Idle:'准备播放',Offline:'未联网',Connecting:'连接中',Buffering:'连接中',Playing:'正在播放',Paused:'已暂停',Reconnecting:'连接中',TimerEnded:'定时结束，已停止',Error:'服务不可用'};
+ const labels={Idle:'准备播放',Offline:'未联网',Connecting:'连接中',Buffering:'连接中',Playing:'直播中',Paused:'已暂停',Reconnecting:'连接中',TimerEnded:'定时结束',Error:'服务不可用'};
  let netStatus;
  try {
   const link=call(wifi,'GetGeneralState');
   netStatus=link==='Connected'?'':link==='Connecting'?'连接中':'未联网';
  } catch (_) {netStatus='服务不可用';}
- text('player/connection',netStatus||'Wi-Fi 已连接');
- text('player/status',!available.length?'请家长检查电台授权':netStatus?'':
+ text('player/detail/connection',netStatus||'Wi-Fi 已连接');
+ text('player/status',!available.length?'未授权':netStatus?'等待联网':
    state.error?'服务不可用':connecting()?'连接中':labels[state.state]||'');
- const mode=call(modes,'GetState');applyAudioTheme(mode);text('player/volume','音量 '+mode.resume_volume+'%'+(mode.do_not_disturb?' · 静音':''));
+ const mode=call(modes,'GetState');applyAudioTheme(mode);text('player/volume',mode.do_not_disturb?'静音':mode.resume_volume+'%');
  if(!state.sleep_active&&(state.state==='TimerEnded'||state.state==='Idle'))minutes=0;
  renderPlayer();
+ animate(!netStatus&&screen==='player'&&available.includes(current)&&state.active&&!state.paused&&state.state==='Playing');
 }
 function action(name){
  if(name==='returnHome'){closePlayer();return;}
- if(name==='stations'){page=0;show('stations');return;}if(name==='back'||name==='timerBack'){show('player');return;}if(name==='timer'){show('timer');return;}
+ if(name==='favorite'){
+  if(!available.includes(current))return;
+  const id=stations[current].id,old=favorites;
+  favorites=old.includes(id)?old.filter(x=>x!==id):old.concat(id);
+  if(!save())favorites=old;
+  if(category==='收藏'&&!favorites.includes(id))category=stations[current].group;
+  renderPlayer();return;
+ }
+ if(name==='stations'||name==='favorites'){
+  category=name==='favorites'?'收藏':available.includes(current)?stations[current].group:'儿童';
+  page=0;show('stations');return;
+ }if(name==='back'||name==='timerBack'){show('player');return;}if(name==='timer'){show('timer');return;}
  if(name.indexOf('cat')===0){category=categories[Number(name.slice(3))];page=0;renderList();return;}
  if(name.indexOf('row')===0){const r=rows[Number(name.slice(3))];if(r)play(r.i);return;}
  if(name.indexOf('choice')===0){draft=timerOptions[Number(name.slice(6))];renderTimer();return;}
@@ -85,16 +117,16 @@ function action(name){
  if(name==='toggle'){state=call(audio,'GetState');if(state.active){call(audio,connecting()?'Stop':state.paused?'Resume':'Pause');poll();}else play(current);}
 }
 globalThis.brookesia_app={
- on_start(){gui=brookesia.start_service('SystemGui');storage=brookesia.start_service('Storage');audio=brookesia.start_service('Radio');volume=brookesia.start_service('AudioPlayback');modes=brookesia.start_service('DeviceModes');wifi=brookesia.start_service('Wifi');timer=brookesia.start_service('SystemTimer');
+ on_start(){gui=brookesia.start_service('SystemGui');storage=brookesia.start_service('Storage');audio=brookesia.start_service('Radio');modes=brookesia.start_service('DeviceModes');wifi=brookesia.start_service('Wifi');timer=brookesia.start_service('SystemTimer');
   available=[];current=0;
   try{stations=JSON.parse(call(storage,'FSReadText',{Path:'/littlefs/apps/local.radio/app/catalog.json'}));}catch(_){stations=JSON.parse(call(storage,'FSReadText',{Path:'/sdcard/apps/local.radio/app/catalog.json'}));}
   try{const saved=JSON.parse(call(storage,'FSReadText',{Path:'/littlefs/radio-settings.json'}));favorites=Array.isArray(saved.favorites)?saved.favorites.filter(id=>stations.some(s=>s.id===id)):[];const at=stations.findIndex(s=>s.id===saved.station);if(at>=0)current=at;}catch(_){}
-  const actions=['returnHome','stations','back','timerBack','timer','timerConfirm','listNext','lockScreen','previous','next','toggle','cat0','cat1','cat2','cat3','row0','row1','row2','choice0','choice1','choice2','choice3'];
+  const actions=['favorite','favorites','returnHome','stations','back','timerBack','timer','timerConfirm','listNext','lockScreen','previous','next','toggle','cat0','cat1','cat2','cat3','row0','row1','row2','choice0','choice1','choice2','choice3'];
   for(const n of actions)call(gui,'SubscribeAction',{Action:n});hidden=false;cache={};show('player');poll();call(timer,'StartPeriodic',{Name:'radio',IntervalMs:1000});return true;},
  on_action(name){try{action(name);}catch(e){if(screen==='stations')show('player');text('player/status',String(e));if(screen==='timer')text('timer/note',String(e));}return true;},
- on_timer(){if(!hidden)try{poll();}catch(_){text('player/status','服务不可用');}return true;},
- on_pause(){hidden=true;return true;},
+ on_timer(id,name){if(!hidden)try{if(name==='wave'){if(waveTimer)waveform();}else poll();}catch(_){text('player/status','服务不可用');}return true;},
+ on_pause(){hidden=true;animate(false);return true;},
  on_resume(){hidden=false;cache={};show(screen);poll();return true;},
- on_stop(){try{call(audio,'Stop');}catch(_){}return true;}
+ on_stop(){hidden=true;animate(false);try{call(audio,'Stop');}catch(_){}return true;}
 };
 })();

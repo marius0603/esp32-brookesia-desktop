@@ -3,10 +3,33 @@
 let wifi,link=null,actionError='',reconnect=true;
 let gui, assistant, pcAssistant, cloudAssistant, storage, backend='pc', audio, modes, timer, timerId=0, hidden=false, cache={}, state={}, volume=20;
 function call(h,name,args){const r=JSON.parse(brookesia.call_function(h,name,JSON.stringify(args||{})));if(!r.success)throw new Error(r.error||r.error_message||name);return r.data;}
-const paths={status:'header/state/status',user:'conversation/user',answer:'conversation/answer',welcome:'conversation/welcome',volume:'header/volume','backend/label':'footer/backend/label'};
+const paths={status:'header/state/status',user:'conversation/user',answer:'conversation/answer',welcome:'conversation/welcome',volume:'header/volume','backend/label':'controls/backend/label'};
 function text(id,value){value=String(value||'');if(hidden||cache[id]===value)return;call(gui,'SetText',{Path:'/main/'+(paths[id]||id),Text:value});cache[id]=value;}
 function bind(path,key,value){const id=path+':'+key;value=String(value);if(hidden||cache[id]===value)return;call(gui,'SetBinding',{Path:'/main/'+path,Key:key,Value:value});cache[id]=value;}
 function truncate(s,n){s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s;}
+// The artwork only changes at phase transitions. Animate five short bars in one GUI call.
+function pulse(phase,level){
+  if(cache.phase!==phase){
+    call(gui,'SetViewSrc',{Path:'/main/conversation/orb',Src:'ui_orb_'+phase});
+    cache.phase=phase;
+  }
+  const time=Date.now()/1000,updates=[];
+  for(let i=0;i<5;i++){
+    const peak=1-Math.abs(i-2)*.24;
+    let a=peak*(.34+.16*Math.sin(time*2.7));
+    if(phase==='listen')a=peak*Math.min(1,level/80)*(.8+.2*Math.sin(i+time*5));
+    if(phase==='think')a=.15+.5*(.5+.5*Math.cos(time*4-i*1.5));
+    if(phase==='speak')a=peak*(.62+.36*Math.sin(time*6+i*2));
+    const h=8+2*Math.round(21*a),id='bar'+i;
+    if(cache[id]===h)continue;
+    const Path='/main/conversation/'+id;
+    updates.push({Path,Key:'y',Value:String(74-h/2)},{Path,Key:'h',Value:String(h)});
+  }
+  if(updates.length){
+    call(gui,'SetBindings',{Updates:updates});
+    for(const u of updates)if(u.Key==='h')cache[u.Path.slice(-4)]=Number(u.Value);
+  }
+}
 function poll(){
   try{link=call(wifi,'GetGeneralState');}catch(_){link=null;}
   state=call(assistant,'GetState')||{};
@@ -15,18 +38,28 @@ function poll(){
   const activation=state.state==='Activation',error=actionError||state.error||((state.state==='Error'||(state.stack_limit_hit&&state.state==='Ready'))?state.message:'');
   const offline=link!==null&&link!=='Connected'&&link!=='Connecting';
   text('status',offline?'未联网':link==='Connecting'?'连接中':link===null||error?'服务不可用':statuses[state.state]||(state.channel?'就绪':'连接中'));
-  const hasConversation=Boolean(state.user_text||state.answer||activation||error);
+  const listen=state.state==='Listening';
+  const phase=error||offline?'ready':listen?'listen':state.state==='Speaking'?'speak':
+    ['Thinking','Uploading','Recognizing','Starting'].includes(state.state)?'think':'ready';
+  const hasConversation=Boolean(activation||error||(!listen&&(state.user_text||state.answer)));
+  const level=Math.min(100,Math.max(0,Number(state.level)||0));
   text('user',activation?'激活码 '+(state.activation_code||'--'):state.user_text?'你：'+truncate(state.user_text,28):'');
   text('answer',truncate(error||(activation?'xiaozhi.me':state.answer),42));
-  text('welcome',state.state==='Listening'?'我在听':state.state==='Thinking'?'让我想一想':state.state==='Uploading'?'正在处理':'你好，我是小马。');
-  for(const name of ['avatar','welcome'])bind('conversation/'+name,'hidden',hasConversation);
+  text('welcome',offline?'未联网':listen?'我在听':state.state==='Thinking'?'让我想一想':phase==='think'?'正在处理':'你好，我是小马。');
+  bind('conversation/welcome','hidden',hasConversation);
   for(const name of ['user','divider','answer'])bind('conversation/'+name,'hidden',!hasConversation);
   bind('header/state/dot','color',error?'#ef929b':state.channel?'#78dfbb':'#e2c283');
   text('controls/talk/label',state.state==='Listening'?'发送':state.state==='Starting'?'准备中':state.state==='Uploading'?'上传中':activation?'待激活':!state.active?(error&&link==='Connected'?'重试':'连接'):!state.channel?'取消连接':'说话');
   volume=call(audio,'GetVolume');
   const sound=call(modes,'GetState');
-  text('volume',sound.do_not_disturb?'音量 '+sound.resume_volume+'% · 静音':'音量 '+volume+'%');
-  const width=state.state==='Listening'?Math.max(0,Math.min(360,Math.round((Number(state.level)||0)*3.6))):0;
+  text('volume',sound.do_not_disturb?'静音':volume+'%');
+  bind('meter','hidden',!listen);
+  if(cache.listening!==listen){
+    call(gui,'SetViewSrc',{Path:'/main/controls/talk/icon',Src:listen?'ui_send':'ui_mic'});
+    cache.listening=listen;
+  }
+  pulse(phase,level);
+  const width=listen?Math.round(level*3.6):0;
   if(cache.level!==width&&!hidden){call(gui,'SetBinding',{Path:'/main/meter/fill',Key:'width',Value:String(width)});cache.level=width;}
 }
 function invoke(name){actionError='';call(assistant,name);poll();}

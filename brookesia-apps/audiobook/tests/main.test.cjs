@@ -65,9 +65,9 @@ state={...state,state:'SleepEnded',active:false,position:42,sleep_completed:true
 assert.equal(calls.filter(c=>c.n==='Play').length,plays); // Never auto-advance after sleep.
 assert.equal(JSON.parse(stored['/littlefs/audiobook-bookmark.json']).position,42);
 assert.equal(texts['/main/sleep/sleepStatus'],'已结束');
-volume=25;ctx.brookesia_app.on_timer();assert.equal(texts['/main/header/volume'],'音量 25%');
-quiet=true;volume=0;ctx.brookesia_app.on_timer();assert.equal(texts['/main/header/volume'],'音量 30% · 静音');
-quiet=false;volume=30;ctx.brookesia_app.on_timer();assert.equal(texts['/main/header/volume'],'音量 30%');
+volume=25;ctx.brookesia_app.on_timer();assert.equal(texts['/main/header/volume'],'25%');
+quiet=true;volume=0;ctx.brookesia_app.on_timer();assert.equal(texts['/main/header/volume'],'静音');
+quiet=false;volume=30;ctx.brookesia_app.on_timer();assert.equal(texts['/main/header/volume'],'30%');
 const screen=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/res/screens/main.json'),'utf8'));
 const ids=screen.children.map(n=>n.id);assert(!ids.includes('seek')&&!ids.includes('sound'));
 assert.equal(ids[0],'header');assert(!ids.includes('lockHint'));
@@ -77,8 +77,8 @@ const resources=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/res/root.
 assert(!resources.assets.includes('fonts/index.json'),'Runtime app documents cannot register fontSet assets');
 const systemFonts=JSON.parse(fs.readFileSync(path.join(__dirname,'../../../platform/super_s3_216/littlefs/system/fonts/index.json'),'utf8'));
 assert.deepEqual(systemFonts.fonts.find(f=>f.id==='audiobook_title').fallbacks,['${font.zh_CN}']);
-ctx.brookesia_app.on_action('offlineSpeak');assert.equal(calls.filter(c=>c.n==='ListenNow').length,1);ctx.brookesia_app.on_timer();assert.equal(texts['/main/tools/voice/label'],'正在听');
-const tools=screen.children.find(n=>n.id==='tools');assert.equal(tools.children.find(n=>n.id==='voice').placement.height,50);
+ctx.brookesia_app.on_action('offlineSpeak');assert.equal(calls.filter(c=>c.n==='ListenNow').length,1);ctx.brookesia_app.on_timer();assert.equal(texts['/main/more/voice/label'],'正在听');
+const tools=screen.children.find(n=>n.id==='more');assert(tools.children.find(n=>n.id==='voice').placement.height>=56);
 const choice=screen.children.find(n=>n.id==='sleep').children.find(n=>n.id==='choice');
 assert.equal(choice.type,'dropdown');assert.deepEqual(choice.dropdownProps.options,['关闭','15分钟','30分钟','45分钟']);
 assert.equal(choice.bindings['dropdownProps.selectedIndex'],'selected');
@@ -214,13 +214,13 @@ assert.equal(calls.filter(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/tools/mode/ic
 finish();assert.equal(state.path,tracks[0].path,'Phone-selected repeat mode applies at EOF without reopening');
 console.log('Playback modes passed: EOF ordering, shuffle exclusion, repeat-one, empty/single libraries, bookmarks, sleep/stop safeguards and persistence.');
 state={...state,speed:1};ctx.brookesia_app.on_timer();
-assert.equal(texts['/main/tools/speed/label'],'1x');
+assert.equal(texts['/main/more/speed/label'],'1x');
 const playsBeforeSpeed=calls.filter(c=>c.n==='Play').length;
 for(const speed of [1.25,1.5,2,0.5,0.75,1]){
- ctx.brookesia_app.on_action('speed');assert.equal(state.speed,speed);assert.equal(texts['/main/tools/speed/label'],speed+'x');
+ ctx.brookesia_app.on_action('speed');assert.equal(state.speed,speed);assert.equal(texts['/main/more/speed/label'],speed+'x');
 }
 assert.equal(calls.filter(c=>c.n==='Play').length,playsBeforeSpeed,'Speed changes must not restart the story');
-state={...state,speed:0.75};ctx.brookesia_app.on_timer();assert.equal(texts['/main/tools/speed/label'],'0.75x','Phone speed changes must reach the open device UI');
+state={...state,speed:0.75};ctx.brookesia_app.on_timer();assert.equal(texts['/main/more/speed/label'],'0.75x','Phone speed changes must reach the open device UI');
 console.log('Playback speed passed: default 1x, all six rates, cycling without restart and remote synchronization.');
 
 desktopTheme=1;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#071626'),'Coast desktop theme must reach the app background');

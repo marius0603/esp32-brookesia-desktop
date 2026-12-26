@@ -232,5 +232,9 @@
   "packages/apps/local.weather.debug.0.2.16.bpk": "e0bb54e7e27b52d1c5fa89a0212b22e4b590f682d8a05d7425d2f1513ca33ae1",
   "packages/resources/square-suite-v1.zip": "4c0e50020dab9f869eb38eae2cdb40809e3ae370dc7bef4358ef0ee79480c6ae",
   "packages/firmware/brookesia-0.8.3-s3.102-app-only.zip": "28fa29829c924c1e38cc3b893c518b20a78cdb221385880fc20cf7f2c8a10d0b",
-  "packages/firmware/brookesia-0.8.3-s3.103-app-only.zip": "4e16d139937b93f188cd7e635a20bfd5f0d38dbb8a270e5e043cb01fac270f2b"
+  "packages/firmware/brookesia-0.8.3-s3.103-app-only.zip": "4e16d139937b93f188cd7e635a20bfd5f0d38dbb8a270e5e043cb01fac270f2b",
+  "packages/apps/local.audiobook.debug.0.3.10.bpk": "a0691cbfa5c49d44e9b0127d72b232f698c43d23bf54a09d861eaa0361fb106f",
+  "packages/apps/local.nurserysongs.debug.0.1.6.bpk": "86596e32cec2bd2054decc95ec95ef1672e83c1f2e881c4bbdd97de7638a7d9c",
+  "packages/apps/local.radio.debug.0.1.7.bpk": "40e5aab0fe8626d373574cd02fe29a8c85022b8262c86cfb39b329bf9b7c7271",
+  "packages/apps/local.voiceassistant.debug.0.2.6.bpk": "b1b17cdeec43e03f580d6198677f141242a1ba55d92efcccd7562db60484f695"
 }

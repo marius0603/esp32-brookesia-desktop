@@ -102,7 +102,15 @@ class HomeLayouts(unittest.TestCase):
             self.assertTrue(doc['features']['launcher_distance_snap'])
             self.assertTrue(doc['features']['launcher_tap_guard'])
             self.assertTrue(doc['features']['launcher_clipped_tile_draw'])
-            self.assertEqual(doc['features']['square_apps'], versions['apps'])
+            # The signed-off s3.103 binary predates independent BPK upgrades.
+            baseline = doc['features']['square_apps']
+            self.assertEqual(set(baseline), set(versions['apps']))
+            for name, old in baseline.items():
+                current = versions['apps'][name]
+                self.assertGreaterEqual(tuple(map(int, current.split('.'))),
+                                        tuple(map(int, old.split('.'))))
+                package = f'packages/apps/{name}.debug.{old}.bpk'
+                self.assertEqual(hashlib.sha256((ROOT/package).read_bytes()).hexdigest(), sums[package])
             suite = json.loads(overlay.read('manifest.json'))
             self.assertIn(versions['firmware'], suite['firmware'])
             for name in suite['files']:

@@ -1,7 +1,7 @@
 (function(){'use strict';
-const modes=['sequence','random','repeat_one'],modeLabels=['顺序播放','随机播放','单曲循环'],minutes=[0,15,30,45];
+const modes=['sequence','random','repeat_one'],modeLabels=['顺序','随机','单曲'],minutes=[0,15,30,45];
 const location={kind:'AppData',relative_path:'player.json'};
-let gui,audio,core,device,timer,timerId,allTracks=[],collection='nursery',bookmarks={},tracks=[],index=0,rows=[],page=0,view='collections',hidden=false,cache={},state={},bookmark=null,mode='sequence',lastSaved=0,draft=0,startFresh=false;
+let gui,audio,core,device,timer,timerId,allTracks=[],collection='nursery',bookmarks={},tracks=[],index=0,rows=[],page=0,view='player',creditsFrom='player',hidden=false,cache={},state={},bookmark=null,mode='sequence',lastSaved=0,draft=0,startFresh=false;
 // AUDIO_THEME_BEGIN
 // The native foreground palette resolves the surface tokens for each layout.
 let audioThemeIndex=-1, audioThemeCore;
@@ -21,9 +21,9 @@ function closePlayer(){
  if(a&&a.manifest&&a.manifest.id==='local.nurserysongs')call(audioThemeCore,'RequestCloseApp',{AppId:a.app_id});
 }
 function updateBar(s){
- const pct=s.duration>0?Math.max(1,Math.min(394,Math.round((s.position||0)*394/s.duration))):1;
+ const pct=s.duration>0?Math.max(1,Math.min(266,Math.round((s.position||0)*266/s.duration))):1;
  if(hidden||cache.bar===pct)return;
- call(gui,'SetBinding',{Path:'/main/player/track/fill',Key:'width',Value:String(pct)});
+ call(gui,'SetBinding',{Path:'/main/player/detail/track/fill',Key:'width',Value:String(pct)});
  cache.bar=pct;
 }
 // AUDIO_THEME_END
@@ -34,10 +34,15 @@ function text(path,value){value=String(value);
   call(gui,'SetViewSrc',{Path:'/main/player/toggle/symbol',Src:'player_'+symbol});
   cache.transportIcon=value;
  }
+ if(path==='player/toggle/label')return;
  if(hidden||cache[path]===value)return;call(gui,'SetText',{Path:'/main/'+path,Text:value});cache[path]=value;}
 function bind(path,key,value){if(key==='bg')value=audioThemeColor(value);value=String(value);const id=path+':'+key;if(hidden||cache[id]===value)return;call(gui,'SetBinding',{Path:'/main/'+path,Key:key,Value:value});cache[id]=value;}
 function title(t){return t.title||t.path.slice(t.path.lastIndexOf('/')+1).replace(/\.(mp3|wav)$/i,'');}
-function clock(t){t=Math.max(0,Math.floor(Number(t)||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+function clock(t){
+ t=Math.max(0,Math.floor(Number(t)||0));
+ const pad=n=>String(n).padStart(2,'0');
+ return (t>=3600?Math.floor(t/3600)+':':'')+pad(Math.floor(t/60)%60)+':'+pad(t%60);
+}
 function own(s){return !!s.path&&s.path.startsWith('/sdcard/audiobooks/songs/');}
 function section(path){return path.startsWith('/sdcard/audiobooks/songs/lullabies/')?'lullaby':'nursery';}
 function sectionName(){return collection==='lullaby'?'摇篮曲':'快乐儿歌';}
@@ -47,7 +52,7 @@ function save(){
  bookmark=bookmarks[collection]||null;
  lastSaved=Date.now();
  try{call(core,'StorageWrite',{Location:location,Data:JSON.stringify({bookmark:bookmark,bookmarks:bookmarks,collection:collection,mode:mode})});}
- catch(_){text('player/status','书签未保存，请检查 SD 卡');}
+ catch(_){text('player/detail/count','书签未保存，请检查 SD 卡');}
 }
 function selectTracks(){
  tracks=allTracks.filter(t=>section(t.path)===collection);bookmark=bookmarks[collection]||null;
@@ -65,23 +70,30 @@ function refresh(){
  selectTracks();
  text('collections/nursery/label','快乐儿歌 · '+allTracks.filter(t=>section(t.path)==='nursery').length+'首');
  text('collections/lullaby/label','摇篮曲 · '+allTracks.filter(t=>section(t.path)==='lullaby').length+'首');
- if(!tracks.length)text('player/status',list.mounted?'本专区暂无歌曲':'请插入 SD 卡');
+ if(!tracks.length)text('player/detail/count',list.mounted?'本专区暂无歌曲':'请插入 SD 卡');
 }
 
 function render(){
  const cover=collection==='lullaby'?'cover_lullaby':'cover_nursery';
- if(!hidden&&cache.cover!==cover){call(gui,'SetViewSrc',{Path:'/main/player/cover',Src:cover});cache.cover=cover;}
- text('player/title',tracks.length?title(tracks[index]):sectionName());
- text('player/count',tracks.length?sectionName()+' '+(index+1)+' / '+tracks.length+' 首':'暂无歌曲');
+ if(!hidden&&cache.cover!==cover){call(gui,'SetViewSrc',{Path:'/main/player/detail/cover',Src:cover});cache.cover=cover;}
+ const night=collection==='lullaby',accent=night?'#C4B5FF':'#FFCE7B';
+ bind('player/night','hidden',!night);
+ for(const id of ['toggle','detail/count','detail/track/fill'])bind('player/'+id,'accent',accent);
+ const name=tracks.length?title(tracks[index]):sectionName();
+ bind('player/detail/title','size',name.length>8?20:name.length>6?25:32);
+ text('player/detail/title',name);
+ if(!hidden&&cache.mode!==mode){
+  call(gui,'SetViewSrc',{Path:'/main/player/mode/icon',Src:'mode_'+mode});cache.mode=mode;
+ }
  text('player/mode/label',modeLabels[modes.indexOf(mode)]);
 }
 function renderList(){
- text('songs/heading',sectionName()+'列表');
+ text('songs/heading',sectionName());
  const pages=Math.max(1,Math.ceil(tracks.length/4));page=Math.max(0,Math.min(page,pages-1));rows=tracks.slice(page*4,page*4+4);
- for(let i=0;i<4;i++){bind('songs/row'+i,'hidden',!rows[i]);text('songs/row'+i+'/label',rows[i]?(page*4+i+1)+'. '+title(rows[i]):'');}
+ for(let i=0;i<4;i++){bind('songs/row'+i,'hidden',!rows[i]);bind('songs/row'+i,'bg',page*4+i===index?'#e8c477':'#fff6e2');text('songs/row'+i+'/label',rows[i]?(page*4+i+1)+'. '+title(rows[i]):'');}
  text('songs/page',(page+1)+' / '+pages);
 }
-function show(next){view=next;for(const n of ['collections','player','songs','timer','credits'])bind(n,'hidden',n!==next);if(next==='songs')renderList();}
+function show(next){view=next;bind('shade','hidden',next!=='player'||!state.sleep_active);for(const n of ['collections','player','songs','timer','credits'])bind(n,'hidden',n!==next);if(next==='songs')renderList();}
 function random(){if(tracks.length<2)return index;const n=Math.floor(Math.random()*(tracks.length-1));return n>=index?n+1:n;}
 function play(at,resume){
  if(!tracks.length){refresh();return;}
@@ -102,20 +114,27 @@ function poll(){
   if(index+1<tracks.length){play(index+1,false);return;}
  }
  const active=own(state)&&state.active;
- if(tracks.length)text('player/status',own(state)&&state.error?'播放失败':active?(state.state==='Paused'?'已暂停':state.state==='Goodnight'?'晚安':'播放中'):own(state)&&state.state==='SleepEnded'?'定时结束':own(state)&&state.state==='Ended'?'歌曲结束':'准备播放');
- updateBar(own(state)?state:{});
- text('player/progress',own(state)?clock(state.position)+' / '+clock(state.duration):'0:00 / 0:00');
+ const same=at===index&&at>=0;
+ if(tracks.length)text('player/detail/count',same&&state.error?'播放失败':
+   same&&state.state==='Goodnight'?'晚安':same&&state.state==='SleepEnded'?'定时结束':
+   same&&state.state==='Ended'?'歌曲结束':sectionName()+' · '+(index+1)+' / '+tracks.length);
+ const position=same?state.position:(!startFresh&&bookmark&&tracks[index]&&bookmark.path===tracks[index].path?bookmark.position:0);
+ updateBar(same?state:{});
+ text('player/detail/progress',clock(position));
+ text('player/detail/duration',same&&state.duration?clock(state.duration):'--:--');
  text('player/toggle/label',active&&state.state!=='Paused'?'暂停':'播放');
- const d=call(device,'GetState');applyAudioTheme(d);text('header/volume','音量 '+d.resume_volume+'%'+(d.do_not_disturb?' · 静音':''));
- text('player/sleep',state.sleep_active?clock(state.sleep_remaining_seconds):'');
+ const d=call(device,'GetState');applyAudioTheme(d);text('header/volume',d.do_not_disturb?'静音':d.resume_volume+'%');
+ text('player/sleepButton/label',state.sleep_active?clock(state.sleep_remaining_seconds):'定时');
+ bind('shade','hidden',view!=='player'||!state.sleep_active);
  if((active||at>=0&&next.state==='Error'&&next.bytes_written)&&Date.now()-lastSaved>=15000)save();
 }
 function action(n){
  if(n==='returnHome'){closePlayer();return;}
  if(n==='nursery'||n==='lullaby'){selectCollection(n);return;}
  if(n==='collections'){save();refresh();show('collections');return;}
- if(n==='credits'){show('credits');return;}
- if(n==='creditsBack'){show('collections');return;}
+ if(n==='credits'||n==='sources'){creditsFrom=view;show('credits');return;}
+ if(n==='creditsBack'){show(creditsFrom);return;}
+ if(n==='zonesBack'){show('player');return;}
  if(n==='toggle'){state=call(audio,'GetState');if(!startFresh&&tracks[index]&&state.path===tracks[index].path&&state.active){call(audio,state.state==='Paused'?'Resume':'Pause');poll();save();}else {const resume=!startFresh;startFresh=false;play(index,resume);}return;}
  if(n==='previous'||n==='next'){if(tracks.length){save();play(mode==='random'?random():(index+(n==='next'?1:tracks.length-1))%tracks.length,false);}return;}
  if(n==='mode'){const selected=modes[(modes.indexOf(mode)+1)%modes.length];call(audio,'SetSongMode',{Mode:selected});mode=selected;save();render();return;}
@@ -133,7 +152,7 @@ globalThis.brookesia_app={
  on_start(){
   gui=brookesia.start_service('SystemGui');audio=brookesia.start_service('Audiobook');core=brookesia.start_service('SystemCore');device=brookesia.start_service('DeviceModes');timer=brookesia.start_service('SystemTimer');
   hidden=false;cache={};
-  for(const n of ['returnHome','collections','nursery','lullaby','credits','creditsBack','toggle','previous','next','mode','songs','back','timerBack','listPrev','listNext','row0','row1','row2','row3','sleep','choice0','choice1','choice2','choice3','timerConfirm','lock'])call(gui,'SubscribeAction',{Action:n});
+  for(const n of ['returnHome','zonesBack','sources','collections','nursery','lullaby','credits','creditsBack','toggle','previous','next','mode','songs','back','timerBack','listPrev','listNext','row0','row1','row2','row3','sleep','choice0','choice1','choice2','choice3','timerConfirm','lock'])call(gui,'SubscribeAction',{Action:n});
   bookmarks={};
   try{
    const saved=JSON.parse(call(core,'StorageRead',{Location:location}));
@@ -145,10 +164,10 @@ globalThis.brookesia_app={
    if(saved.collection==='nursery'||saved.collection==='lullaby')collection=saved.collection;
    if(modes.includes(saved.mode))mode=saved.mode;
   }catch(_){}
-  state=call(audio,'GetState');refresh();show('collections');poll();timerId=call(timer,'StartPeriodic',{Name:'nursery-songs',IntervalMs:1000});return true;
+  state=call(audio,'GetState');refresh();show('player');poll();timerId=call(timer,'StartPeriodic',{Name:'nursery-songs',IntervalMs:1000});return true;
  },
- on_action(n){try{action(n);}catch(e){show('player');text('player/status',String(e.message||e));}return true;},
- on_timer(){if(!hidden)try{poll();}catch(e){text('player/status',String(e.message||e));}return true;},
+ on_action(n){try{action(n);}catch(e){show('player');text('player/detail/count',String(e.message||e));}return true;},
+ on_timer(){if(!hidden)try{poll();}catch(e){text('player/detail/count',String(e.message||e));}return true;},
  on_pause(){try{save();}catch(_){}hidden=true;return true;},
  on_resume(){hidden=false;cache={};refresh();show(view);poll();return true;},
  on_stop(){try{save();}catch(_){}try{if(own(call(audio,'GetState')))call(audio,'Stop');}catch(_){}try{if(timerId)call(timer,'Stop',{TimerId:timerId});}catch(_){}hidden=true;return true;}

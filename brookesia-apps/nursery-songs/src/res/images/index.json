@@ -48,6 +48,76 @@
       "width": 36,
       "height": 36,
       "preload": true
+    },
+    {
+      "id": "ui_volume",
+      "src": "ui_volume.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_brand",
+      "src": "ui_brand.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_back",
+      "src": "ui_back.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_lock",
+      "src": "ui_lock.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_more",
+      "src": "ui_more.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_list",
+      "src": "ui_list.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_moon",
+      "src": "ui_moon.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "mode_sequence",
+      "src": "mode-sequence.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "mode_random",
+      "src": "mode-random.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "mode_repeat_one",
+      "src": "mode-repeat_one.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
     }
   ]
 }

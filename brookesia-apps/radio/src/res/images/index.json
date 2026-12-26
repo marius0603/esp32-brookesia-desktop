@@ -63,6 +63,132 @@
       "width": 36,
       "height": 36,
       "preload": true
+    },
+    {
+      "id": "ui_volume",
+      "src": "ui_volume.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_brand",
+      "src": "ui_brand.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_back",
+      "src": "ui_back.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_lock",
+      "src": "ui_lock.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_more",
+      "src": "ui_more.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_list",
+      "src": "ui_list.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_moon",
+      "src": "ui_moon.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_star",
+      "src": "ui_star.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_star_on",
+      "src": "ui_star_on.png",
+      "width": 48,
+      "height": 48,
+      "preload": false
+    },
+    {
+      "id": "ui_wave0",
+      "src": "ui_wave0.png",
+      "width": 280,
+      "height": 32,
+      "preload": false
+    },
+    {
+      "id": "ui_wave1",
+      "src": "ui_wave1.png",
+      "width": 280,
+      "height": 32,
+      "preload": false
+    },
+    {
+      "id": "ui_wave2",
+      "src": "ui_wave2.png",
+      "width": 280,
+      "height": 32,
+      "preload": false
+    },
+    {
+      "id": "ui_wave3",
+      "src": "ui_wave3.png",
+      "width": 280,
+      "height": 32,
+      "preload": false
+    },
+    {
+      "id": "ui_wave4",
+      "src": "ui_wave4.png",
+      "width": 280,
+      "height": 32,
+      "preload": false
+    },
+    {
+      "id": "ui_wave5",
+      "src": "ui_wave5.png",
+      "width": 280,
+      "height": 32,
+      "preload": false
+    },
+    {
+      "id": "ui_wave6",
+      "src": "ui_wave6.png",
+      "width": 280,
+      "height": 32,
+      "preload": false
+    },
+    {
+      "id": "ui_wave7",
+      "src": "ui_wave7.png",
+      "width": 280,
+      "height": 32,
+      "preload": false
+    },
+    {
+      "id": "ui_wave8",
+      "src": "ui_wave8.png",
+      "width": 280,
+      "height": 32,
+      "preload": false
     }
   ]
 }

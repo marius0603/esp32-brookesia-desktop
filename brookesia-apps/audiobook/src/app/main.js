@@ -38,7 +38,7 @@ function closePlayer(){
  if(a&&a.manifest&&a.manifest.id==='local.audiobook')call(audioThemeCore,'RequestCloseApp',{AppId:a.app_id});
 }
 function updateBar(s){
- const pct=s.duration>0?Math.max(1,Math.min(394,Math.round((s.position||0)*394/s.duration))):1;
+ const pct=s.duration>0?Math.max(1,Math.min(266,Math.round((s.position||0)*266/s.duration))):1;
  if(hidden||cache.bar===pct)return;
  call(gui,'SetBinding',{Path:'/main/player/track/fill',Key:'width',Value:String(pct)});
  cache.bar=pct;
@@ -52,8 +52,15 @@ function text(id,value){value=String(value);
   call(gui,'SetViewSrc',{Path:'/main/transport/toggle/symbol',Src:'player_'+symbol});
   cache.transportIcon=value;
  }
- if(cache[id]===value||hidden)return;call(gui,'SetText',{Path:'/main/'+(textPaths[id]||id),Text:value});cache[id]=value;}
-function clock(seconds){seconds=Math.max(0,Math.floor(Number(seconds)||0));return Math.floor(seconds/3600)+':'+String(Math.floor(seconds%3600/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');}
+ if(id==='transport/toggle/label')return;
+ if(cache[id]===value||hidden)return;
+ if(id==='chapter')call(gui,'SetBinding',{Path:'/main/player/chapter',Key:'size',Value:String(value.length>8?20:value.length>6?25:32)});
+ call(gui,'SetText',{Path:'/main/'+(textPaths[id]||id),Text:value});cache[id]=value;}
+function clock(t){
+ t=Math.max(0,Math.floor(Number(t)||0));
+ const pad=n=>String(n).padStart(2,'0');
+ return (t>=3600?Math.floor(t/3600)+':':'')+pad(Math.floor(t/60)%60)+':'+pad(t%60);
+}
 function validBookmark(value){return value&&typeof value.path==='string'&&Number.isFinite(value.position)&&value.position>=0&&value.position<=86400;}
 function save(){
   if(!playing||!tracks.some(track=>track.path===playing.path)||playing.state==='Loading'||(playing.state==='Error'&&!playing.bytes_written))return false;
@@ -62,7 +69,7 @@ function save(){
   try{call(storage,'FSWriteText',{Path:'/littlefs/audiobook-bookmark.json',Data:JSON.stringify(next)});bookmark=next;return true;}
   catch(_){text('status','书签未保存，请检查存储');}
 }
-function syncMode(){if(hidden||cache.mode===playMode)return;call(gui,'SetViewSrc',{Path:'/main/tools/mode/icon',Src:'mode_'+playMode});cache.mode=playMode;}
+function syncMode(){if(hidden||cache.mode===playMode)return;call(gui,'SetViewSrc',{Path:'/main/tools/mode/icon',Src:'mode_'+playMode});text('tools/mode/label',({sequence:'顺序',random:'随机',repeat_one:'单篇'})[playMode]);cache.mode=playMode;}
 function randomIndex(){if(tracks.length<2)return index;const at=Math.floor(Math.random()*(tracks.length-1));return at>=index?at+1:at;}
 function startAt(at){index=at;current=tracks[index];bookmark={path:current.path,position:0};play();}
 let shelfPage=0,shelfOpen=false;
@@ -80,7 +87,11 @@ function shelf(open,page){
   text('library/page',(shelfPage+1)+' / '+pages);
   for(let i=0;i<4;i++){
    const pos=shelfPage*4+i,track=tracks[pos],path='/main/library/row'+i;
-   if(track)text('library/row'+i+'/label',(pos+1)+'   '+title(track));
+   if(track){
+    const src=storyCovers[title(track)]||'cover_book';
+    if(cache[path]!==src){call(gui,'SetViewSrc',{Path:path+'/cover',Src:src});cache[path]=src;}
+    text('library/row'+i+'/label',title(track));
+   }
    call(gui,'SetBinding',{Path:path,Key:'rowColor',Value:index===pos?'#273721':'#1B271F'});
    call(gui,'SetBinding',{Path:path,Key:'hidden',Value:String(!track)});
   }
@@ -90,7 +101,7 @@ function shelf(open,page){
 }
 function refresh(){
   const result=call(audio,'List');tracks=Array.isArray(result.tracks)?result.tracks:[];
-  if(tracks.length){const at=bookmark?tracks.findIndex(t=>t.path===bookmark.path):-1;index=at>=0?at:Math.min(index,tracks.length-1);current=tracks[index];text('chapter',title(current));text('status','第 '+(index+1)+' / '+tracks.length+' 章');}
+  if(tracks.length){const at=bookmark?tracks.findIndex(t=>t.path===bookmark.path):-1;index=at>=0?at:Math.min(index,tracks.length-1);current=tracks[index];text('chapter',title(current));text('status','第 '+(index+1)+' / '+tracks.length+' 篇');}
   else {current=null;text('chapter','暂无故事');text('status',result.mounted?'没有可播放的故事':'未检测到 SD 卡');}
 }
 function title(track){
@@ -112,7 +123,7 @@ function poll(){
   const next=call(audio,'GetState');
   if(playModes.includes(next.play_mode))playMode=next.play_mode;
   syncMode();
-  speed=speeds.includes(next.speed)?next.speed:1;text('tools/speed/label',speed+'x');
+  speed=speeds.includes(next.speed)?next.speed:1;text('more/speed/label',speed+'x');
   syncSleep(next);
   const actual=tracks.findIndex(t=>t.path===next.path);
   if(actual>=0&&(next.active||next.state==='Ended'||next.state==='SleepEnded')&&(!current||current.path!==next.path)){index=actual;current=tracks[index];text('chapter',title(current));}
@@ -128,19 +139,26 @@ function poll(){
   playing=next;
   if(next.path==='@tone'&&next.active)text('status','正在播放测试音');
   else if(next.state==='Error')text('status','播放失败：'+next.error);
-  else if(next.active)text('status',next.state==='Goodnight'?'晚安':next.state==='Paused'?'已暂停':'播放中');
+  else if(next.active)text('status',next.state==='Goodnight'?'晚安':next.state==='Paused'?'已暂停':'故事 · '+(index+1)+' / '+tracks.length);
   else if(next.state==='SleepEnded')text('status','已停止');
   else if(next.state==='Ended')text('status',next.path==='@tone'?'测试音播放结束':'本章播放结束');
   const remaining=Math.max(0,Number(next.sleep_remaining_seconds)||0);
   text('sleepStatus',next.sleep_finishing?'晚安':next.sleep_active?String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0'):next.sleep_completed?'已结束':'');
-  try{const sound=call(modes,'GetState');applyAudioTheme(sound);volume=call(playback,'GetVolume');text('volume',sound.do_not_disturb?'音量 '+sound.resume_volume+'% · 静音':'音量 '+volume+'%');}catch(_){}
-  try{const local=call(localVoice,'GetState');text('tools/voice/label',local.listening?'正在听':'语音控制');if(local.error&&next.state!=='Error')text('status','离线语音：'+local.error);}catch(_){}
+  text('tools/sleep/label',next.sleep_active?clock(remaining):'定时');
+  try{const sound=call(modes,'GetState');applyAudioTheme(sound);volume=call(playback,'GetVolume');text('volume',sound.do_not_disturb?'静音':volume+'%');}catch(_){}
+  try{const local=call(localVoice,'GetState');text('more/voice/label',local.listening?'正在听':'语音控制');text('more/feedback',local.error||'');if(local.error&&next.state!=='Error')text('status','离线语音不可用');}catch(_){}
   if((sleepJustEnded||next.state==='Error'&&next.bytes_written&&Date.now()-lastSaved>15000)&&actual>=0)save();
-  text('progress',current&&next.path===current.path?clock(next.position)+(next.duration?' / '+clock(next.duration):''):clock(current&&bookmark&&current.path===bookmark.path?bookmark.position:0));
+  text('progress',current&&next.path===current.path?clock(next.position):clock(current&&bookmark&&current.path===bookmark.path?bookmark.position:0));
+  text('player/duration',current&&next.path===current.path&&next.duration?clock(next.duration):'--:--');
   text('transport/toggle/label',next.active&&next.state!=='Paused'?'暂停':'播放');
   if(next.active&&next.path!=='@tone'&&Date.now()-lastSaved>15000)save();
 }
+function panel(name,open){
+  call(gui,'SetBinding',{Path:'/main/'+name,Key:'hidden',Value:String(!open)});
+}
 function action(name){
+  if(name==='more'||name==='moreBack'){panel('more',name==='more');return;}
+  if(name==='timer'||name==='timerBack'){panel('sleep',name==='timer');return;}
   if(name==='returnHome'){closePlayer();return;}
   if(name==='mark'){if(!playing||!tracks.some(t=>t.path===playing.path))text('status','请先播放');else if(save())text('status','书签已保存');return;}
   if(name==='shelf'){shelf(true,Math.floor(index/4));return;}
@@ -159,7 +177,7 @@ function action(name){
     const selected=playModes[(playModes.indexOf(playMode)+1)%playModes.length];
     call(audio,'SetPlayMode',{Mode:selected});playMode=selected;syncMode();return;
   }
-  if(name==='offlineSpeak'){call(localVoice,'ListenNow');text('status','正在听');return;}
+  if(name==='offlineSpeak'){call(localVoice,'ListenNow');panel('more',false);text('status','正在听');return;}
   if(name==='lockScreen'){save();call(modes,'LockScreen');return;}
   if(name==='sleepChoice'){
     const value=call(gui,'GetBinding',{Path:'/main/sleep/choice',Key:'selected'});
@@ -176,16 +194,16 @@ function action(name){
 }
 globalThis.brookesia_app={
   on_start(){gui=brookesia.start_service('SystemGui');audio=brookesia.start_service('Audiobook');modes=brookesia.start_service('DeviceModes');storage=brookesia.start_service('Storage');timer=brookesia.start_service('SystemTimer');playback=brookesia.start_service('AudioPlayback');localVoice=brookesia.start_service('OfflineVoice');
-    for(const name of ['previous','next','toggle','sleepChoice','offlineSpeak','lockScreen','playMode','speed','shelf','mark','returnHome','shelfClose','shelfNext','shelfPrev','story0','story1','story2','story3'])call(gui,'SubscribeAction',{Action:name});
+    for(const name of ['more','moreBack','timer','timerBack','previous','next','toggle','sleepChoice','offlineSpeak','lockScreen','playMode','speed','shelf','mark','returnHome','shelfClose','shelfNext','shelfPrev','story0','story1','story2','story3'])call(gui,'SubscribeAction',{Action:name});
     try{const saved=JSON.parse(call(storage,'FSReadText',{Path:'/littlefs/audiobook-play-mode.json'}));if(saved&&playModes.includes(saved.mode))playMode=saved.mode;}catch(_){}
     call(audio,'SetPlayMode',{Mode:playMode});
     try{const saved=JSON.parse(call(storage,'FSReadText',{Path:'/littlefs/audiobook-bookmark.json'}));bookmark=validBookmark(saved)?saved:null;}catch(_){bookmark=null;}
     try{volume=call(playback,'GetVolume');}catch(_){}
-    hidden=false;sleepSelected=-1;text('volume','音量 '+volume+'%');refresh();poll();call(timer,'StartPeriodic',{Name:'audiobook',IntervalMs:1000});return true;},
+    hidden=false;sleepSelected=-1;text('volume',volume+'%');refresh();poll();call(timer,'StartPeriodic',{Name:'audiobook',IntervalMs:1000});return true;},
   on_timer(){if(!hidden)try{poll();}catch(e){text('status',String(e));}return true;},
-  on_action(name){try{action(name);}catch(e){text('status',String(e));}return true;},
+  on_action(name){try{action(name);}catch(e){text('status',String(e));if(name==='offlineSpeak'||name==='speed')text('more/feedback',String(e));}return true;},
   on_pause(){try{save();}catch(_){}hidden=true;return true;},
-  on_resume(){hidden=false;cache={};if(shelfOpen)shelf(false,0);sleepSelected=-1;refresh();text('volume','音量 '+volume+'%');poll();return true;},
+  on_resume(){hidden=false;cache={};if(shelfOpen)shelf(false,0);panel("more",false);panel("sleep",false);sleepSelected=-1;refresh();text('volume',volume+'%');poll();return true;},
   on_stop(){try{save();}catch(_){}try{call(audio,'Stop');}catch(_){}return true;}
 };
 })();
