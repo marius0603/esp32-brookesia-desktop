@@ -1,4 +1,5 @@
 #include "launcher_swipe.hpp"
+#include "../platform/super_s3_216/main/modules/launcher_motion.hpp"
 
 using esp_brookesia::system::super::LauncherSwipe;
 
@@ -97,3 +98,44 @@ static_assert(same_distance_needs_a_flick());
 static_assert(recent_reversal_cancels_a_page_turn());
 static_assert(held_or_stale_flick_does_not_turn());
 static_assert(tap_vertical_and_consecutive_swipes());
+
+constexpr bool square_launcher_both_directions()
+{
+    for (const int width : {436, 440}) {
+        for (const int sign : {-1, 1}) {
+            LauncherSwipe swipe;
+            swipe.begin();
+            swipe.update(sign * 24, 5, 20);
+            swipe.update(sign * 24, 5, 40);
+            if (swipe.page_delta(sign * 24, width, 80) != -sign) return false;
+            swipe.update(sign * 24, 5, 60);
+            if (swipe.page_delta(sign * 24, width, 100) != 0) return false;
+
+            swipe.begin();
+            swipe.update(sign * 90, 8, 460);
+            if (swipe.page_delta(sign * 90, width, 520) != -sign) return false;
+            swipe.update(sign * 88, 8, 480);
+            if (swipe.page_delta(sign * 88, width, 540) != -sign) return false;
+            swipe.update(sign * 74, 8, 500);
+            if (swipe.page_delta(sign * 74, width, 560) != 0) return false;
+
+            swipe.begin();
+            swipe.update(sign * 9, 0, 10);
+            if (swipe.dragging()) return false;
+            swipe.update(sign * 15, 0, 20);
+            if (swipe.page_delta(sign * 15, width, 80)) return false;
+            swipe.begin();
+            swipe.update(sign * 40, 85, 20);
+            if (swipe.dragging() || swipe.page_delta(sign * 40, width, 80)) return false;
+        }
+    }
+    return true;
+}
+
+static_assert(square_launcher_both_directions());
+static_assert(launcher_motion::snap_ms(0, 440) == 100);
+static_assert(launcher_motion::snap_ms(-32, 440) == launcher_motion::snap_ms(32, 440));
+static_assert(launcher_motion::snap_ms(32, 440) < launcher_motion::snap_ms(220, 440));
+static_assert(launcher_motion::snap_ms(220, 440) == 170);
+static_assert(launcher_motion::snap_ms(900, 440) == 240);
+static_assert(launcher_motion::snap_ms(-1, 0) == 240);

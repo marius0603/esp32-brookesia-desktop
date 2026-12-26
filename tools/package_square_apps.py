@@ -46,7 +46,7 @@ def package(src, versions, hashes):
 def native(hashes):
     dest = 'packages/resources/square-suite-v1.zip'
     files = {}
-    manifest = {'firmware': ['0.8.3-s3.101', '0.8.3-s3.102'], 'files': {}}
+    manifest = {'firmware': ['0.8.3-s3.101', '0.8.3-s3.102', '0.8.3-s3.103'], 'files': {}}
     for group, (ident, names) in SOURCES.items():
         for name in names:
             path = f'{group}/{name}'

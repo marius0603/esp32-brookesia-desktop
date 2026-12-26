@@ -48,7 +48,7 @@ def main():
         current = call('DeviceModes', 'GetState')
         version = current['firmware_version']
         # Only the reviewed square builds have compatible shell resources.
-        builds = {f'0.8.3-s3.{n}': n for n in range(84, 103)}
+        builds = {f'0.8.3-s3.{n}': n for n in range(84, 104)}
         if version not in builds or current['screen_locked']:
             raise SystemExit('Start the supported firmware and unlock the screen before installing these resources')
         build = builds[version]

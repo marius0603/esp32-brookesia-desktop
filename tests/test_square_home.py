@@ -99,8 +99,13 @@ class HomeLayouts(unittest.TestCase):
         with zipfile.ZipFile(ROOT/firmware) as image, zipfile.ZipFile(RES/'square-suite-v1.zip') as overlay:
             doc = json.loads(image.read('manifest.json'))
             self.assertTrue(doc['features']['reclaim_decoded_images_before_app_start'])
+            self.assertTrue(doc['features']['launcher_distance_snap'])
+            self.assertTrue(doc['features']['launcher_tap_guard'])
+            self.assertTrue(doc['features']['launcher_clipped_tile_draw'])
             self.assertEqual(doc['features']['square_apps'], versions['apps'])
-            for name in json.loads(overlay.read('manifest.json'))['files']:
+            suite = json.loads(overlay.read('manifest.json'))
+            self.assertIn(versions['firmware'], suite['firmware'])
+            for name in suite['files']:
                 self.assertEqual(image.read(name), overlay.read(name))
         for src in (ROOT/'brookesia-apps').glob('*/src'):
             package = json.loads((src/'manifest.json').read_bytes())['package']
@@ -118,6 +123,11 @@ class HomeLayouts(unittest.TestCase):
                     original = (src/entry).read_bytes()
                     if entry.endswith('.json'):
                         self.assertEqual(json.loads(archive.read(entry)), json.loads(original))
+                    elif entry == 'res/fonts/OFL.txt':
+                        # The released font license uses CRLF. Git checkouts
+                        # may use either line ending for this text file.
+                        self.assertEqual(archive.read(entry).replace(b'\r\n', b'\n'),
+                                         original.replace(b'\r\n', b'\n'))
                     else:
                         if entry.endswith('.js'):
                             original = original.replace(b'\r\n', b'\n')

@@ -36,6 +36,7 @@
 #include "audio_ownership.hpp"
 #include "device_modes/resource_monitor.hpp"
 #include "device_modes/resource_math.hpp"
+#include "launcher_motion.hpp"
 
 extern "C" int brookesia_board_user_volume();
 extern "C" bool brookesia_board_volume_muted();
@@ -74,6 +75,8 @@ lv_obj_t *make_status_badge(lv_obj_t *parent)
     return label;
 }
 
+bool launcher_in_motion();
+
 void update_status_bar(lv_timer_t *)
 {
     static lv_obj_t *bar = nullptr;
@@ -92,6 +95,8 @@ void update_status_bar(lv_timer_t *)
         if (bar) lv_obj_add_flag(bar, LV_OBJ_FLAG_HIDDEN);
         return;
     }
+    // Let the next idle tick paint CPU/RAM instead of extending a drag frame.
+    if (bar && launcher_in_motion()) return;
     const bool square = square_status_active.load();
     const int theme = square ? -1 : brookesia_board_desktop_theme();
     const uint32_t ink = square ? square_status_ink.load() : theme == 1 ? 0xa7f2ff : 0xfff0d4;
@@ -278,6 +283,9 @@ struct LauncherSnapshot {
     std::vector<LauncherTile> tiles;
     size_t bytes = 0;
     bool showing = false;
+    bool awaiting_snap = false;
+    uint32_t released_at = 0;
+    int32_t drag_origin = 0;
     bool attempted = false;
     bool reclaimed_images = false;
 };
@@ -287,7 +295,15 @@ std::atomic<bool> launcher_assets_changed{true};
 std::atomic_uint launcher_app_start_depth{0};
 uint32_t launcher_cached_scrolls = 0;
 uint32_t launcher_cache_build_us = 0;
+uint32_t launcher_tile_draws = 0;
+uint32_t launcher_last_snap_ms = 0;
+uint32_t launcher_missed_releases = 0;
 constexpr size_t LAUNCHER_CACHE_LIMIT = 1152 * 1024;
+
+bool launcher_in_motion()
+{
+    return launcher_snapshot.showing || (launcher_pager && lv_obj_is_scrolling(launcher_pager));
+}
 
 bool launcher_is_visible()
 {
@@ -320,6 +336,7 @@ void show_launcher_snapshot(bool show)
 
 void release_launcher_snapshot()
 {
+    launcher_snapshot.awaiting_snap = false;
     show_launcher_snapshot(false);
     if (!launcher_snapshot.tiles.empty()) {
         lv_obj_clean(launcher_snapshot.layer);
@@ -329,6 +346,29 @@ void release_launcher_snapshot()
     }
     launcher_snapshot.attempted = false;
     launcher_snapshot.reclaimed_images = false;
+}
+
+// Submit just the tiles intersecting this draw strip. The layer itself covers
+// the solid grid background, so LVGL can skip the underlying button tree.
+void draw_launcher_tiles(lv_event_t *event)
+{
+    auto *object = lv_event_get_current_target_obj(event);
+    if (object != launcher_snapshot.layer || lv_event_get_target(event) != object) return;
+    auto *layer = lv_event_get_layer(event);
+    lv_area_t origin;
+    lv_obj_get_coords(object, &origin);
+    lv_draw_image_dsc_t image;
+    lv_draw_image_dsc_init(&image);
+    for (const auto &tile : launcher_snapshot.tiles) {
+        const auto x = origin.x1 + tile.x;
+        const auto y = origin.y1 + tile.y;
+        const lv_area_t area{x, y, x + int(tile.buffer.header.w) - 1, y + int(tile.buffer.header.h) - 1};
+        const auto &clip = layer->_clip_area;
+        if (area.x2 < clip.x1 || area.x1 > clip.x2 || area.y2 < clip.y1 || area.y1 > clip.y2) continue;
+        image.src = &tile.buffer;
+        lv_draw_image(layer, &image, &area);
+        ++launcher_tile_draws;
+    }
 }
 
 void maintain_launcher_snapshot(lv_timer_t *)
@@ -341,7 +381,21 @@ void maintain_launcher_snapshot(lv_timer_t *)
         return;
     }
     if (!launcher_is_visible()) {
-        if (!launcher_snapshot.tiles.empty()) release_launcher_snapshot();
+        if (!launcher_snapshot.tiles.empty() || launcher_snapshot.awaiting_snap) release_launcher_snapshot();
+        return;
+    }
+    // A very short drag can reach LVGL between two service samples. If the
+    // shell never chose a page, return to the last target, not a half page.
+    if (launcher_snapshot.awaiting_snap && lv_tick_elaps(launcher_snapshot.released_at) >= 180 &&
+            !launcher_pointer_pressed() && !lv_obj_is_scrolling(launcher_pager)) {
+        launcher_snapshot.awaiting_snap = false;
+        const auto origin = launcher_snapshot.drag_origin;
+        if (lv_obj_get_scroll_x(launcher_pager) != origin) {
+            ++launcher_missed_releases;
+            lv_obj_scroll_to_x(launcher_pager, origin, LV_ANIM_ON);
+        } else {
+            show_launcher_snapshot(false);
+        }
         return;
     }
     if (launcher_app_start_depth.load() != 0 || !launcher_snapshot.items || launcher_snapshot.attempted ||
@@ -459,8 +513,7 @@ void maintain_launcher_snapshot(lv_timer_t *)
     }
     if (tiles.empty()) return;
 
-    // A transparent sibling follows the same scroll and clip as the original
-    // buttons. Separate small pixel allocations tolerate PSRAM fragmentation.
+    // A single, non-interactive sibling follows the original button strip.
     if (!launcher_snapshot.layer) {
         launcher_snapshot.layer = lv_obj_create(launcher_pager);
         lv_obj_remove_style_all(launcher_snapshot.layer);
@@ -468,18 +521,14 @@ void maintain_launcher_snapshot(lv_timer_t *)
         lv_obj_remove_flag(launcher_snapshot.layer, LV_OBJ_FLAG_SCROLLABLE);
         lv_obj_add_flag(launcher_snapshot.layer, LV_OBJ_FLAG_IGNORE_LAYOUT);
         lv_obj_add_flag(launcher_snapshot.layer, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_add_event_cb(launcher_snapshot.layer, draw_launcher_tiles, LV_EVENT_DRAW_MAIN, nullptr);
     }
+    lv_obj_set_style_bg_color(launcher_snapshot.layer, backdrop, LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(launcher_snapshot.layer, solid ? LV_OPA_COVER : LV_OPA_TRANSP, LV_PART_MAIN);
     lv_obj_set_size(launcher_snapshot.layer, width, height);
     lv_obj_set_pos(launcher_snapshot.layer, item_area.x1 - pager_area.x1 + lv_obj_get_scroll_x(launcher_pager),
                   item_area.y1 - pager_area.y1 + lv_obj_get_scroll_y(launcher_pager));
     launcher_snapshot.tiles = std::move(tiles);
-    for (auto &tile : launcher_snapshot.tiles) {
-        auto *image = lv_image_create(launcher_snapshot.layer);
-        lv_obj_remove_flag(image, LV_OBJ_FLAG_CLICKABLE);
-        lv_obj_remove_flag(image, LV_OBJ_FLAG_SCROLLABLE);
-        lv_obj_set_pos(image, tile.x, tile.y);
-        lv_image_set_src(image, &tile.buffer);
-    }
     launcher_snapshot.bytes = total_bytes;
     launcher_snapshot.attempted = true;
     launcher_cache_build_us = esp_timer_get_time() - started;
@@ -487,8 +536,20 @@ void maintain_launcher_snapshot(lv_timer_t *)
 
 void start_launcher_scroll(lv_event_t *event)
 {
-    if (lv_event_get_target(event) == launcher_pager && launcher_is_visible() &&
-            !launcher_snapshot.tiles.empty() && !launcher_assets_changed.load()) {
+    if (lv_event_get_target(event) != launcher_pager || !launcher_is_visible()) return;
+    // A native drag has no animation. LVGL passes the pending scroll animation
+    // on release, before it copies it, including on an uncached desktop.
+    if (auto *anim = lv_event_get_scroll_anim(event)) {
+        launcher_last_snap_ms = launcher_motion::snap_ms(
+            anim->end_value - anim->start_value, lv_obj_get_width(launcher_pager));
+        lv_anim_set_duration(anim, launcher_last_snap_ms);
+    } else if (!launcher_snapshot.awaiting_snap) {
+        lv_point_t end{};
+        lv_obj_get_scroll_end(launcher_pager, &end);
+        launcher_snapshot.drag_origin = end.x;
+    }
+    launcher_snapshot.awaiting_snap = false;
+    if (!launcher_snapshot.tiles.empty() && !launcher_assets_changed.load()) {
         show_launcher_snapshot(true);
         ++launcher_cached_scrolls;
     }
@@ -517,11 +578,19 @@ void delete_launcher_pager(lv_event_t *event)
 void refresh_settled_launcher(lv_event_t *event)
 {
     auto *pager = static_cast<lv_obj_t *>(lv_event_get_current_target(event));
-    if (lv_event_get_target(event) == pager) show_launcher_snapshot(false);
-    if (lv_event_get_target(event) != pager || !brookesia_board_desktop_visible() ||
-            brookesia_board_screen_asleep()) {
+    if (lv_event_get_target(event) != pager) return;
+    // LVGL sends an input end before the shell's debounced release, then a
+    // second end after the snap. Keep the cached strip across that handoff.
+    const auto width = lv_obj_get_width(pager);
+    if (lv_event_get_param(event) && width > 0 && lv_obj_get_scroll_x(pager) % width != 0 &&
+            launcher_is_visible()) {
+        launcher_snapshot.awaiting_snap = true;
+        launcher_snapshot.released_at = lv_tick_get();
         return;
     }
+    launcher_snapshot.awaiting_snap = false;
+    show_launcher_snapshot(false);
+    if (!brookesia_board_desktop_visible() || brookesia_board_screen_asleep()) return;
 
     auto *screen = lv_obj_get_screen(pager);
     auto *display = lv_obj_get_display(pager);
@@ -865,6 +934,8 @@ boost::json::object board_launcher_profile_result()
             {"scroll_x",launcher_pager ? lv_obj_get_scroll_x(launcher_pager) : 0},
             {"cells",std::move(cells)},
             {"frames",launcher_sweep.frames},{"build_us",launcher_cache_build_us},
+            {"tile_draws",launcher_tile_draws},{"last_snap_ms",launcher_last_snap_ms},
+            {"missed_releases",launcher_missed_releases},
             {"cache_bytes",launcher_snapshot.bytes}};
 }
 

@@ -41,7 +41,8 @@
     "patches/restore-dark-moss-palette.patch",
     "patches/row-cache-frame-batching.patch",
     "patches/native-frame-surface.patch",
-    "patches/three-home-layouts.patch"
+    "patches/three-home-layouts.patch",
+    "patches/launcher-touch-response.patch"
   ],
   "sha256": {
     "patches/brookesia-s3.patch": "75e0bb3f720b9bd442955f1b04ab4d6f1437c2cbdfa4359646f1176044bc0346",
@@ -55,7 +56,7 @@
     "phone-remote/tools/downloads.json": "f4dca27ac3cb2d5b30d308eafae0ae106e9108809f3d0d0f595664f98f0e8e1d",
     "phone-remote/tools/requirements-signing.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
     "platform/super_s3_216/sdkconfig.reproducible": "909bf7e7e565b5dc1e9f02f20b954daf34b6a07272a44b976fb3b2aae30593e0",
-    "versions.json": "a2a56865638858c047f423fd11af2550e60bd0740147241bf8f013d39f809cba",
+    "versions.json": "00e1f496ba11cbfecdbb5fc82a166d2bf2bcfcd55eac333907275808f38d31cf",
     "platform/super_s3_216/main/modules/audiobook/sonic/sonic.c": "52a51002bd22aac5c2105187c27cd393a34f13143c8ae97b0964ad27dec1c1ea",
     "platform/super_s3_216/main/modules/audiobook/sonic/sonic.h": "a2fc087b68c25141e2fb7ab56e71b111bee79cf311fcc850d492eb574c0eeffe",
     "patches/transparent-launcher.patch": "b9cbe446371691db2c9e4674b73293646b63ca003a24f59a5c0a2646ce871732",
@@ -69,8 +70,8 @@
     "patches/bounded-display-dma.patch": "b1e6eb13627718506036f14f94f0a9cb3bac0a893094068084707bb29152e290",
     "patches/persistent-display-dma.patch": "cc8c6cf3dbe36d4089abff0242a3f740cca31e111138ea88df3a341b09d8c264",
     "patches/aligned-display-strips.patch": "1629b23605921dd00fab60995969fd3ad5c5243cb540b9f20a64da4841d25dc2",
-    "platform/super_s3_216/CMakeLists.txt": "f1a6bfea332a4797c3b76665505a295a31e07bdf1f1aa3267a33b1db81862c49",
-    "platform/super_s3_216/main/modules/display.cpp": "f15fa531d8240e3fdd8e59830332448398aa13975ca6bacab7a285014f10fb03",
+    "platform/super_s3_216/CMakeLists.txt": "382cd129287590f3596a4ffda385e2404e1c38cd758f3cb875a1d9d2ad90e32b",
+    "platform/super_s3_216/main/modules/display.cpp": "6e2b226443f374ed5fbd194d861464ac4698c97b8f416f90096e4bad9ed404c7",
     "platform/super_s3_216/main/modules/device_modes/device_modes.cpp": "168952332c3df2d1ed3379460155d0368f0045dc1a44ac9c61a9a72a090ec8e6",
     "platform/super_s3_216/main/modules/device_modes/resource_monitor.cpp": "0f4d6b9c6fa5d4247a4e74e3335a0c82a46d8080ec6f2c191149df38c558a85f",
     "platform/super_s3_216/main/modules/device_modes/resource_monitor.hpp": "7e58ab09e3c1ed3bef7ead2f4cad2715e365bd2c19aa5b3ec80a2dc3ddd082a4",
@@ -217,8 +218,8 @@
     "packages/resources/square-home/shell/screens/app_launcher.json": "15ca2a4a912d5ff4703ad1437fd70bce41fde30c6b507907610a886780edb044",
     "packages/resources/square-home/shell/templates/launcher_app_button.json": "e72d6ef0e892874b358616c210bd925f20bb2f97650749447fb621f09e839f28",
     "codex-quota-monitor/tools/verify_square_home.py": "bdd59251dd2866adecdfa24d00827c5b4ed8b6e24e4b3f5dc226a45d3acc99c2",
-    "codex-quota-monitor/tools/deploy_square_control_themes.py": "30d1d22c1a060165e355d4342789f3cbe6576b0a99e72495a44691c175d5dd93",
-    "codex-quota-monitor/tools/package_app_only_firmware.py": "668e6de14f56f73eb277894e4ed258366e105760df3ffd18b1f5b48efc82f159",
+    "codex-quota-monitor/tools/deploy_square_control_themes.py": "49138c8d36972673468389e9f725955f1ed95aaaf780078d92ed04f4f49f10ec",
+    "codex-quota-monitor/tools/package_app_only_firmware.py": "31cfe1deedf81b51f87badcc29a58f9b44656ab7ef4a24a570bb2582d76eb2d3",
     "platform/super_s3_216/main/modules/aquarium/swim.hpp": "f135e0e2b5a019425d41f8e59c625f3ff684cfcffc0973b5029cde7282cca000",
     "codex-quota-monitor/tools/verify_aquarium_scene.py": "41ae321ef27e440fedc0b50420a563a6b85ceb1ce7acd7fb0d9358c92c15e18a",
     "codex-quota-monitor/tools/deploy_aquarium.py": "a2f9ad1d3e833ae650605faec106e091446c26cf30627fc0b97d04eda8f00744",
@@ -230,13 +231,18 @@
     "brookesia-apps/aquarium/src/res/screens/main.json": "df60cad8e22ca123be171645b9520190490103b30c584ff20b652ca62857d1cb",
     "brookesia-apps/aquarium/tools/build_resources.py": "0d9d31537bcccb4b0461dd3fb094357f775a7c1803a57f4cb1c68379a9fcf9fb",
     "tools/build_player_art.cjs": "e390540050bca10b31ae831b8932e766b89ca262634f20cc9c18551771e7493f",
-    "tools/package_square_apps.py": "5208a82977977f8eb9946249abc965f465d1a1c0024da10466c07fcc0d759640",
-    "codex-quota-monitor/tools/deploy_square_suite.py": "44d5f085f9d7d638b127dc78c5fc97a23de19ea06ea47992c81dcbe4794c4ef2",
+    "tools/package_square_apps.py": "708ca541029d1a9c39b46a05e7237bbfc7de5416d011956e69942ef78dc8c890",
+    "codex-quota-monitor/tools/deploy_square_suite.py": "36fad6fd93ff0b4d8095b23d7e8680d731019600e5800fb3c3fd2d7a63621127",
     "codex-quota-monitor/tools/verify_square_suite.py": "7ab4ba51780df2be4dea967f4f223fd0da97ac3ad564ead315d00488f6bdae4e",
     "codex-quota-monitor/tools/verify_story_covers.py": "c7de0b659e706b8e1dc10336eabbaf4ba4f6ead16cbcb691281c1c9ccd985136",
     "tools/encode_square_headers.cjs": "510cd5b8bebb6ea6e9177108b0d64bdddecc328d90ee788de6ab7fecdcc091dc",
     "packages/resources/square-home/shell/images/home-book.bin": "f76c0babec600d378e23072b72b57935f57b28e37046fc9addf0f5500570f149",
     "packages/resources/square-home/shell/images/home-coast.bin": "02803be23507bda172fa0155b13a629e029dc30662d9503ad7695edb8d87137c",
-    "packages/resources/square-home/shell/images/home-ocean.bin": "c69f58de316f12e82cd71dee5e4cb2f8d3ed2596c13ebcafdbe60f0638180dc3"
+    "packages/resources/square-home/shell/images/home-ocean.bin": "c69f58de316f12e82cd71dee5e4cb2f8d3ed2596c13ebcafdbe60f0638180dc3",
+    "patches/launcher-touch-response.patch": "949688adc3f6ba0d330027bd79d65a63429d319f33acf711d12afd03df5b57bc",
+    "platform/super_s3_216/main/modules/launcher_motion.hpp": "490cfaa5612bca03bfcba64229b64f9c98f4f204e95b8269ecb6d29da8bbf67b",
+    "tests/launcher_swipe_static.cpp": "c5c971842c1a97413ee8c7c3e10da6a6e2fd0852d670a2aeb4bd7ed37c093d1d",
+    "tests/test_square_home.py": "8b95a0c7d7e0c9cee6a9b262d02c353eac5c0ccba99362501b4beda745e6c1a4",
+    "codex-quota-monitor/tools/benchmark_launcher.py": "6f410141d086e9dbabfa8e9e37fccde7413406e4db10fe8cd3b8adb9d3e7bdfa"
   }
 }

@@ -22,7 +22,7 @@ def main():
     revision = int(match[1]) if match else -1
 
     def since(first):
-        return first <= revision <= 102
+        return first <= revision <= 103
 
     config = json.loads((build / 'flasher_args.json').read_text(encoding='utf-8'))
     keep = {offset: name for offset, name in config['flash_files'].items()
@@ -112,6 +112,9 @@ def main():
         manifest['features'].update(reclaim_decoded_images_before_app_start=True,
                                     aquarium_app=versions['apps']['local.aquarium'],
                                     square_apps=versions['apps'])
+    if since(103):
+        manifest['features'].update(launcher_distance_snap=True, launcher_tap_guard=True,
+                                    launcher_clipped_tile_draw=True)
     if since(91):
         manifest['features'].update(weather_surface_palette=True)
         if since(100):

@@ -1,0 +1,257 @@
+diff --git a/gui/brookesia_gui_lvgl/src/event.cpp b/gui/brookesia_gui_lvgl/src/event.cpp
+index a7b8331..321ae81 100644
+--- a/gui/brookesia_gui_lvgl/src/event.cpp
++++ b/gui/brookesia_gui_lvgl/src/event.cpp
+@@ -18,5 +18,5 @@ namespace esp_brookesia::gui::lvgl {
+ namespace {
+ 
+-static void track_settings_touch(SettingsTouchGesture &gesture, lv_indev_t *indev)
++static void track_touch_guard(TouchGuard &gesture, lv_indev_t *indev)
+ {
+     lv_point_t point{};
+@@ -24,15 +24,16 @@ static void track_settings_touch(SettingsTouchGesture &gesture, lv_indev_t *inde
+     const auto dx = std::abs(point.x - gesture.origin.x);
+     const auto dy = std::abs(point.y - gesture.origin.y);
+-    gesture.moved |= dx >= 8 || dy >= 8;
+-    if (gesture.direction == SettingsTouchGesture::Direction::Pending) {
++    const int limit = gesture.launcher ? 10 : 8;
++    gesture.moved |= dx >= limit || dy >= limit;
++    if (gesture.direction == TouchGuard::Direction::Pending) {
+         if (dy >= 8 && dx <= dy + 3) {
+-            gesture.direction = SettingsTouchGesture::Direction::Vertical;
++            gesture.direction = TouchGuard::Direction::Vertical;
+         } else if (dx >= 12 && dx >= dy + 6) {
+-            gesture.direction = SettingsTouchGesture::Direction::Horizontal;
++            gesture.direction = TouchGuard::Direction::Horizontal;
+         }
+     }
+ }
+ 
+-static void on_settings_touch(lv_event_t *event)
++static void on_touch_guard(lv_event_t *event)
+ {
+     auto *indev = lv_indev_active();
+@@ -44,5 +45,5 @@ static void on_settings_touch(lv_event_t *event)
+         return;
+     }
+-    auto &gesture = *static_cast<SettingsTouchGesture *>(lv_event_get_user_data(event));
++    auto &gesture = *static_cast<TouchGuard *>(lv_event_get_user_data(event));
+     const bool slider = lv_obj_check_type(object, &lv_slider_class);
+     const auto code = lv_event_get_code(event);
+@@ -50,6 +51,21 @@ static void on_settings_touch(lv_event_t *event)
+         gesture.pointer = indev;
+         lv_indev_get_point(indev, &gesture.origin);
+-        gesture.direction = SettingsTouchGesture::Direction::Pending;
++        gesture.direction = TouchGuard::Direction::Pending;
+         gesture.moved = false;
++        if (gesture.grid_button) {
++            // Keep a press that landed on a moving page from launching an
++            // icon that slid away. A fresh tap at rest has no cooldown.
++            for (auto *parent = lv_obj_get_parent(object); parent; parent = lv_obj_get_parent(parent)) {
++                if (!lv_obj_has_flag(parent, LV_OBJ_FLAG_SCROLLABLE)) continue;
++                lv_point_t end{};
++                lv_obj_get_scroll_end(parent, &end);
++                const auto x = lv_obj_get_scroll_x(parent);
++                const auto width = lv_obj_get_width(parent);
++                if (width > 0) {
++                    const auto offset = std::abs(x % width);
++                    gesture.moved |= std::abs(end.x - x) >= 10 || (offset >= 10 && width - offset >= 10);
++                }
++            }
++        }
+         gesture.click_allowed = false;
+         if (!lv_obj_has_flag(object, LV_OBJ_FLAG_PRESS_LOCK)) {
+@@ -67,6 +83,6 @@ static void on_settings_touch(lv_event_t *event)
+ 
+     const bool owned = gesture.pointer == indev;
+-    if (owned && code != LV_EVENT_PRESS_LOST) track_settings_touch(gesture, indev);
+-    const bool horizontal = owned && gesture.direction == SettingsTouchGesture::Direction::Horizontal;
++    if (owned && code != LV_EVENT_PRESS_LOST) track_touch_guard(gesture, indev);
++    const bool horizontal = owned && gesture.direction == TouchGuard::Direction::Horizontal;
+     if (code == LV_EVENT_PRESSING) {
+         // LVGL runs the slider before resolving its parent scroll. An early
+@@ -88,5 +104,6 @@ static void on_settings_touch(lv_event_t *event)
+     const bool accepted = code == LV_EVENT_PRESS_LOST ? !slider || horizontal :
+                           tapped || (slider && horizontal && !scrolling);
+-    if (!accepted) {
++    // Let press.scale see the release even on a drag. Only gate CLICKED.
++    if (!accepted && !gesture.launcher) {
+         // A native slider also changes value on PRESS_LOST. Clear its pressed
+         // style without forwarding an unclaimed touch to the widget.
+@@ -96,14 +113,29 @@ static void on_settings_touch(lv_event_t *event)
+ }
+ 
+-static void bind_settings_touch(Record &record, const std::vector<EventBinding> &events)
++static void bind_touch_guard(Record &record, const std::vector<EventBinding> &events)
+ {
+-    if (record.settings_touch) {
+-        if (record.settings_touch->temporary_press_lock) {
++    if (record.touch_guard) {
++        if (record.touch_guard->grid_button) lv_obj_set_ext_click_area(record.object, 0);
++        if (record.touch_guard->temporary_press_lock) {
+             lv_obj_remove_flag(record.object, LV_OBJ_FLAG_PRESS_LOCK);
+         }
+-        lv_obj_remove_event_cb_with_user_data(record.object, on_settings_touch, record.settings_touch.get());
+-        record.settings_touch.reset();
++        lv_obj_remove_event_cb_with_user_data(record.object, on_touch_guard, record.touch_guard.get());
++        record.touch_guard.reset();
+     }
+-    if (!std::any_of(events.begin(), events.end(), [](const EventBinding &event) {
++    // The square resources use clicked effects. Some older layouts emitted
++    // the same action directly on the binding.
++    const auto emits = [&events](auto matches) {
++        return std::any_of(events.begin(), events.end(), [&](const EventBinding &event) {
++            return matches(event.action) || std::any_of(event.effects.begin(), event.effects.end(),
++                [&](const auto &effect) { return matches(effect.action); });
++        });
++    };
++    const bool grid_button = emits([](const auto &action) {
++        return action == "super.launch.app";
++    });
++    const bool launcher = grid_button || emits([](const auto &action) {
++        return action.starts_with("super.square.");
++    });
++    if (!launcher && !std::any_of(events.begin(), events.end(), [](const EventBinding &event) {
+         return event.action.starts_with("settings.");
+     })) {
+@@ -115,9 +147,12 @@ static void bind_settings_touch(Record &record, const std::vector<EventBinding>
+         lv_obj_set_ext_click_area(record.object, 15);
+     }
+-    record.settings_touch = std::make_unique<SettingsTouchGesture>();
++    record.touch_guard = std::make_unique<TouchGuard>();
++    record.touch_guard->launcher = launcher;
++    record.touch_guard->grid_button = grid_button;
++    if (grid_button) lv_obj_set_ext_click_area(record.object, 3);
+     for (const auto code : {LV_EVENT_PRESSED, LV_EVENT_PRESSING, LV_EVENT_PRESS_LOST,
+                             LV_EVENT_RELEASED, LV_EVENT_CLICKED}) {
+-        lv_obj_add_event_cb(record.object, on_settings_touch,
+-                            static_cast<lv_event_code_t>(code | LV_EVENT_PREPROCESS), record.settings_touch.get());
++        lv_obj_add_event_cb(record.object, on_touch_guard,
++                            static_cast<lv_event_code_t>(code | LV_EVENT_PREPROCESS), record.touch_guard.get());
+     }
+ }
+@@ -325,5 +360,5 @@ void bind_events(BackendImpl &impl, Record &record, const std::vector<EventBindi
+     }
+ 
+-    bind_settings_touch(record, events);
++    bind_touch_guard(record, events);
+     unbind_events(record);
+     for (const auto &event : events) {
+diff --git a/gui/brookesia_gui_lvgl/src/private/types.hpp b/gui/brookesia_gui_lvgl/src/private/types.hpp
+index f1dbedf..664ff08 100644
+--- a/gui/brookesia_gui_lvgl/src/private/types.hpp
++++ b/gui/brookesia_gui_lvgl/src/private/types.hpp
+@@ -68,5 +68,5 @@ struct EventContext {
+ BROOKESIA_DESCRIBE_STRUCT(EventContext, (), (impl, handle, type, action))
+ 
+-struct SettingsTouchGesture {
++struct TouchGuard {
+     enum class Direction { Pending, Horizontal, Vertical };
+ 
+@@ -77,4 +77,6 @@ struct SettingsTouchGesture {
+     bool click_allowed = false;
+     bool temporary_press_lock = false;
++    bool launcher = false;
++    bool grid_button = false;
+ };
+ 
+@@ -118,5 +120,5 @@ struct Record {
+     // Borrowed from BackendImpl::font_cache while this Record contributes one ref_count.
+     FontCacheEntry *font_cache_entry = nullptr;
+-    std::unique_ptr<SettingsTouchGesture> settings_touch;
++    std::unique_ptr<TouchGuard> touch_guard;
+     uint32_t depth = 0;
+     std::size_t mount_refresh_subtree_count = 0;
+diff --git a/system/brookesia_system_super/src/private/launcher_swipe.hpp b/system/brookesia_system_super/src/private/launcher_swipe.hpp
+index 37c1405..60e3af9 100644
+--- a/system/brookesia_system_super/src/private/launcher_swipe.hpp
++++ b/system/brookesia_system_super/src/private/launcher_swipe.hpp
+@@ -26,14 +26,25 @@ public:
+ 
+         const auto elapsed_ms = time_ms - last_sample_ms_;
+-        if (elapsed_ms <= max_sample_gap_ms) {
+-            const float speed = (dx - last_dx_) / elapsed_ms;
+-            // Follow reversals immediately and decay while the finger is still.
+-            velocity_ = speed * velocity_ < 0 ? speed : (velocity_ + speed) * 0.5F;
+-        } else {
++        const float delta = dx - last_dx_;
++        if (elapsed_ms > max_sample_gap_ms) {
+             velocity_ = 0;
++        } else if (magnitude(delta) < 2) {
++            // A single repeated coordinate is common just before lift-off.
++            // Retain a flick for one poll, then decay it when the finger rests.
++            if (time_ms - last_motion_ms_ > 25) velocity_ *= 0.25F;
++        } else {
++            const float speed = delta / elapsed_ms;
++            if (speed * velocity_ < 0) {
++                // Ignore a tiny recoil at the end of a drag. A deliberate
++                // reversal should cancel immediately, without smoothing.
++                velocity_ = magnitude(delta) >= 5 ? speed : 0;
++            } else {
++                velocity_ = velocity_ == 0 ? speed * 0.75F : (velocity_ + speed) * 0.5F;
++            }
++            last_motion_ms_ = time_ms;
+         }
+         last_dx_ = dx;
+         last_sample_ms_ = time_ms;
+-        dragging_ = dragging_ || (magnitude(dx) > 8 && magnitude(dx) > magnitude(dy));
++        dragging_ = dragging_ || (magnitude(dx) >= 10 && magnitude(dx) > magnitude(dy));
+     }
+ 
+@@ -45,13 +56,13 @@ public:
+     constexpr int page_delta(float dx, int32_t page_width, uint32_t release_ms) const
+     {
+-        if (magnitude(dx) < min_distance) {
++        if (!dragging_ || magnitude(dx) < min_distance) {
+             return 0;
+         }
+ 
+-        const float threshold = std::max(page_width * 0.25F, 24.0F);
++        const float threshold = std::max(page_width * 0.20F, 24.0F);
+         const float max_projection = threshold - min_distance;
+         // Release includes the debounce interval. Only project movement
+         // measured while touching and discard velocity across long gaps.
+-        const bool recent = release_ms - last_sample_ms_ <= max_release_gap_ms;
++        const bool recent = release_ms - last_motion_ms_ <= max_release_gap_ms;
+         const float projection = recent && magnitude(velocity_) >= 0.12F ?
+                                  std::clamp(velocity_ * 120.0F, -max_projection, max_projection) : 0;
+@@ -67,5 +78,5 @@ public:
+ 
+ private:
+-    static constexpr float min_distance = 12;
++    static constexpr float min_distance = 16;
+     static constexpr uint32_t max_sample_gap_ms = 65;
+     static constexpr uint32_t max_release_gap_ms = 100;
+@@ -79,4 +90,5 @@ private:
+     float velocity_ = 0;
+     uint32_t last_sample_ms_ = 0;
++    uint32_t last_motion_ms_ = 0;
+     bool active_ = false;
+     bool dragging_ = false;
+diff --git a/system/brookesia_system_super/src/shell_app_launcher.cpp b/system/brookesia_system_super/src/shell_app_launcher.cpp
+index 5648f55..d67f510 100644
+--- a/system/brookesia_system_super/src/shell_app_launcher.cpp
++++ b/system/brookesia_system_super/src/shell_app_launcher.cpp
+@@ -683,11 +683,17 @@ void ShellApp::set_launcher_page(size_t page, bool animate)
+ {
+     if (!context_) return;
++    const auto previous = launcher_page_;
+     launcher_page_ = std::min(page, launcher_pages_ - 1);
+     const int32_t target = static_cast<int32_t>(launcher_page_) * launcher_page_width_;
+-    std::vector<gui::BindingValueUpdate> updates;
+-    std::string dots;
+-    for (size_t i = 0; i < launcher_pages_; ++i) { if (i) dots += "  "; dots += i == launcher_page_ ? "●" : "○"; }
+-    add_binding_update(updates, "/launcher/content/pages", "text", dots);
+-    (void)context_->gui().set_binding_values(updates);
++    if (!animate || launcher_page_ != previous) {
++        std::vector<gui::BindingValueUpdate> updates;
++        std::string dots;
++        for (size_t i = 0; i < launcher_pages_; ++i) {
++            if (i) dots += "  ";
++            dots += i == launcher_page_ ? "●" : "○";
++        }
++        add_binding_update(updates, "/launcher/content/pages", "text", dots);
++        (void)context_->gui().set_binding_values(updates);
++    }
+     // Native LVGL drag owns movement; only snap once on release.
+     (void)context_->gui().scroll_to(SUPER_LAUNCHER_GRID_STAGE_PATH, target, 0, animate);
