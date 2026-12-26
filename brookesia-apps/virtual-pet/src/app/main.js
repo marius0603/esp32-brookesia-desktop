@@ -50,6 +50,7 @@ function inSleepWindow(now) {
 function draw(mode) {
   const pose = POSES[mode];
   const next = {
+    hideGesture: sleeping || (!press && (mode === 'idle' || mode === 'blink')),
     crownY: gazeY < 0 && mode === 'idle' ? 20 : pose.crownY,
     eye: 'eye_' + pose.eye,
     eyeY: pose.eyeY + gazeY * 10,
@@ -69,6 +70,9 @@ function draw(mode) {
     if (rendered[field] !== next[field]) {
       updates.push({ Path: '/main/' + node, Key: key, Value: String(next[field]) });
     }
+  }
+  if (rendered.hideGesture !== next.hideGesture) {
+    updates.push({ Path: '/main/gesture', Key: 'hidden', Value: String(next.hideGesture) });
   }
   if (updates.length) commands.push({ Name: 'SetBindings', Params: { Updates: updates } });
   for (const [field, node] of [['eye', 'left'], ['eye', 'right'], ['mouth', 'mouth']]) {

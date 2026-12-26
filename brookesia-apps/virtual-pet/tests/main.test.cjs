@@ -13,7 +13,9 @@ const ids = new Set(images.map(image => image.id));
 const at = time => Date.parse('2026-11-24T' + time + '+08:00');
 
 assert.equal(screen.style.bgColor, '#000000');
-assert.equal(views.size, 5);
+assert.equal(views.size, 6);
+assert.equal(views.get('/main/gesture').commonProps.clickable, false);
+assert(views.get('/main/gesture').placement.y >= 460);
 assert.equal(touch.placement.height, 440);
 assert.equal(images.length, 13);
 for (const image of images.filter(asset => asset.id !== 'launcher_icon')) {
@@ -58,7 +60,7 @@ function device(initial, config) {
               if (command.Name === 'SetBindings') {
                 for (const update of params.Updates) {
                   assert(Object.values(views.get(update.Path).bindings).includes(update.Key));
-                  positions.set(update.Path + ':' + update.Key, Number(update.Value));
+                  positions.set(update.Path + ':' + update.Key, update.Key === 'hidden' ? update.Value === 'true' : Number(update.Value));
                 }
               } else {
                 assert.equal(command.Name, 'SetViewSrc');
@@ -80,6 +82,7 @@ function device(initial, config) {
   return {
     app, timers,
     batches: () => batches,
+    hidden: () => positions.get('/main/gesture:hidden'),
     eye: () => sprites.get('/main/left'),
     x: () => positions.get('/main/left:x'),
     y: () => positions.get('/main/left:y'),
@@ -96,10 +99,12 @@ pet.advance(900);
 assert.equal(pet.batches(), first, 'An unchanged frame must avoid GUI calls');
 pet.action('Press'); pet.action('Release');
 assert.equal(pet.eye(), 'eye_happy');
+assert(pet.hidden() === false);
 pet.advance(200);
 pet.action('Press'); pet.action('Release');
 assert.equal(pet.eye(), 'eye_surprised');
 pet.advance(1100);
+assert(pet.hidden() === true);
 assert.equal(pet.eye(), 'eye_open');
 pet.action('Press');
 pet.advance(540);

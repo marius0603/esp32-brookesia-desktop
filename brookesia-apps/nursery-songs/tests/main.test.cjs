@@ -29,6 +29,16 @@ const ctx=vm.createContext({Date:Clock,brookesia:{start_service:n=>n,call_functi
 }}});
 vm.runInContext(fs.readFileSync(path.join(src,'app/main.js'),'utf8'),ctx);
 const app=ctx.brookesia_app;app.on_start();
+function lastBinding(Path,Key='hidden'){
+ return calls.filter(c=>c.n==='SetBinding'&&c.a.Path===Path&&c.a.Key===Key).at(-1)?.a.Value;
+}
+assert.equal(lastBinding('/main/player'),'false');
+app.on_action('credits');app.on_action('creditsBack');
+assert.equal(lastBinding('/main/player'),'false');
+app.on_action('collections');app.on_action('sources');app.on_action('creditsBack');
+assert.equal(lastBinding('/main/collections'),'false');
+app.on_action('zonesBack');
+assert.equal(lastBinding('/main/player'),'false');
 assert(!calls.some(x=>x.n==='Play'),'Opening is silent');
 assert.equal(texts['/main/collections/nursery/label'],'快乐儿歌 · 20首');
 assert.equal(texts['/main/collections/lullaby/label'],'摇篮曲 · 10首');
@@ -45,6 +55,9 @@ state={...state,position:60,state:'Ended',active:false};app.on_timer();assert.eq
 app.on_timer();assert.equal(state.path,tracks[1].path);
 app.on_action('songs');app.on_action('listNext');app.on_action('row2');assert.equal(state.path,tracks[6].path,'Paged song row maps correctly');
 app.on_action('sleep');app.on_action('choice2');app.on_action('timerConfirm');assert.equal(state.sleep_minutes,30);
+assert.equal(lastBinding('/main/shade'),'false');
+assert.equal(texts['/main/player/sleepButton/label'],'30:00');
+assert(!calls.some(c=>c.n==='SetBrightness'));
 app.on_action('mode');assert.equal(JSON.parse(stored.player).mode,'random');app.on_action('mode');assert.equal(JSON.parse(stored.player).mode,'repeat_one');
 state={...state,position:60,state:'Ended',active:false};app.on_timer();assert.equal(state.path,tracks[6].path,'Single song loops');
 state={...state,song_play_mode:'sequence'};app.on_timer();assert.equal(texts['/main/player/mode/label'],'顺序','Remote song mode refreshes the open device app');
@@ -54,6 +67,8 @@ app.on_action('collections');app.on_action('lullaby');
 assert.equal(state.active,false,'Switching collection stops the previous song');
 app.on_action('toggle');assert.equal(state.path,lullabies[0].path);
 assert.match(texts['/main/player/detail/count'],/摇篮曲.*10/);
+assert.equal(lastBinding('/main/player/night'),'false');
+assert.equal(lastBinding('/main/player/toggle','accent'),'#C4B5FF');
 app.on_action('previous');assert.equal(state.path,lullabies[9].path,'Previous never leaves lullabies');
 app.on_action('next');assert.equal(state.path,lullabies[0].path,'Next wraps within lullabies');
 app.on_action('songs');app.on_action('listNext');app.on_action('listNext');app.on_action('row1');assert.equal(state.path,lullabies[9].path);

@@ -185,7 +185,7 @@ function select(next,persist){
  set('status/weather/symbol','x',face!==1?312:216);
  for(let i=0;i<3;i++){
   const path='pager/page'+i;
-  set(path,'color',i===face?'#ffca78':'#656b78');set(path,'width',i===face?28:9);set(path,'x',240+(i-1)*42-(i===face?14:4));
+  set(path,'color',i===face?'#FFCE7B':'#65778D');set(path,'width',i===face?30:8);set(path,'x',240+(i-1)*34-(i===face?15:4));
  }
  if(face===0)cancel();extraTick();
  if(persist)try{call(storage,'FSWriteText',{Path:'/littlefs/clock-face.json',Data:JSON.stringify({face})});}catch(_){}

@@ -33,17 +33,17 @@
       "id": "title",
       "placement": {
         "mode": "absolute",
-        "x": 25,
-        "y": 17,
-        "width": 226,
-        "height": 40
+        "x": 24,
+        "y": 20,
+        "width": 214,
+        "height": 42
       },
       "commonProps": {
         "scrollable": false
       },
       "style": {
         "font": "${font.zh_CN}",
-        "fontSize": 26,
+        "fontSize": 28,
         "textColor": "#584734",
         "textAlign": "center",
         "padding": 0,
@@ -62,10 +62,10 @@
       "id": "count",
       "placement": {
         "mode": "absolute",
-        "x": 242,
-        "y": 18,
-        "width": 132,
-        "height": 36
+        "x": 238,
+        "y": 24,
+        "width": 126,
+        "height": 34
       },
       "commonProps": {
         "scrollable": false
@@ -91,10 +91,10 @@
       "id": "pause",
       "placement": {
         "mode": "absolute",
-        "x": 374,
+        "x": 372,
         "y": 14,
-        "width": 81,
-        "height": 46
+        "width": 84,
+        "height": 56
       },
       "commonProps": {
         "scrollable": false,
@@ -104,7 +104,7 @@
       "style": {
         "padding": 0,
         "borderWidth": 0,
-        "radius": 16,
+        "radius": 19,
         "bgColor": "#1B271F",
         "bgOpacity": 255
       },
@@ -129,16 +129,16 @@
           "placement": {
             "mode": "absolute",
             "x": 2,
-            "y": 7,
-            "width": 77,
-            "height": 31
+            "y": 12,
+            "width": 80,
+            "height": 32
           },
           "commonProps": {
             "scrollable": false
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 21,
+            "fontSize": 22,
             "textColor": "#F3F6ED",
             "textAlign": "center",
             "padding": 0,
@@ -159,17 +159,17 @@
       "id": "status",
       "placement": {
         "mode": "absolute",
-        "x": 25,
-        "y": 65,
-        "width": 430,
-        "height": 29
+        "x": 24,
+        "y": 75,
+        "width": 432,
+        "height": 30
       },
       "commonProps": {
         "scrollable": false
       },
       "style": {
         "font": "${font.zh_CN}",
-        "fontSize": 18,
+        "fontSize": 19,
         "textColor": "#584734",
         "textAlign": "center",
         "padding": 0,
@@ -1036,7 +1036,7 @@
       "style": {
         "padding": 0,
         "borderWidth": 0,
-        "radius": 16,
+        "radius": 20,
         "bgColor": "#1B271F",
         "bgOpacity": 255
       },
@@ -1104,7 +1104,7 @@
       "style": {
         "padding": 0,
         "borderWidth": 0,
-        "radius": 16,
+        "radius": 20,
         "bgColor": "#1B271F",
         "bgOpacity": 255
       },
@@ -1250,7 +1250,7 @@
             "x": 74,
             "y": 190,
             "width": 272,
-            "height": 54
+            "height": 60
           },
           "commonProps": {
             "scrollable": false,
@@ -1260,7 +1260,7 @@
           "style": {
             "padding": 0,
             "borderWidth": 0,
-            "radius": 16,
+            "radius": 19,
             "bgColor": "#e4ebcf"
           },
           "bindings": {
@@ -1283,17 +1283,17 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 0,
-                "y": 13,
-                "width": 272,
-                "height": 28
+                "x": 2,
+                "y": 14,
+                "width": 268,
+                "height": 32
               },
               "commonProps": {
                 "scrollable": false
               },
               "style": {
                 "font": "${font.zh_CN}",
-                "fontSize": 21,
+                "fontSize": 22,
                 "textColor": "#584734",
                 "textAlign": "center",
                 "padding": 0,

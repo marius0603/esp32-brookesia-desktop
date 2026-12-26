@@ -139,6 +139,32 @@
           "action": "faceCancel"
         }
       ]
+    },
+    {
+      "type": "container",
+      "id": "gesture",
+      "placement": {
+        "mode": "absolute",
+        "x": 208,
+        "y": 465,
+        "width": 64,
+        "height": 6
+      },
+      "commonProps": {
+        "scrollable": false,
+        "clickable": false,
+        "hidden": true
+      },
+      "style": {
+        "bgColor": "#A7B2A9",
+        "bgOpacity": 160,
+        "radius": 3,
+        "borderWidth": 0,
+        "padding": 0
+      },
+      "bindings": {
+        "commonProps.hidden": "hidden"
+      }
     }
   ]
 }

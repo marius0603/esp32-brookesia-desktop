@@ -22,7 +22,7 @@
       },
       "style": {
         "bgColor": "#1B271F",
-        "radius": 18,
+        "radius": 22,
         "borderWidth": 0,
         "padding": 0
       },
@@ -31,7 +31,7 @@
         "x": 24,
         "y": 82,
         "width": 432,
-        "height": 290
+        "height": 296
       }
     },
     {
@@ -39,10 +39,10 @@
       "id": "brand",
       "placement": {
         "mode": "absolute",
-        "x": 27,
-        "y": 23,
-        "width": 130,
-        "height": 43
+        "x": 24,
+        "y": 21,
+        "width": 133,
+        "height": 42
       },
       "commonProps": {
         "scrollable": false,
@@ -53,7 +53,7 @@
         "borderWidth": 0,
         "bgOpacity": 0,
         "font": "${font.zh_CN}",
-        "fontSize": 27,
+        "fontSize": 28,
         "textColor": "#edf2f8",
         "textAlign": "left"
       },
@@ -297,13 +297,13 @@
       "placement": {
         "mode": "absolute",
         "x": 24,
-        "y": 388,
+        "y": 394,
         "width": 151,
         "height": 64
       },
       "style": {
         "bgColor": "#1B271F",
-        "radius": 16,
+        "radius": 19,
         "padding": 0,
         "borderWidth": 0,
         "bgOpacity": 255
@@ -324,9 +324,9 @@
           "placement": {
             "mode": "absolute",
             "x": 2,
-            "y": 17,
+            "y": 16,
             "width": 147,
-            "height": 29
+            "height": 34
           },
           "commonProps": {
             "scrollable": false
@@ -336,7 +336,7 @@
             "borderWidth": 0,
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
-            "fontSize": 19,
+            "fontSize": 21,
             "textColor": "#D5F588",
             "textAlign": "center"
           },
@@ -387,13 +387,13 @@
       "placement": {
         "mode": "absolute",
         "x": 184,
-        "y": 388,
+        "y": 394,
         "width": 111,
         "height": 64
       },
       "style": {
         "bgColor": "#D5F588",
-        "radius": 16,
+        "radius": 19,
         "borderWidth": 0,
         "padding": 0,
         "bgOpacity": 255
@@ -445,10 +445,10 @@
       "id": "volume",
       "placement": {
         "mode": "absolute",
-        "x": 229,
-        "y": 26,
-        "width": 151,
-        "height": 35
+        "x": 232,
+        "y": 24,
+        "width": 146,
+        "height": 36
       },
       "commonProps": {
         "scrollable": false
@@ -458,7 +458,7 @@
         "borderWidth": 0,
         "bgOpacity": 0,
         "font": "${font.zh_CN}",
-        "fontSize": 19,
+        "fontSize": 21,
         "textColor": "#edf2f8",
         "textAlign": "left"
       },
@@ -476,7 +476,7 @@
       "placement": {
         "mode": "absolute",
         "x": 166,
-        "y": 33,
+        "y": 30,
         "width": 17,
         "height": 24
       },
@@ -577,8 +577,8 @@
       "id": "speaker",
       "placement": {
         "mode": "absolute",
-        "x": 203,
-        "y": 32,
+        "x": 204,
+        "y": 30,
         "width": 22,
         "height": 23
       },
@@ -659,7 +659,7 @@
       "placement": {
         "mode": "absolute",
         "x": 398,
-        "y": 37,
+        "y": 35,
         "width": 29,
         "height": 15
       },
@@ -700,13 +700,13 @@
       "placement": {
         "mode": "absolute",
         "x": 304,
-        "y": 388,
+        "y": 394,
         "width": 72,
         "height": 64
       },
       "style": {
         "bgColor": "#162431",
-        "radius": 18,
+        "radius": 19,
         "borderWidth": 0,
         "padding": 0
       },
@@ -749,13 +749,13 @@
       "placement": {
         "mode": "absolute",
         "x": 384,
-        "y": 388,
+        "y": 394,
         "width": 72,
         "height": 64
       },
       "style": {
         "bgColor": "#162431",
-        "radius": 18,
+        "radius": 19,
         "borderWidth": 0,
         "padding": 0
       },

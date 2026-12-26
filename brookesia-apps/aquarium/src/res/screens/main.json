@@ -905,9 +905,9 @@
       "placement": {
         "mode": "absolute",
         "x": 24,
-        "y": 21,
-        "width": 86,
-        "height": 51
+        "y": 14,
+        "width": 92,
+        "height": 56
       },
       "commonProps": {
         "clickable": true,
@@ -918,7 +918,7 @@
         "padding": 0,
         "borderWidth": 1,
         "bgColor": "#072B36",
-        "radius": 16,
+        "radius": 19,
         "borderColor": "#15515C"
       },
       "children": [
@@ -927,10 +927,10 @@
           "id": "label",
           "placement": {
             "mode": "absolute",
-            "x": 0,
-            "y": 10,
-            "width": 86,
-            "height": 30
+            "x": 2,
+            "y": 12,
+            "width": 88,
+            "height": 32
           },
           "style": {
             "font": "${font.zh_CN}",
@@ -977,10 +977,10 @@
           "id": "heading",
           "placement": {
             "mode": "absolute",
-            "x": 28,
-            "y": 22,
-            "width": 108,
-            "height": 40
+            "x": 118,
+            "y": 19,
+            "width": 90,
+            "height": 42
           },
           "style": {
             "font": "${font.zh_CN}",
@@ -997,10 +997,10 @@
           "id": "dismiss",
           "placement": {
             "mode": "absolute",
-            "x": 368,
-            "y": 18,
-            "width": 88,
-            "height": 49
+            "x": 24,
+            "y": 12,
+            "width": 82,
+            "height": 56
           },
           "commonProps": {
             "clickable": true,
@@ -1011,7 +1011,7 @@
             "padding": 0,
             "borderWidth": 1,
             "bgColor": "#0B353E",
-            "radius": 16,
+            "radius": 19,
             "borderColor": "#467D78"
           },
           "children": [
@@ -1020,10 +1020,10 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 0,
-                "y": 10,
-                "width": 88,
-                "height": 30
+                "x": 2,
+                "y": 12,
+                "width": 78,
+                "height": 32
               },
               "style": {
                 "font": "${font.zh_CN}",
@@ -1032,7 +1032,7 @@
                 "textAlign": "center"
               },
               "labelProps": {
-                "text": "关闭"
+                "text": "返回"
               }
             }
           ],
@@ -1062,7 +1062,7 @@
             "padding": 0,
             "borderWidth": 1,
             "bgColor": "#0B353E",
-            "radius": 17,
+            "radius": 19,
             "borderColor": "#467D78"
           },
           "children": [
@@ -1167,7 +1167,7 @@
             "padding": 0,
             "borderWidth": 1,
             "bgColor": "#0B353E",
-            "radius": 17,
+            "radius": 19,
             "borderColor": "#467D78"
           },
           "children": [
@@ -1272,7 +1272,7 @@
             "padding": 0,
             "borderWidth": 1,
             "bgColor": "#0B353E",
-            "radius": 17,
+            "radius": 19,
             "borderColor": "#467D78"
           },
           "children": [
@@ -1377,7 +1377,7 @@
             "padding": 0,
             "borderWidth": 1,
             "bgColor": "#0B353E",
-            "radius": 17,
+            "radius": 19,
             "borderColor": "#467D78"
           },
           "children": [
@@ -1482,7 +1482,7 @@
             "padding": 0,
             "borderWidth": 1,
             "bgColor": "#0B353E",
-            "radius": 17,
+            "radius": 19,
             "borderColor": "#467D78"
           },
           "children": [
@@ -1587,7 +1587,7 @@
             "padding": 0,
             "borderWidth": 1,
             "bgColor": "#0B353E",
-            "radius": 17,
+            "radius": 19,
             "borderColor": "#467D78"
           },
           "children": [
@@ -1692,7 +1692,7 @@
             "padding": 0,
             "borderWidth": 1,
             "bgColor": "#0B353E",
-            "radius": 17,
+            "radius": 19,
             "borderColor": "#467D78"
           },
           "children": [
@@ -1797,7 +1797,7 @@
             "padding": 0,
             "borderWidth": 1,
             "bgColor": "#0B353E",
-            "radius": 17,
+            "radius": 19,
             "borderColor": "#467D78"
           },
           "children": [
@@ -1911,16 +1911,16 @@
           "id": "stockStatus",
           "placement": {
             "mode": "absolute",
-            "x": 138,
-            "y": 30,
-            "width": 218,
-            "height": 29
+            "x": 214,
+            "y": 24,
+            "width": 242,
+            "height": 34
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 19,
+            "fontSize": 20,
             "textColor": "#85F3DC",
-            "textAlign": "center"
+            "textAlign": "right"
           },
           "labelProps": {
             "text": ""

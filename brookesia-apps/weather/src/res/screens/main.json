@@ -4828,10 +4828,10 @@
       "id": "compact_return",
       "placement": {
         "mode": "absolute",
-        "x": 359,
-        "y": 8,
-        "width": 98,
-        "height": 35
+        "x": 354,
+        "y": 14,
+        "width": 102,
+        "height": 56
       },
       "commonProps": {
         "scrollable": false,
@@ -4842,7 +4842,7 @@
         "bgColor": "${color.surface.muted}",
         "borderColor": "${color.border.default}",
         "borderWidth": 1,
-        "radius": 14,
+        "radius": 19,
         "padding": 0
       },
       "children": [
@@ -4851,10 +4851,10 @@
           "id": "text",
           "placement": {
             "mode": "absolute",
-            "x": 0,
-            "y": 6,
+            "x": 2,
+            "y": 13,
             "width": 98,
-            "height": 24
+            "height": 30
           },
           "labelProps": {
             "text": "总览"
@@ -4864,7 +4864,7 @@
           },
           "style": {
             "textColor": "${color.text.default}",
-            "fontSize": 16,
+            "fontSize": 20,
             "textAlign": "center"
           }
         }
@@ -4907,10 +4907,10 @@
           "id": "back",
           "placement": {
             "mode": "absolute",
-            "x": 26,
-            "y": 12,
-            "width": 70,
-            "height": 46
+            "x": 24,
+            "y": 14,
+            "width": 82,
+            "height": 56
           },
           "commonProps": {
             "scrollable": false,
@@ -4920,7 +4920,7 @@
             "bgColor": "${color.surface.muted}",
             "borderColor": "${color.border.default}",
             "borderWidth": 0,
-            "radius": 17,
+            "radius": 19,
             "padding": 0
           },
           "children": [
@@ -4929,10 +4929,10 @@
               "id": "text",
               "placement": {
                 "mode": "absolute",
-                "x": 0,
-                "y": 8,
-                "width": 70,
-                "height": 31
+                "x": 2,
+                "y": 12,
+                "width": 78,
+                "height": 32
               },
               "labelProps": {
                 "text": "返回"
@@ -4942,7 +4942,7 @@
               },
               "style": {
                 "textColor": "${color.text.default}",
-                "fontSize": 20,
+                "fontSize": 22,
                 "textAlign": "center"
               }
             }
@@ -4959,10 +4959,10 @@
           "id": "title",
           "placement": {
             "mode": "absolute",
-            "x": 105,
-            "y": 19,
-            "width": 150,
-            "height": 37
+            "x": 119,
+            "y": 21,
+            "width": 145,
+            "height": 42
           },
           "labelProps": {
             "text": "天气"
@@ -4981,10 +4981,10 @@
           "id": "city",
           "placement": {
             "mode": "absolute",
-            "x": 298,
-            "y": 12,
-            "width": 156,
-            "height": 46
+            "x": 286,
+            "y": 14,
+            "width": 170,
+            "height": 56
           },
           "dropdownProps": {
             "options": [
@@ -5001,8 +5001,8 @@
             "textColor": "${color.text.default}",
             "borderColor": "${color.border.default}",
             "borderWidth": 0,
-            "radius": 17,
-            "fontSize": 28,
+            "radius": 19,
+            "fontSize": 24,
             "padding": 5
           },
           "events": [
@@ -5018,9 +5018,9 @@
           "placement": {
             "mode": "absolute",
             "x": 26,
-            "y": 63,
+            "y": 74,
             "width": 428,
-            "height": 342
+            "height": 322
           },
           "commonProps": {
             "clickable": false,
@@ -5038,7 +5038,7 @@
                 "x": 0,
                 "y": 0,
                 "width": 428,
-                "height": 167
+                "height": 163
               },
               "commonProps": {
                 "scrollable": false,
@@ -5048,7 +5048,7 @@
                 "bgColor": "${color.surface.raised}",
                 "borderColor": "${color.border.default}",
                 "borderWidth": 0,
-                "radius": 17,
+                "radius": 21,
                 "padding": 0
               },
               "children": [
@@ -5108,7 +5108,7 @@
                   "placement": {
                     "mode": "absolute",
                     "x": 20,
-                    "y": 134,
+                    "y": 132,
                     "width": 392,
                     "height": 28
                   },
@@ -5155,9 +5155,9 @@
               "placement": {
                 "mode": "absolute",
                 "x": 0,
-                "y": 179,
+                "y": 171,
                 "width": 428,
-                "height": 163
+                "height": 151
               },
               "commonProps": {
                 "scrollable": false,
@@ -5167,7 +5167,7 @@
                 "bgColor": "${color.surface.base}",
                 "borderColor": "${color.border.default}",
                 "borderWidth": 0,
-                "radius": 17,
+                "radius": 21,
                 "padding": 0
               },
               "children": [
@@ -5535,10 +5535,10 @@
           "id": "source",
           "placement": {
             "mode": "absolute",
-            "x": 26,
-            "y": 426,
-            "width": 212,
-            "height": 32
+            "x": 24,
+            "y": 414,
+            "width": 205,
+            "height": 36
           },
           "labelProps": {
             "text": ""
@@ -5548,7 +5548,7 @@
           },
           "style": {
             "textColor": "${color.text.muted}",
-            "fontSize": 16,
+            "fontSize": 17,
             "textAlign": "left"
           },
           "bindings": {
@@ -5560,10 +5560,10 @@
           "id": "refresh",
           "placement": {
             "mode": "absolute",
-            "x": 240,
-            "y": 415,
-            "width": 91,
-            "height": 48
+            "x": 238,
+            "y": 402,
+            "width": 92,
+            "height": 56
           },
           "commonProps": {
             "scrollable": false,
@@ -5573,7 +5573,7 @@
             "bgColor": "${color.surface.muted}",
             "borderColor": "${color.border.default}",
             "borderWidth": 0,
-            "radius": 17,
+            "radius": 19,
             "padding": 0
           },
           "children": [
@@ -5582,10 +5582,10 @@
               "id": "text",
               "placement": {
                 "mode": "absolute",
-                "x": 0,
-                "y": 8,
-                "width": 91,
-                "height": 32
+                "x": 2,
+                "y": 13,
+                "width": 88,
+                "height": 30
               },
               "labelProps": {
                 "text": "刷新"
@@ -5613,9 +5613,9 @@
           "placement": {
             "mode": "absolute",
             "x": 340,
-            "y": 415,
-            "width": 114,
-            "height": 48
+            "y": 402,
+            "width": 116,
+            "height": 56
           },
           "commonProps": {
             "scrollable": false,
@@ -5625,7 +5625,7 @@
             "bgColor": "${color.surface.muted}",
             "borderColor": "${color.border.default}",
             "borderWidth": 0,
-            "radius": 17,
+            "radius": 19,
             "padding": 0
           },
           "children": [
@@ -5634,10 +5634,10 @@
               "id": "text",
               "placement": {
                 "mode": "absolute",
-                "x": 0,
-                "y": 8,
-                "width": 114,
-                "height": 32
+                "x": 2,
+                "y": 13,
+                "width": 112,
+                "height": 30
               },
               "labelProps": {
                 "text": "24 小时"

@@ -160,6 +160,8 @@ ctx.brookesia_app.on_action('shelf');
 assert.equal(texts['/main/library/page'],'8 / 8');
 ctx.brookesia_app.on_action('shelfNext');
 assert.equal(texts['/main/library/page'],'1 / 8');
+const thumb=i=>calls.filter(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/library/row'+i+'/cover').at(-1).a.Src;
+for(let i=0;i<4;i++)assert.equal(thumb(i),Array.from(distinct.values())[i]);
 ctx.brookesia_app.on_action('story2');
 assert.equal(state.path,tracks[2].path);
 assert.equal(texts['/main/player/chapter'],actualCases[2][1]);
@@ -221,6 +223,13 @@ for(const speed of [1.25,1.5,2,0.5,0.75,1]){
 }
 assert.equal(calls.filter(c=>c.n==='Play').length,playsBeforeSpeed,'Speed changes must not restart the story');
 state={...state,speed:0.75};ctx.brookesia_app.on_timer();assert.equal(texts['/main/more/speed/label'],'0.75x','Phone speed changes must reach the open device UI');
+for(const [action,path] of [['timer','sleep'],['more','more']]){
+ for(const [suffix,hidden] of [['','false'],['Back','true']]){
+  ctx.brookesia_app.on_action(action+suffix);
+  const a=calls.filter(c=>c.n==='SetBinding'&&c.a.Path==='/main/'+path&&c.a.Key==='hidden').at(-1);
+  assert.equal(a.a.Value,hidden);
+ }
+}
 console.log('Playback speed passed: default 1x, all six rates, cycling without restart and remote synchronization.');
 
 desktopTheme=1;ctx.brookesia_app.on_timer();assert(calls.some(c=>c.n==='SetBinding'&&c.a.Path==='/main'&&c.a.Value==='#071626'),'Coast desktop theme must reach the app background');

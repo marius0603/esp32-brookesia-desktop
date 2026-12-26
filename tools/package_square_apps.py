@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 import zipfile
 
+if __package__:
+    from . import build_device_ui
+else:
+    import build_device_ui
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
     'square-home/control': ('settings', ['screens/settings_home.json']),
@@ -35,7 +40,11 @@ def package(src, versions, hashes):
         elif path.suffix == '.js':
             data = data.replace(b'\r\n', b'\n')
         files[name] = data
-    for image in read(src / 'res/images/index.json')['images']:
+    images = 'res/images/index.json'
+    if info['visible']:
+        assert images in files, ident
+    entries = json.loads(files[images])['images'] if images in files else []
+    for image in entries:
         if image['src'].startswith('/littlefs/themes/'):
             continue
         assert 'res/images/' + image['src'] in files, image['id']
@@ -43,19 +52,21 @@ def package(src, versions, hashes):
     print(ident, version, len(files), 'files')
 
 
-def native(hashes):
-    dest = 'packages/resources/square-suite-v1.zip'
-    files = {}
-    manifest = {'firmware': ['0.8.3-s3.101', '0.8.3-s3.102', '0.8.3-s3.103'], 'files': {}}
+def original_resources():
     for group, (ident, names) in SOURCES.items():
         for name in names:
             path = f'{group}/{name}'
-            data = (ROOT / 'packages/resources' / path).read_bytes()
-            files[path] = data
-            manifest['files'][path] = {
-                'target': f'/littlefs/apps/brookesia.general.{ident}/res/{name}',
-                'sha256': hashlib.sha256(data).hexdigest(),
-            }
+            target = f'/littlefs/apps/brookesia.general.{ident}/res/{name}'
+            yield path, target, (ROOT / 'packages/resources' / path).read_bytes()
+
+
+def native(hashes, dest, resources):
+    files = {}
+    manifest = {'firmware': ['0.8.3-s3.101', '0.8.3-s3.102', '0.8.3-s3.103'], 'files': {}}
+    for path, target, payload in resources:
+        assert path not in files
+        files[path] = payload
+        manifest['files'][path] = {'target': target, 'sha256': hashlib.sha256(payload).hexdigest()}
     files['manifest.json'] = (json.dumps(manifest, indent=2) + '\n').encode()
     write_archive(dest, files, hashes)
     print(dest, len(manifest['files']), 'resources')
@@ -77,17 +88,22 @@ def write_archive(dest, files, hashes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folders', nargs='*', help='Optional list of brookesia-apps subdirectories')
-    folders = parser.parse_args().folders
+    parser.add_argument('--native-only', action='store_true', help='Build only the current native overlay')
+    args = parser.parse_args()
+    folders = args.folders
+    if args.native_only and folders:
+        parser.error('Choose folders or --native-only')
     versions = read(ROOT / 'versions.json')['apps']
     sums = ROOT / 'packages/SHA256.json'
     hashes = read(sums)
     for src in sorted((ROOT / 'brookesia-apps').glob('*/src')):
-        if folders and src.parent.name not in folders:
+        if args.native_only or (folders and src.parent.name not in folders):
             continue
-        if read(src / 'manifest.json')['package']['visible']:
-            package(src, versions, hashes)
+        package(src, versions, hashes)
     if not folders:
-        native(hashes)
+        if not args.native_only:
+            native(hashes, 'packages/resources/square-suite-v1.zip', original_resources())
+        native(hashes, build_device_ui.PACKAGE, build_device_ui.resources())
     sums.write_bytes((json.dumps(hashes, indent=2, ensure_ascii=False) + '\n').encode())
 
 

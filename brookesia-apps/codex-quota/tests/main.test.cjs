@@ -4,7 +4,7 @@ const source=code.replace(/\n\}\)\(\);\s*$/,'\nglobalThis.__test = expression =>
 const screen=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/res/screens/main.json'),'utf8'));
 const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/manifest.json'),'utf8'));
 assert.equal(manifest.package.name.zh_CN,'额度显示');
-for(const card of screen.children.filter(n=>n.id.startsWith('card_')))assert.equal(card.children[0].style.fontSize,27);
+for(const card of screen.children.filter(n=>n.id.startsWith('card_')))assert.equal(card.children[0].style.fontSize,28);
 assert.deepEqual(fs.readFileSync(path.join(__dirname,'../src/res/images/launcher_icon.png')),fs.readFileSync(path.join(__dirname,'../../../themes/cartoon-q-v1/flash-fallback/quota.png')));
 const views=new Set();
 function indexViews(node,parent=''){const p=parent+'/'+node.id;views.add(p);for(const child of node.children||[])indexViews(child,p);}

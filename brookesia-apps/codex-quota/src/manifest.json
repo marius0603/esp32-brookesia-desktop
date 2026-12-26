@@ -5,7 +5,7 @@
       "en": "Quota Display",
       "zh_CN": "额度显示"
     },
-    "version": "0.2.7",
+    "version": "0.2.8",
     "visible": true,
     "systems": [
       "super"

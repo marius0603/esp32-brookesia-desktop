@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), sharp = require('sharp');
 const ink='#F3F6ED', muted='#A7B2A9', base='#101714', tile='#1B271F', dark='#081C2C';
-const mint='#86E5D1', honey='#FFCE7B', sky='#A7C2FF', iris='#C4B5FF';
+const mint='#86E5D1', honey='#FFCE7B', sky='#A7C2FF';
 const font='${font.zh_CN}', titleFont='${font.audiobook_title}';
 const place=(x,y,width,height)=>({mode:'absolute',x,y,width,height});
 const fill=(bgColor,radius=0)=>({padding:0,borderWidth:0,radius,...(bgColor?{bgOpacity:255,bgColor}:{bgOpacity:0})});
@@ -32,8 +32,8 @@ function button(id,action,x,y,w,h,children,bg=tile,r=19){
 function key(id,action,text,x,y,w,h,color=ink,bg=tile,size=24){
   return button(id,action,x,y,w,h,[label('label',text,3,Math.floor((h-size-10)/2),w-6,size+10,size,color)],bg);
 }
-function bottom(id,action,x,icon,text){
-  return button(id,action,x,400,138,58,[image('icon',icon,18,16,26),label('label',text,49,12,83,34,22)]);
+function bottom(id,action,x,icon,text,y=400){
+  return button(id,action,x,y,138,58,[image('icon',icon,18,16,26),label('label',text,49,12,83,34,22)]);
 }
 function screen(children){
   return {type:'viewScreen',id:'main',commonProps:{scrollable:false},style:{bgColor:base,padding:0,borderWidth:0},
@@ -104,9 +104,9 @@ function bookScreen(){
     box('player',24,81,432,188,[...heading('chapter','cover_book','status',mint),
       secondary('mark','mark','书签','ui_mark'),dots('more'),...timeline(mint)]),
     box('transport',0,279,480,110,transport(mint,55)),
-    box('tools',0,400,480,58,[bottom('shelf','shelf',24,'ui_list','书架'),
-      bottom('mode','playMode',171,'mode_sequence','顺序'),
-      bottom('sleep','timer',318,'ui_moon','定时')].map(b=>{b.placement.y=0;return b;})),
+    box('tools',0,400,480,58,[bottom('shelf','shelf',24,'ui_list','书架',0),
+      bottom('mode','playMode',171,'mode_sequence','顺序',0),
+      bottom('sleep','timer',318,'ui_moon','定时',0)]),
     listPage(true),
     overlay('more',[...top('播放设置','moreBack'),
       label('rate','播放速度',28,112,400,38,24,muted,'left'),
@@ -137,9 +137,9 @@ function songScreen(){
       toggle(box('night',12,0,456,321,[],'#211C39',26)),
       box('detail',24,8,432,188,[...heading('title','cover_nursery','count',honey),
         secondary('collections','collections','专区','ui_list'),dots('credits'),...timeline(honey)]),
-      ...transport(honey,261),bottom('songs','songs',24,'ui_list','选歌'),
-      bottom('mode','mode',171,'mode_sequence','顺序'),bottom('sleepButton','sleep',318,'ui_moon','定时')
-    ].map(n=>{if(n.placement.y===400)n.placement.y-=73;return n;})),false),
+      ...transport(honey,261),bottom('songs','songs',24,'ui_list','选歌',327),
+      bottom('mode','mode',171,'mode_sequence','顺序',327),bottom('sleepButton','sleep',318,'ui_moon','定时',327)
+    ]),false),
     shade,
     overlay('collections',[...top('音乐专区','zonesBack'),zone('nursery',95),zone('lullaby',235),
       key('sources','sources','音乐来源',120,395,240,58,muted)]),

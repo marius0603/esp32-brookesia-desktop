@@ -12,7 +12,7 @@ from maintenance_client import SharedPowerDiagnosticClient
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / 'codex-quota-monitor/runtime'
-NATIVE_PACKAGE = 'packages/resources/square-suite-v1.zip'
+NATIVE_PACKAGE = 'packages/resources/square-suite-v2.zip'
 SUPPORTED = ['0.8.3-s3.101', '0.8.3-s3.102', '0.8.3-s3.103']
 CHILD = 'local.childmode'
 SHELL = 'brookesia.system.super.shell'
@@ -54,7 +54,6 @@ def delta(ident, old, new):
 
 
 def native_files():
-    hashes = loads('tools/build-inputs.json')['sha256']
     files = {}
     path = ROOT / NATIVE_PACKAGE
     if hashlib.sha256(path.read_bytes()).hexdigest() != loads('packages/SHA256.json')[NATIVE_PACKAGE]:
@@ -65,9 +64,12 @@ def native_files():
         for name, entry in manifest['files'].items():
             data = archive.read(name)
             digest = hashlib.sha256(data).hexdigest()
-            assert digest == entry['sha256'] == hashes['packages/resources/' + name], name
+            assert digest == entry['sha256'], name
             target = entry['target']
-            assert target.startswith('/littlefs/apps/brookesia.general.') and '..' not in target
+            folder, app, rel = name.split('/', 2)
+            assert folder == 'square-ui-v2' and app in {'settings', 'files', 'app_store'}
+            assert rel.endswith('.json') and '..' not in rel and '\\' not in rel and not rel.startswith('/')
+            assert target == f'/littlefs/apps/brookesia.general.{app}/res/{rel}'
             assert target not in files
             files[target] = data
     return files
@@ -82,7 +84,7 @@ def main():
     if not __debug__:
         raise RuntimeError('Verification requires Python assertions')
     versions = loads('versions.json')['apps']
-    targets = set(args.only or [k for k in versions if k != 'local.quickcontrols'] + ['native'])
+    targets = set(args.only or list(versions) + ['native'])
     assert targets <= set(versions) | {'native'}
     stamp = str(time.time_ns())
     base = '/sdcard/resource-backups/suite-' + stamp

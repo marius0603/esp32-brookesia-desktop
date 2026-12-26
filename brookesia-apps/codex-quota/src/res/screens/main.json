@@ -19,16 +19,16 @@
       },
       "placement": {
         "mode": "absolute",
-        "x": 225,
-        "y": 21,
-        "width": 222,
-        "height": 42
+        "x": 226,
+        "y": 14,
+        "width": 230,
+        "height": 56
       },
       "style": {
         "bgColor": "#172a28",
         "borderColor": "#263851",
         "borderWidth": 0,
-        "radius": 15,
+        "radius": 22,
         "padding": 0
       },
       "events": [
@@ -88,7 +88,7 @@
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 14,
+            "fontSize": 18,
             "textColor": "#91dfbb"
           },
           "bindings": {
@@ -112,9 +112,9 @@
       },
       "placement": {
         "mode": "absolute",
-        "x": 26,
+        "x": 24,
         "y": 78,
-        "width": 428,
+        "width": 432,
         "height": 178
       },
       "style": {
@@ -138,7 +138,7 @@
           "style": {
             "textColor": "#edf2f8",
             "font": "${font.zh_CN}",
-            "fontSize": 27,
+            "fontSize": 28,
             "textAlign": "left"
           },
           "labelProps": {
@@ -942,9 +942,9 @@
       },
       "placement": {
         "mode": "absolute",
-        "x": 26,
+        "x": 24,
         "y": 272,
-        "width": 428,
+        "width": 432,
         "height": 178
       },
       "style": {
@@ -968,7 +968,7 @@
           "style": {
             "textColor": "#edf2f8",
             "font": "${font.zh_CN}",
-            "fontSize": 27,
+            "fontSize": 28,
             "textAlign": "left"
           },
           "labelProps": {
@@ -1774,15 +1774,15 @@
       },
       "style": {
         "font": "${font.zh_CN}",
-        "fontSize": 27,
+        "fontSize": 28,
         "textColor": "${color.text.default}",
         "textAlign": "left"
       },
       "placement": {
         "mode": "absolute",
-        "x": 32,
-        "y": 20,
-        "width": 184,
+        "x": 24,
+        "y": 21,
+        "width": 190,
         "height": 43
       }
     }

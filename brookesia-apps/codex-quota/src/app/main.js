@@ -75,7 +75,7 @@ function persistState(){
     sampled_at:data?data.sampled_at:0,primary_remaining:primaryUsed===null?null:100-primaryUsed,
     secondary_remaining:secondaryUsed===null?null:100-secondaryUsed,stale:isStale,animation_frames:frames,
     primary_x:pacX(primaryUsed),secondary_x:pacX(secondaryUsed),request_id:requestId,
-    responded:responded,status:cache.status,theme:theme,ui_version:'0.2.7'})});}catch(_){}
+    responded:responded,status:cache.status,theme:theme,ui_version:'0.2.8'})});}catch(_){}
 }
 function animate(){
   if(paused||!data||isStale||data.status!=='ok')return;

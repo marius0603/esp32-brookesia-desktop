@@ -117,8 +117,6 @@ class HomeLayouts(unittest.TestCase):
                 self.assertEqual(image.read(name), overlay.read(name))
         for src in (ROOT/'brookesia-apps').glob('*/src'):
             package = json.loads((src/'manifest.json').read_bytes())['package']
-            if not package['visible']:
-                continue
             name, version = package['id'], package['version']
             self.assertEqual(version, versions['apps'][name])
             path = f'packages/apps/{name}.debug.{version}.bpk'

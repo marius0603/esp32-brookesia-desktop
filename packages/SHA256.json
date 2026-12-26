@@ -236,5 +236,16 @@
   "packages/apps/local.audiobook.debug.0.3.10.bpk": "a0691cbfa5c49d44e9b0127d72b232f698c43d23bf54a09d861eaa0361fb106f",
   "packages/apps/local.nurserysongs.debug.0.1.6.bpk": "86596e32cec2bd2054decc95ec95ef1672e83c1f2e881c4bbdd97de7638a7d9c",
   "packages/apps/local.radio.debug.0.1.7.bpk": "40e5aab0fe8626d373574cd02fe29a8c85022b8262c86cfb39b329bf9b7c7271",
-  "packages/apps/local.voiceassistant.debug.0.2.6.bpk": "b1b17cdeec43e03f580d6198677f141242a1ba55d92efcccd7562db60484f695"
+  "packages/apps/local.voiceassistant.debug.0.2.6.bpk": "b1b17cdeec43e03f580d6198677f141242a1ba55d92efcccd7562db60484f695",
+  "packages/apps/local.aquarium.debug.0.1.12.bpk": "5bbcc84f745f4bad1f6f14b59883d06a6010b3c4bfb05b11340def1862a218ab",
+  "packages/apps/local.childmode.debug.0.1.9.bpk": "8af81713b1192514f229f355d6466a64e2ac4bd7e5a15afe0eae8e54dbeaf078",
+  "packages/apps/local.codex.quota.debug.0.2.8.bpk": "a1ffa6b73ec91c49c2b0bfe7077cf2fe3d3194604637f3e726ac66d3d489e811",
+  "packages/apps/local.flipclock.debug.0.2.8.bpk": "8a697de5c95ad7688b431936184a6e16208889e6b598e5c20c62e915de2423ab",
+  "packages/apps/local.gravitymaze.debug.0.1.10.bpk": "ce8407c622a73c81fea4652a0b12172074fc99a9335912093512d299037702e0",
+  "packages/apps/local.lightlearning.debug.0.1.4.bpk": "57ca91d0fe1fde797d824fc8c3f505e7a0bde05b91443129cdaa38696fe7f456",
+  "packages/apps/local.navigation.debug.0.2.4.bpk": "756b96dc0c7de2d4bb186bc790a230ef4d2deeeacddf9b0a5b3be168ea136992",
+  "packages/apps/local.quickcontrols.debug.0.1.2.bpk": "419637df5b936421e653656f883d24218739136096e8c252cbda05e326822819",
+  "packages/apps/local.virtualpet.debug.0.1.6.bpk": "8f1881d1c8991f7a8ea78cd85f7564f0f84094d3d574d79f4f1e322fcd4df9c7",
+  "packages/apps/local.weather.debug.0.2.17.bpk": "744251fe449f726011f1924902a4f6c5d8d1f4f23867e681dd283fc3236c2d68",
+  "packages/resources/square-suite-v2.zip": "93bcce31aad2c7198b3a5d394dacfcb86d993bdd7e49074e81df925036820ad5"
 }

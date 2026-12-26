@@ -62,6 +62,8 @@ for(const stage of ['Starting','Uploading']){
  ctx.brookesia_app.on_action('talk');assert.equal(calls.filter(c=>c.n==='StartListening').length,before);
 }
 state={state:'Speaking',active:true,channel:true,user_text:'你好',answer:'你好，我是小马。'};ctx.brookesia_app.on_timer();
+assert.equal(orb(),'ui_orb_speak');
+assert.equal(values['/main/meter:hidden'],'true');
 assert.equal(values['/main/conversation/welcome:hidden'],'true');
 assert.equal(values['/main/conversation/answer:hidden'],'false');
 assert.equal(texts['/main/conversation/user'],'你：你好');

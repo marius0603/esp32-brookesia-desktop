@@ -5,7 +5,7 @@
       "en": "Flip Clock",
       "zh_CN": "翻页时钟"
     },
-    "version": "0.2.7",
+    "version": "0.2.8",
     "visible": true,
     "systems": [
       "super"

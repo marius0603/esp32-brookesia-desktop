@@ -1583,7 +1583,7 @@
           "placement": {
             "mode": "absolute",
             "x": 218,
-            "y": 12,
+            "y": 16,
             "width": 44,
             "height": 33
           },
@@ -1606,8 +1606,8 @@
           "id": "battery",
           "placement": {
             "mode": "absolute",
-            "x": 393,
-            "y": 12,
+            "x": 390,
+            "y": 15,
             "width": 48,
             "height": 36
           },
@@ -1837,7 +1837,7 @@
             "x": 191,
             "y": 465,
             "width": 9,
-            "height": 8
+            "height": 7
           },
           "commonProps": {
             "scrollable": false,
@@ -1864,7 +1864,7 @@
             "x": 232,
             "y": 465,
             "width": 9,
-            "height": 8
+            "height": 7
           },
           "commonProps": {
             "scrollable": false,
@@ -1891,7 +1891,7 @@
             "x": 273,
             "y": 465,
             "width": 9,
-            "height": 8
+            "height": 7
           },
           "commonProps": {
             "scrollable": false,

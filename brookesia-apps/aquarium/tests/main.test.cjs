@@ -16,7 +16,7 @@ function visit(node, parent = '') {
 visit(screen);
 assert.equal(views.get('/main/water').placement.height, 440);
 const bookButton = views.get('/main/book').placement;
-assert.deepEqual(bookButton, { mode: 'absolute', x: 24, y: 21, width: 86, height: 51 });
+assert.deepEqual(bookButton, { mode: 'absolute', x: 24, y: 14, width: 92, height: 56 });
 assert(!views.has('/main/light') && !actions.has('light'));
 assert.equal(views.get('/main/sheet').commonProps.hidden, true);
 assert(!views.has('/main/sheet/toggle') && !actions.has('toggle'));

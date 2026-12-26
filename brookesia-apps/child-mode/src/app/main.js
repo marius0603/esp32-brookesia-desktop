@@ -29,7 +29,7 @@ function renderChannels(){
  text('channels/channel_next/label',pages>1?'下一页 '+(stationPage+1)+'/'+pages:'第 1 页');
 }
 function render(){
- text('title',page==='gate'?'家长验证':page==='channels'?'电台白名单':'儿童模式');
+ text('title',page==='gate'?'家长验证':page==='channels'?'电台白名单':page==='times'?'休息时间':page==='apps'?'应用管理':'儿童模式');
  if(page==='gate'){
   text('gate/dots',pin?new Array(pin.length+1).join('* '):'------');
   let prompt=purpose==='change'?(first?'再次输入新 PIN':'设置新的六位 PIN'):
