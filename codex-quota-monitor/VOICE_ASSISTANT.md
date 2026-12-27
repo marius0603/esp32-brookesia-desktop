@@ -1,12 +1,32 @@
-# 小马助手 0.2.2
+# 小马助手 0.2.6
 
 设备应用名称为“小马助手”，应用ID继续使用 `local.voiceassistant`。
-当前电脑模式依赖s3.25原生服务，Qwen3-ASR → DS云端 → Qwen3-TTS的配置见
+电脑模式沿用 s3.25 引入的原生服务，Qwen3-ASR → DS云端 → Qwen3-TTS的配置见
 [电脑语音桥接](../pc-voice-bridge/README.md)。也可切换既有小智服务。
+
+## 小智模式的回答播放（s3.104）
+
+适用于已经装好小马助手的设备。按[应用分区更新流程](RESOURCE_MONITOR.md)备份整机后安装 [s3.104](../packages/firmware/brookesia-0.8.3-s3.104-app-only.zip)。从 s3.103 升级时无需重装应用、桌面或 SD 资源。电脑模式的语音桥接保持原样。
+
+- 收到首包后等 10 帧完成解码或 600 毫秒，先到者为准。按每包 60 毫秒匀速到达估算，第一包到第十包约 540 毫秒。收到结束信号后，短回答和尾音不再等满 10 帧。
+- 保留原有的 96 个压缩包队列。核心 0 上的解码任务将音频直接写入外部内存中的 12 个 PCM 缓冲槽，核心 1 上的独立输出任务按顺序取用。每个槽最大 7680 字节，已开始输出的槽在扬声器写完之前不会复用。录音和回答期间暂停 Wi-Fi 省电，结束或中断后恢复先前设置。
+- 播放中队列耗尽且距上次写完已达 90 毫秒时，等到 6 帧完成解码或自进入补缓冲起满 360 毫秒再继续。长时间断网仍可能听到停顿。点击说话开始新一轮时清空旧缓冲。
+- 读取 `VoiceAssistant.GetState` 的 `prefill_ms`（首包至首次送往扬声器）、`first_play_ms`（提交至首次写完）、`max_packet_gap_ms`（最长收包间隔）、`max_playback_gap_ms`（两次写完的最长间隔）、`max_feed_gap_us`（上次写完到下次开始写的最大微秒数）、`playback_refills`（补缓冲次数）和 `turn_played_packets`（本轮写完的包数）。写入间隔用于定位调度延迟，实际听感仍需人耳确认。诊断只保留数值，避免保存包含问答内容的完整状态。
+- 在电脑上用 C++17 或更高版本编译运行 [voice_playout_static.cpp](../tests/voice_playout_static.cpp)。120 帧模拟流中加入三次 360 毫秒收包间隔，逐包取用的最长间隔为 360 毫秒，缓冲后为 60 毫秒。另测短回答、启动时限、补缓冲、尾音和重置。实机可在桌面运行 `python codex-quota-monitor/tools/verify_voice_codec.py --port COM3`，端口按实际连接调整。自检不录音、不上传、不出声。
+
+### 实机复测
+
+1. 等桌面加载完毕，退出占用音频的应用。运行 `python codex-quota-monitor/tools/verify_voice_playout.py --port COM3`。设备把一个本地生成的 Opus 测试包重复送入正常的播放队列 84 次，在第 30 和 60 帧附近各暂停投递 5 帧，再集中补发。中途还会暂停一次解码供给 180 毫秒。PCM 在写入扬声器之前清零。检查收包空档至少为 280 毫秒、全部帧写完、没有再次缓冲、最大写完间隔小于 100 毫秒。
+2. 打开小马助手，切到小智模式。点“说话”，请它讲一个三句话的小故事，再点“发送”。连续听完，留意词语中间的停顿。空闲会话过期时先点“重试”。可在回答后查看本轮统计，再试一次短问答或打断重说。
+
+### s3.104 实机记录
+
+- 调试版的一轮小智回答收到了 161 包，全部写完。收包最长间隔 73 毫秒，单次解码最长约 179 毫秒，两次写完的最长间隔 192 毫秒。听感仍偶有停顿，因此将扬声器输出独立到另一核心。
+- 发布包的两轮静音自检各写完 84 帧。两轮最长收包间隔均为 361 毫秒，最长写完间隔均为 64 毫秒。上次写完至下次开始写的最大间隔分别为 1318 和 1185 微秒，均未触发补缓冲。编解码自检两轮各 120 帧通过。静音测试和在线回答的输入不同，需另行试听。
 
 ## 简洁界面与使用
 
-顶部显示名称及连接/聆听/上传/回答状态；中间卡片在待机时显示Q版头像与问候，
+当前安装包为 [小马助手 0.2.6](../packages/apps/local.voiceassistant.debug.0.2.6.bpk)。顶部显示连接、聆听、上传和回答状态。中间卡片在待机时显示头像与问候，
 对话时显示识别文字和回答摘要。只保留“说话/发送”主按钮和电脑/小智模式切换。
 已移除连接/断开、停止、录音测试、音量加减按钮及“点击说话”等常驻说明。
 音量由实体键调节，界面显示当前值；勿扰时显示保存音量与静音标记。
@@ -17,12 +37,14 @@
 4. 网络失败后主按钮提供连接入口；小智首次绑定时卡片显示激活码及xiaozhi.me。
 5. 真实错误或小智会话栈保护信息仍显示；需要重建会话时可离开后重新打开。
 
+### 历史预览与安装记录（0.2.2）
+
 ![待机预览](../brookesia-apps/voice-assistant/assets/xiaoma-ready-preview.png)
 
 ![对话预览](../brookesia-apps/voice-assistant/assets/xiaoma-conversation-preview.png)
 
 预览根据应用JSON布局及实际JS脚本生成，使用模拟状态、文字与音量，不是设备截图。
-安装包为 `packages/apps/local.voiceassistant.debug.0.2.2.bpk`。
+当时的安装包为 `packages/apps/local.voiceassistant.debug.0.2.2.bpk`。
 2026-10-27实机已安装并重启，桌面名称及0.2.2版本正确，应用运行且公网通道就绪；
 启动未采集麦克风，保留原模式、配对令牌、10篇故事及90%音量。
 原临时公网入口失效后重建，并通过USB更新地址；修复启动横幅中的管理页链接被误识别为入口的问题。
@@ -54,7 +76,7 @@ node brookesia-apps/voice-assistant/tests/main.test.cjs
 
 没有启用完整 AFE/视频处理链。ES7210 原始数据按 HAL 的位宽、声道及 `mic_layout` 转成 16kHz/16位单声道，
 以 60ms/24kbps Opus 上传。下行 Opus 固定解码为 16kHz 单声道播放，可处理不同编码采样率的 Opus。
-网络回调只复制压缩包到有界 PSRAM 队列，工作任务负责解码和播放。队列溢出会终止会话并提示错误。
+网络回调只复制压缩包到有界 PSRAM 队列，解码和播放由独立任务处理。队列溢出会终止会话并提示错误。
 录音、等待、播放、连接均可取消；网络调用完成前可能短暂显示“正在关闭连接”，界面不等待它结束。
 字幕保留当前句，用户文本和回答长度均设上限，不持久化历史。
 
@@ -65,7 +87,7 @@ node brookesia-apps/voice-assistant/tests/main.test.cjs
 
 ## 接口
 
-`VoiceAssistant`：`Connect`、`Disconnect`、`StartListening`、`StopListening`、`Interrupt`、`TestMicrophone`、`TestCodec`、`GetState`。
+`VoiceAssistant`：`Connect`、`Disconnect`、`StartListening`、`StopListening`、`Interrupt`、`TestMicrophone`、`TestCodec`、`GetState`、`TestSpeaker`、`TestPlayout`。
 `GetState` 包括激活码、连接状态、当前字幕、音量电平、采集帧数、上下行包数、播放字节数和麦克风峰值。
 还包括栈总量、峰值用量、最低余量、40KiB 阈值、保护是否触发，以及自动结束原因（`stack_limit` / `duration` / `manual`）。
 另提供控制任务的内部栈余量。服务的处理函数必须严格按 schema 顺序注册，框架不会根据兼容写法中的函数名称重新排序。

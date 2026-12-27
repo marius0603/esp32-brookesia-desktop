@@ -1,4 +1,5 @@
 #include "voice_assistant.hpp"
+#include "voice_playout.hpp"
 #include "../audio_ownership.hpp"
 #include "../offline_voice/offline_voice.hpp"
 #include "../child_mode/child_mode.hpp"
@@ -35,6 +36,13 @@ constexpr int RATE = 16000, FRAME = 960, PACKET_MAX = 1500, QUEUE_SIZE = 96;
 constexpr uint32_t VOICE_STACK_BYTES = 48 * 1024;
 constexpr uint32_t VOICE_STACK_LIMIT_BYTES = 40 * 1024;
 constexpr uint32_t CONTROL_STACK_BYTES = 16 * 1024;
+// Only the writer touches the codec player during output. The decoder owns
+// the next uncommitted slot until it publishes it under queue_mutex_.
+constexpr size_t PCM_SLOTS=12, MAX_PCM_BYTES=7680;
+constexpr UBaseType_t DECODE_PRIORITY=CONFIG_BROOKESIA_SYSTEM_CORE_WORKER_PRIORITY+1;
+constexpr UBaseType_t OUTPUT_PRIORITY=DECODE_PRIORITY+1;
+static_assert(OUTPUT_PRIORITY<configMAX_PRIORITIES && PCM_SLOTS>=voice_playout::Playout::initial_packets);
+struct PcmSlot { uint32_t bytes; uint8_t data[MAX_PCM_BYTES]; };
 struct Packet { uint16_t len; uint8_t data[PACKET_MAX]; };
 void *psram(size_t size) { return heap_caps_calloc(1, size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT); }
 bool wifi_ready() { wifi_ap_record_t ap{}; return esp_wifi_sta_get_ap_info(&ap) == ESP_OK; }
@@ -51,7 +59,21 @@ private:
     std::mutex mutex_, queue_mutex_;
     std::string state_="Idle", message_="点击连接小智", code_, user_, answer_, error_;
     std::atomic<bool> live_{false}, cancel_{false}, connected_{false}, channel_{false}, fatal_{false};
-    std::atomic<bool> accept_audio_{false}, tts_{false};
+    std::atomic<bool> accept_audio_{false};
+    // Protected by queue_mutex_, including when the network callback runs on another core.
+    bool tts_=false, tts_stopped_=false;
+    voice_playout::Playout playout_;
+    std::atomic<uint32_t> max_decode_us_{0}, max_write_us_{0}, first_play_ms_{0};
+    wifi_ps_type_t previous_ps_=WIFI_PS_NONE;
+    bool restore_ps_=false;
+    void realtime_wifi(bool enable) {
+        if(enable) {
+            if(!restore_ps_ && esp_wifi_get_ps(&previous_ps_)==ESP_OK && previous_ps_!=WIFI_PS_NONE)
+                restore_ps_=esp_wifi_set_ps(WIFI_PS_NONE)==ESP_OK;
+        } else if(restore_ps_ && esp_wifi_set_ps(previous_ps_)==ESP_OK) {
+            restore_ps_=false;
+        }
+    }
     std::atomic<int> command_{0};
     std::atomic<uint32_t> captured_{0}, sent_{0}, received_{0}, played_{0}, level_{0}, peak_{0};
     std::atomic<uint32_t> mic0_{0}, mic1_{0};
@@ -83,6 +105,11 @@ private:
     esp_audio_err_t codec_status_=ESP_AUDIO_ERR_OK;
     uint32_t encoded_size_=0, decoded_size_=0;
     uint8_t *raw_=nullptr, *encoded_=nullptr, *decoded_=nullptr;
+    PcmSlot *slots_=nullptr;
+    size_t pcm_head_=0, pcm_depth_=0, peak_pcm_=0;
+    std::atomic<bool> writer_live_{false}, writer_stop_{false};
+    std::atomic<uint32_t> max_feed_gap_us_{0}, writer_stack_free_{0};
+    int64_t submitted_us_=0;
     int16_t *pcm_=nullptr;
     Packet *packet_=nullptr;
     void state(const char *s, const std::string &message) {
@@ -96,11 +123,24 @@ private:
         fatal_=true; accept_audio_=false;
     }
     boost::json::object snapshot() {
+        voice_playout::Playout stats;
+        size_t queued,pcm_depth,peak_pcm;
+        {
+            std::lock_guard<std::mutex> lock(queue_mutex_);
+            stats=playout_;queued=count_;pcm_depth=pcm_depth_;peak_pcm=peak_pcm_;
+        }
         std::lock_guard<std::mutex> lock(mutex_);
         return {{"state",state_},{"message",message_},{"activation_code",code_},{"user_text",user_},{"answer",answer_},
                 {"error",error_},{"active",live_.load()},{"connected",connected_.load()},{"channel",channel_.load()},
                 {"captured_frames",captured_.load()},{"sent_packets",sent_.load()},{"received_packets",received_.load()},
                 {"played_bytes",played_.load()},{"level",level_.load()},{"peak",peak_.load()},
+                {"queued_packets",queued},{"peak_buffered_packets",stats.peak_packets},
+                {"pcm_packets",pcm_depth},{"peak_pcm_packets",peak_pcm},{"max_feed_gap_us",max_feed_gap_us_.load()},
+                {"writer_stack_free_bytes",writer_stack_free_.load()},
+                {"turn_played_packets",stats.writes},{"prefill_ms",stats.prefill_ms},
+                {"max_packet_gap_ms",stats.max_packet_gap_ms},{"max_playback_gap_ms",stats.max_write_gap_ms},
+                {"playback_refills",stats.refills},{"first_play_ms",first_play_ms_.load()},
+                {"max_decode_us",max_decode_us_.load()},{"max_write_us",max_write_us_.load()},
                 {"mic0_peak",mic0_.load()},{"mic1_peak",mic1_.load()},
                 {"stack_total_bytes",VOICE_STACK_BYTES},{"stack_free_min_bytes",stack_free_min_.load()},
                 {"control_stack_total_bytes",CONTROL_STACK_BYTES},{"control_stack_free_min_bytes",control_stack_free_min_.load()},
@@ -110,20 +150,37 @@ private:
                 {"internal_free_bytes",heap_caps_get_free_size(MALLOC_CAP_INTERNAL)},
                 {"internal_largest_bytes",heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL)}};
     }
-    void clear_queue() { std::lock_guard<std::mutex> lock(queue_mutex_);head_=count_=0; }
-    bool pop() {
+    void clear_queue() {
         std::lock_guard<std::mutex> lock(queue_mutex_);
-        if (!queue_ || !count_) return false;
-        *packet_=queue_[head_];head_=(head_+1)%QUEUE_SIZE;--count_;return true;
+        head_=count_=pcm_head_=pcm_depth_=peak_pcm_=0;
+        max_feed_gap_us_=writer_stack_free_=0;
+        tts_=tts_stopped_=false;
+        playout_={};
+        max_decode_us_=max_write_us_=first_play_ms_=0;
+    }
+    PcmSlot *take_packet() {
+        std::lock_guard<std::mutex> lock(queue_mutex_);
+        if (!count_ || pcm_depth_==PCM_SLOTS) return nullptr;
+        const auto &p=queue_[head_];
+        packet_->len=p.len;memcpy(packet_->data,p.data,p.len);
+        head_=(head_+1)%QUEUE_SIZE;--count_;
+        return &slots_[(pcm_head_+pcm_depth_)%PCM_SLOTS];
+    }
+    bool drained() {
+        std::lock_guard<std::mutex> lock(queue_mutex_);
+        if(!playout_.drained(esp_timer_get_time(),count_+pcm_depth_,tts_))return false;
+        accept_audio_=false;
+        return true;
     }
     void receive(const uint8_t *data, int length) {
         if (!accept_audio_ || cancel_ || fatal_) return;
         if (length<=0 || length>PACKET_MAX) {fail("语音数据格式异常，请重新连接");return;}
         bool full=false;
         {std::lock_guard<std::mutex> lock(queue_mutex_);
-            if (!queue_) return;
+            if (!queue_ || !accept_audio_ || cancel_ || fatal_) return;
             if (count_==QUEUE_SIZE) full=true;
-            else {auto &p=queue_[(head_+count_)%QUEUE_SIZE];p.len=length;memcpy(p.data,data,length);++count_;++received_;}
+            else {auto &p=queue_[(head_+count_)%QUEUE_SIZE];p.len=length;memcpy(p.data,data,length);++count_;++received_;
+                playout_.received(esp_timer_get_time(),count_);}
         }
         if (full) fail("语音缓冲已满，请停止后重试");
     }
@@ -138,8 +195,10 @@ private:
         }
         if (event==ESP_XIAOZHI_CHAT_EVENT_CHAT_TTS_STATE && data && accept_audio_) {
             const auto *tts=static_cast<esp_xiaozhi_chat_tts_state_t *>(data);
-            if (tts->state==ESP_XIAOZHI_CHAT_TTS_STATE_START) {tts_=true;state("Speaking","正在回答");}
-            else if (tts->state==ESP_XIAOZHI_CHAT_TTS_STATE_STOP) tts_=false;
+            std::lock_guard<std::mutex> lock(queue_mutex_);
+            if (!accept_audio_) return;
+            if (tts->state==ESP_XIAOZHI_CHAT_TTS_STATE_START) {tts_=true;tts_stopped_=false;}
+            else if (tts->state==ESP_XIAOZHI_CHAT_TTS_STATE_STOP) {tts_=false;tts_stopped_=true;}
         }
     }
     std::expected<void,std::string> launch(int local_test) {
@@ -151,7 +210,7 @@ private:
         if (!local_audio::claim(local_audio::Assistant)) {live_=false;return std::unexpected("请先停止听书，再连接助手");}
         capture_read_retries_=0;
         local_test_=local_test;cancel_=false;fatal_=false;connected_=false;channel_=false;stack_free_min_=VOICE_STACK_BYTES;control_stack_free_min_=CONTROL_STACK_BYTES;codec_test_frames_=0;stack_limit_hit_=false;
-        tts_=false;accept_audio_=false;command_=0;captured_=0;sent_=0;received_=0;played_=0;level_=0;peak_=0;mic0_=0;mic1_=0;
+        accept_audio_=false;command_=0;captured_=0;sent_=0;received_=0;played_=0;level_=0;peak_=0;mic0_=0;mic1_=0;
         {std::lock_guard<std::mutex> lock(mutex_);code_.clear();user_.clear();answer_.clear();error_.clear();stop_reason_.clear();}
         state(local_test?"Testing":"Connecting",local_test?"准备本地音频测试":"正在连接小智");
         TaskHandle_t task=nullptr;
@@ -183,7 +242,8 @@ private:
                 {"TestMicrophone","Record and locally replay three seconds; no upload",{}},
                 {"TestCodec","Encode/decode synthetic audio and measure stack; no capture/upload/playback",{}},
                 {"GetState","Get assistant status",{},true,std::nullopt,FunctionReturnSchema{FunctionValueType::Object,"Assistant state"}},
-                {"TestSpeaker","Play bounded synthetic tone through assistant writer; no capture/upload",{}}};
+                {"TestSpeaker","Play bounded synthetic tone through assistant writer; no capture/upload",{}},
+                {"TestPlayout","Exercise jitter buffer and speaker with silent output; no capture/upload",{}}};
     }
     FunctionHandlerList get_function_handlers() override {
         // The framework binds by position; legacy handler names are discarded.
@@ -196,10 +256,13 @@ private:
                 BROOKESIA_SERVICE_FUNC_HANDLER_0("TestMicrophone",launch(true)),
                 BROOKESIA_SERVICE_FUNC_HANDLER_0("TestCodec",launch(2)),
                 {"GetState",[this](FunctionParameterMap &&)->FunctionResult{return {.success=true,.data=FunctionValue(snapshot())};}},
-                BROOKESIA_SERVICE_FUNC_HANDLER_0("TestSpeaker",launch(3))};
+                BROOKESIA_SERVICE_FUNC_HANDLER_0("TestSpeaker",launch(3)),
+                BROOKESIA_SERVICE_FUNC_HANDLER_0("TestPlayout",launch(4))};
     }
     void close_recorder() {if(recording_){recorder_->close();recording_=false;}level_=0;}
     void close_player() {
+        writer_stop_=true;
+        while(writer_live_)vTaskDelay(pdMS_TO_TICKS(2));
         if(playing_){if(player_->is_pa_on_off_supported())player_->set_pa_on_off(false);player_->close();playing_=false;}
     }
     bool open_player() {
@@ -250,7 +313,10 @@ private:
         if(recorders.empty()||players.empty()){fail("未找到麦克风或喇叭");return false;}
         recorder_=std::move(recorders.front());player_=std::move(players.front());
         raw_=static_cast<uint8_t *>(psram(FRAME*4*4));pcm_=static_cast<int16_t *>(psram(FRAME*2));
-        encoded_=static_cast<uint8_t *>(psram(4096));decoded_=static_cast<uint8_t *>(psram(7680));
+        encoded_=static_cast<uint8_t *>(psram(4096));
+        const size_t frames=(!local_test_ || local_test_==4)?PCM_SLOTS:1;
+        slots_=static_cast<PcmSlot *>(psram(frames*sizeof(PcmSlot)));
+        decoded_=slots_?slots_[0].data:nullptr;
         packet_=static_cast<Packet *>(psram(sizeof(Packet)));
         queue_=static_cast<Packet *>(psram(sizeof(Packet)*QUEUE_SIZE));clear_queue();
         if(!raw_||!pcm_||!encoded_||!decoded_||!packet_||!queue_){fail("语音缓冲内存不足");return false;}
@@ -264,7 +330,7 @@ private:
         while(xSemaphoreTake(codec_done_,0)==pdTRUE){}
         codec_live_=true;
         if(xTaskCreatePinnedToCoreWithCaps([](void *ctx){static_cast<VoiceAssistant *>(ctx)->codec_worker();vTaskDeleteWithCaps(nullptr);},
-               "voice_codec",VOICE_STACK_BYTES,this,4,&codec_task_,0,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT)!=pdPASS){
+               "voice_codec",VOICE_STACK_BYTES,this,DECODE_PRIORITY,&codec_task_,0,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT)!=pdPASS){
             codec_live_=false;codec_task_=nullptr;fail("无法分配语音编解码任务");return false;
         }
         if(!codec_call(CodecOp::Open)){fail("语音编解码器初始化失败");return false;}
@@ -299,11 +365,14 @@ private:
                 esp_audio_enc_out_frame_t out{};out.buffer=encoded_;out.len=4096;
                 codec_status_=esp_opus_enc_process(encoder_,&in,&out);encoded_size_=out.encoded_bytes;
             }else if(operation==CodecOp::Decode){
+                const auto before=esp_timer_get_time();
                 esp_audio_dec_in_raw_t in{};in.buffer=packet_->data;in.len=packet_->len;
-                esp_audio_dec_out_frame_t out{};out.buffer=decoded_;out.len=7680;
+                esp_audio_dec_out_frame_t out{};out.buffer=decoded_;out.len=MAX_PCM_BYTES;
                 esp_audio_dec_info_t info{};
                 codec_status_=esp_opus_dec_decode(decoder_,&in,&out,&info);decoded_size_=out.decoded_size;
-                if(codec_status_==ESP_AUDIO_ERR_OK&&in.consumed!=packet_->len)codec_status_=ESP_AUDIO_ERR_FAIL;
+                max_decode_us_=std::max(max_decode_us_.load(),uint32_t(esp_timer_get_time()-before));
+                if(codec_status_==ESP_AUDIO_ERR_OK&&(in.consumed!=packet_->len||!decoded_size_||decoded_size_>MAX_PCM_BYTES))
+                    codec_status_=ESP_AUDIO_ERR_FAIL;
             }else if(operation==CodecOp::Reset){
                 if(decoder_)codec_status_=esp_opus_dec_reset(decoder_);
             }else{
@@ -388,6 +457,112 @@ private:
         if(!cancel_)fail("激活等待超时，请重新连接获取激活码");
         return false;
     }
+    void write_pcm() {
+        int64_t previous=-1;
+        while(!writer_stop_ && !cancel_ && !fatal_){
+            PcmSlot *slot=nullptr;
+            {
+                std::lock_guard<std::mutex> lock(queue_mutex_);
+                const auto now=esp_timer_get_time();
+                if(playout_.readable(now,pcm_depth_,tts_stopped_)){
+                    slot=&slots_[pcm_head_];
+                    if(!playout_.writes)
+                        playout_.prefill_ms=uint32_t((now-playout_.first_packet_us)/1000);
+                }
+            }
+            if(!slot){vTaskDelay(pdMS_TO_TICKS(3));continue;}
+            if(writer_stop_ || cancel_ || fatal_)break;
+            // Keep the head slot counted until the blocking I2S write returns.
+            // Neither the decoder nor the network callback waits on this write.
+            const auto before=esp_timer_get_time();
+            if(previous>=0)max_feed_gap_us_=std::max(max_feed_gap_us_.load(),uint32_t(before-previous));
+            if(!player_->write_data(slot->data,slot->bytes)){fail("喇叭播放失败");break;}
+            const auto now=esp_timer_get_time();
+            max_write_us_=std::max(max_write_us_.load(),uint32_t(now-before));
+            played_+=slot->bytes;
+            {
+                std::lock_guard<std::mutex> lock(queue_mutex_);
+                playout_.written(now);
+                pcm_head_=(pcm_head_+1)%PCM_SLOTS;
+                --pcm_depth_;
+            }
+            if(previous<0){
+                first_play_ms_=uint32_t((now-submitted_us_)/1000);
+                if(!local_test_ && !writer_stop_ && !cancel_ && !fatal_)state("Speaking","正在回答");
+            }
+            previous=now;
+            writer_stack_free_=uxTaskGetStackHighWaterMark(nullptr);
+            // Give pending volume controls a chance to acquire the codec lock.
+            vTaskDelay(1);
+        }
+        writer_live_=false;
+    }
+    bool start_writer(int64_t submitted) {
+        if(!open_player())return false;
+        submitted_us_=submitted;
+        writer_stop_=false;writer_live_=true;
+        if(xTaskCreatePinnedToCore([](void *ctx){static_cast<VoiceAssistant *>(ctx)->write_pcm();vTaskDelete(nullptr);},
+                "voice_pcm",6144,this,OUTPUT_PRIORITY,nullptr,1)!=pdPASS){
+            writer_live_=false;fail("无法分配语音播放任务");return false;
+        }
+        return true;
+    }
+    bool pump_playout(int64_t &waiting) {
+        auto *slot=take_packet();
+        if(!slot)return false;
+        decoded_=slot->data;
+        if(!codec_call(CodecOp::Decode)){fail("语音解码失败");return true;}
+        if(cancel_||fatal_)return true;
+        slot->bytes=decoded_size_;
+        if(local_test_==4)memset(slot->data,0,slot->bytes);
+        {
+            std::lock_guard<std::mutex> lock(queue_mutex_);
+            ++pcm_depth_;
+            peak_pcm_=std::max(peak_pcm_,pcm_depth_);
+        }
+        if(!playing_ && !start_writer(waiting))return true;
+        waiting=esp_timer_get_time();
+        sample_stack();
+        return true;
+    }
+    void playout_test() {
+        // Reuse a synthetic Opus packet. Never open the microphone or a network
+        // session, and zero the decoded signal before handing it to the speaker.
+        if(!prepare_opus())return;
+        for(unsigned i=0;i<FRAME;++i)pcm_[i]=static_cast<int16_t>((i*1103515245u+12345u)>>18);
+        if(!codec_call(CodecOp::Encode)||!encoded_size_||encoded_size_>PACKET_MAX){
+            fail("播放自检编码失败");return;
+        }
+        constexpr unsigned frames=84;
+        const auto start=esp_timer_get_time();
+        int64_t waiting=start;
+        unsigned next=0;bool delayed=false;
+        accept_audio_=true;
+        while(!cancel_&&!fatal_){
+            if(!child_mode_voice_allowed()){disconnect();return;}
+            const auto elapsed=esp_timer_get_time()-start;
+            if(elapsed>15000000){fail("播放自检超时");return;}
+            // Hold back five packets twice, then deliver a burst. Use the same
+            // queue, double-buffered decoder and hardware writer as a reply.
+            while(next<frames){
+                const unsigned tick=next>=30 && next%30<5 ? next-next%30+5 : next;
+                if(elapsed<tick*60000LL)break;
+                receive(encoded_,encoded_size_);
+                if(++next==frames){
+                    std::lock_guard<std::mutex> lock(queue_mutex_);
+                    tts_stopped_=true;
+                }
+            }
+            // Also simulate a slow decode while the speaker has queued PCM.
+            if(next>=45 && !delayed){delayed=true;vTaskDelay(pdMS_TO_TICKS(180));}
+            if(pump_playout(waiting))continue;
+            if(next==frames && drained()){
+                if(!delayed||played_!=frames*FRAME*2){fail("播放自检帧数不符");return;}
+                state("Tested","静音播放自检完成");return;
+            }
+            vTaskDelay(pdMS_TO_TICKS(5));
+        }
+    }
     void conversation() {
         bool mqtt=false,websocket=false;
         // Let the existing SNTP service establish a valid clock for TLS verification.
@@ -421,13 +596,14 @@ private:
         params.format="opus";params.sample_rate=RATE;params.channels=1;params.frame_duration=60;
         if(esp_xiaozhi_chat_open_audio_channel(chat_,&params,nullptr,0)!=ESP_OK){fail("无法打开语音通道");return;}
         channel_=true;state("Ready","点击说话，再次点击发送");
-        int64_t started=0,waiting=0;bool answering=false;uint32_t turn_packets=0;
+        int64_t started=0,waiting=0,next_link_check=0;
+        uint32_t turn_packets=0;
         auto submit=[&](const char *reason){
             if(!recording_)return;
             close_recorder();
             {std::lock_guard<std::mutex> lock(mutex_);stop_reason_=reason;}
             if(!turn_packets){
-                accept_audio_=false;waiting=0;
+                accept_audio_=false;waiting=0;realtime_wifi(false);
                 esp_xiaozhi_chat_send_abort_speaking(chat_,ESP_XIAOZHI_CHAT_ABORT_SPEAKING_REASON_STOP_LISTENING);
                 state("Ready",stack_limit_hit_?"栈保护已触发，请重新连接":"尚未采集到语音，请再试一次");return;
             }
@@ -438,26 +614,29 @@ private:
         };
         while(!cancel_&&!fatal_){
             if(!child_mode_voice_allowed()){disconnect();break;}
-            if(!wifi_ready()){fail("Wi-Fi 已断开，请联网后重新连接");break;}
+            if(esp_timer_get_time()>=next_link_check){
+                if(!wifi_ready()){fail("Wi-Fi 已断开，请联网后重新连接");break;}
+                next_link_check=esp_timer_get_time()+500000;
+            }
             const int cmd=command_.exchange(0);
             if(cmd==1){
                 if(stack_limit_reached()){state("Ready","栈保护已触发，请重新连接");continue;}
-                accept_audio_=false;tts_=false;clear_queue();close_recorder();close_player();
+                accept_audio_=false;close_recorder();close_player();clear_queue();realtime_wifi(true);
                 codec_call(CodecOp::Reset);
                 esp_xiaozhi_chat_send_abort_speaking(chat_,ESP_XIAOZHI_CHAT_ABORT_SPEAKING_REASON_STOP_LISTENING);
                 if(!recorder_->open()){fail("无法打开麦克风");break;}recording_=true;
                 if(esp_xiaozhi_chat_send_start_listening(chat_,ESP_XIAOZHI_CHAT_LISTENING_MODE_MANUAL)!=ESP_OK){fail("开始录音失败");break;}
                 {std::lock_guard<std::mutex> lock(mutex_);user_.clear();answer_.clear();}
-                started=esp_timer_get_time();waiting=0;answering=false;turn_packets=0;state("Listening","正在聆听，点击发送");
+                started=esp_timer_get_time();waiting=0;turn_packets=0;state("Listening","正在聆听，点击发送");
             }
             if(cmd==2 || (recording_&&esp_timer_get_time()-started>30000000)){
                 submit(cmd==2?"manual":"duration");
                 if(fatal_)break;
             }
             if(cmd==3){
-                accept_audio_=false;tts_=false;close_recorder();close_player();clear_queue();codec_call(CodecOp::Reset);
+                accept_audio_=false;close_recorder();close_player();clear_queue();codec_call(CodecOp::Reset);realtime_wifi(false);
                 esp_xiaozhi_chat_send_abort_speaking(chat_,ESP_XIAOZHI_CHAT_ABORT_SPEAKING_REASON_STOP_LISTENING);
-                waiting=0;answering=false;state("Ready","已停止，点击继续说话");
+                waiting=0;state("Ready","已停止，点击继续说话");
             }
             if(recording_){
                 if(stack_limit_reached()){submit("stack_limit");continue;}
@@ -471,14 +650,9 @@ private:
                 if(limit_hit||stack_limit_reached())submit("stack_limit");
                 vTaskDelay(1);continue;
             }
-            if(pop()){
-                if(!codec_call(CodecOp::Decode)){fail("语音解码失败");break;}
-                if(!open_player())break;
-                if(!player_->write_data(decoded_,decoded_size_)){fail("喇叭播放失败");break;}
-                played_+=decoded_size_;sample_stack();answering=true;waiting=esp_timer_get_time();state("Speaking","正在回答");vTaskDelay(1);
-            }else{
-                if(answering&&!tts_&&esp_timer_get_time()-waiting>150000){
-                    close_player();answering=false;waiting=0;accept_audio_=false;
+            if(!pump_playout(waiting)){
+                if(playing_&&drained()){
+                    close_player();waiting=0;realtime_wifi(false);
                     state("Ready",stack_limit_hit_?"栈保护已触发，请重新连接后再说话":"点击继续说话");
                 }
                 if(waiting&&esp_timer_get_time()-waiting>60000000){fail("回答超时，请重新连接");break;}
@@ -487,15 +661,24 @@ private:
         }
     }
     void run() {
-        if(prepare_audio()) {sample_stack();if(local_test_==2)codec_test();else if(local_test_==1)microphone_test();else if(local_test_==3)speaker_test();else conversation();}
-        accept_audio_=false;channel_=false;close_recorder();close_player();
+        if(prepare_audio()) {
+            sample_stack();
+            switch(local_test_){
+                case 1: microphone_test();break;
+                case 2: codec_test();break;
+                case 3: speaker_test();break;
+                case 4: playout_test();break;
+                default: conversation();break;
+            }
+        }
+        accept_audio_=false;channel_=false;close_recorder();close_player();realtime_wifi(false);
         // Quiesce network callbacks before freeing their destination buffers.
         if(chat_){esp_xiaozhi_chat_stop(chat_);esp_xiaozhi_chat_deinit(chat_);chat_=0;}
         if(event_){esp_event_handler_instance_unregister(ESP_XIAOZHI_CHAT_EVENTS,ESP_EVENT_ANY_ID,event_);event_=nullptr;}
         if(codec_live_)codec_call(CodecOp::Close);
         codec_task_=nullptr;
-        {std::lock_guard<std::mutex> lock(queue_mutex_);heap_caps_free(queue_);queue_=nullptr;head_=count_=0;}
-        heap_caps_free(raw_);heap_caps_free(pcm_);heap_caps_free(encoded_);heap_caps_free(decoded_);heap_caps_free(packet_);
+        {std::lock_guard<std::mutex> lock(queue_mutex_);heap_caps_free(queue_);queue_=nullptr;head_=count_=pcm_depth_=0;}
+        heap_caps_free(raw_);heap_caps_free(pcm_);heap_caps_free(encoded_);heap_caps_free(slots_);slots_=nullptr;heap_caps_free(packet_);
         raw_=encoded_=decoded_=nullptr;pcm_=nullptr;packet_=nullptr;recorder_.reset();player_.reset();
         connected_=false;channel_=false;level_=0;
         if(cancel_)state("Idle","已断开，点击重新连接");

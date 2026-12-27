@@ -4,7 +4,7 @@
 
 ## 全局界面规范
 
-当前版本是 s3.103 加独立应用和[系统界面包 v2](../packages/resources/square-suite-v2.zip)。升级 UI 无需重刷固件。按 [versions.json](../versions.json) 的应用版本核对，固件包内列出的是发布固件时的旧版本。旧的 v1 系统资源包保留用于核对和回退。
+当前版本是 s3.104 加独立应用和[系统界面包 v2](../packages/resources/square-suite-v2.zip)。升级 UI 无需重刷固件。按 [versions.json](../versions.json) 的应用版本核对，固件包内列出的是发布固件时的旧版本。旧的 v1 系统资源包保留用于核对和回退。
 
 | 页面 | 480 × 480 屏幕上的约定 |
 | --- | --- |
@@ -47,7 +47,7 @@ python codex-quota-monitor/tools/deploy_square_suite.py --port COM5 --only local
 
 从仓库根目录执行，使用已配置 Brookesia USB 的 Python 环境。先停止占用串口的监控程序，退出媒体播放并解锁回到桌面。按设备实际串口替换 COM5。
 
-1. 先按[应用分区升级流程](RESOURCE_MONITOR.md)备份整机并安装 [s3.103](../packages/firmware/brookesia-0.8.3-s3.103-app-only.zip)。已安装 s3.101 至 s3.103 且三套桌面可用时，可直接从第 3 步更新界面。
+1. 先按[应用分区升级流程](RESOURCE_MONITOR.md)备份整机并安装 [s3.104](../packages/firmware/brookesia-0.8.3-s3.104-app-only.zip)。已安装 s3.101 至 s3.104 且三套桌面可用时，可直接从第 3 步更新界面。
 2. 运行 `python codex-quota-monitor/tools/deploy_square_control_themes.py --home-only --port COM5`，安装预转换的 RGB565 晨光背景和带透明通道的两张双卡插画。工具备份原文件并验证新文件。
 3. 运行 `python codex-quota-monitor/tools/deploy_square_suite.py --port COM5`。设备原有版本必须有对应的仓库 BPK。工具核对旧包和新包的摘要，只传输差异。SD 上的应用目录完整备份并暂存，包括 data、cache 和 files。儿童模式及三个内置应用的差异文件另存原件，写入后回读核对。
 4. 看到 `Restart to load the verified resources.` 后重启，再打开应用。恢复原串口监控程序。
