@@ -8,7 +8,10 @@ const imageIndex=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/res/imag
 const images=Object.fromEntries(imageIndex.map(asset=>[asset.id,asset]));
 // Binding fields supported by the target Brookesia GUI ABI for these effects.
 const supportedFxFields=new Set(['commonProps.hidden','style.bgColor','style.bgGradientColor','style.opacity','style.textColor','style.borderColor','placement.x','placement.y','labelProps.text','lineProps.points','dropdownProps.selectedIndex']);
-(function walk(node,parent=''){const p=parent+'/'+node.id;nodes[p]=node;for(const c of node.children||[])walk(c,p);})(JSON.parse(fs.readFileSync(path.join(__dirname,'../src/res/screens/main.json'),'utf8')));
+function walk(node,parent=''){const p=parent+'/'+node.id;nodes[p]=node;for(const c of node.children||[])walk(c,p);}
+walk(JSON.parse(fs.readFileSync(path.join(__dirname,'../src/res/screens/main.json'),'utf8')));
+const template=require('../src/res/screens/hour_card.json');
+for(let i=0;i<24;i++)walk({...template.node,id:'h'+i},'/main/content/hourly');
 const fixture = {current:{time:'2026-10-18T20:00',temperature_2m:23.6,relative_humidity_2m:82,
   apparent_temperature:26.1,is_day:0,precipitation:0.1,weather_code:51,wind_speed_10m:3.06},
   hourly:{time:Array.from({length:25},(_,i)=>new Date(Date.UTC(2026,9,18,20+i)).toISOString().slice(0,16)),
@@ -55,24 +58,24 @@ test('compact weather draws six live values and opens the original detail view',
   h.app.on_start();
   h.complete(1);
   const updates=h.calls.filter(call=>call.name==='SetBindings').flatMap(call=>call.p.Updates);
-  const trace=updates.findLast(update=>update.Path==='/main/compact/data/forecast/trace');
+  const trace=updates.findLast(update=>update.Path==='/main/compact/home/data/forecast/trace');
   assert.deepEqual(JSON.parse(trace.Value).map(point=>point.x),[45,112,179,246,313,380]);
-  assert.equal(updates.findLast(update=>update.Path==='/main/compact/data/hero/temperature').Value,'24°');
-  assert.equal(h.calls.some(call=>call.name==='StartPeriodic' && call.p.Name==='weather_fx'),false);
+  assert.equal(updates.findLast(update=>update.Path==='/main/compact/home/data/hero/temperature').Value,'24°');
+  assert.equal(h.calls.some(call=>call.name==='StartPeriodic' && call.p.Name==='weather_fx'),true);
   h.app.on_action('compact.details');
   assert.equal(h.texts['/main/content/temperature'],'23.6°C');
   assert.equal(h.calls.some(call=>call.name==='StartPeriodic' && call.p.Name==='weather_fx'),true);
 });
 test('desktop colors cover overview, city choice and all hourly cards',()=>{
-  const overview='/main/compact';
+  const overview='/main/compact/home';
   const detail='/main/content';
   const h=harness(true,{},true,{app_background_follows_theme:true});
   const role=name=>'${color.'+name+'}';
   for (const [suffix,field,name] of [
-    ['', 'bgColor','bg.base'], ['/city','bgColor','surface.base'],
-    ['/data/hero','bgColor','surface.raised'], ['/data/hero/temperature','textColor','primary.fill'],
+    ['/city','bgColor','surface.base'],
+    ['/data/forecast','bgColor','surface.base'],
     ['/data/forecast','borderColor','border.default'], ['/data/forecast/trace','lineColor','primary.fill'],
-    ['/data/forecast/hour0','textColor','text.muted'], ['/refresh','bgColor','surface.muted']
+    ['/data/forecast/hour0','textColor','text.muted'], ['/refresh','bgColor','surface.base']
   ]) assert.equal(nodes[overview+suffix].style[field],role(name));
   assert.equal(nodes[detail+'/hourly/h0'].style.bgColor,role('surface.base'));
   h.app.on_start();
@@ -147,7 +150,7 @@ test('city selection saves the choice and never displays the previous city or it
   assert.equal(restarted.files['/littlefs/weather-state.json'].location.city,'青岛');
   assert.equal(restarted.files['/littlefs/weather-state.json'].temperature,23.6);
 });
-test('legacy automatic location defaults to Shanghai in the two-city picker',()=>{
+test('legacy automatic location defaults to Shanghai in the regional picker',()=>{
   const h=harness(true,{'/littlefs/weather-settings.json':{mode:'auto'}},true);h.app.on_start();
   assert.match(h.requests()[0].p.Request.url,/latitude=31.2304/);
   assert.equal(h.files['/littlefs/weather-state.json'].mode,'shanghai');
@@ -322,6 +325,141 @@ test('all sky palettes ship with dithered LVGL RGB565 tiles',()=>{
    assert.ok(average(y).every((value,channel)=>Math.abs(value-expected[channel])<3),name);
   }
   assert.ok(Array.from({length:asset.height},(_,y)=>y).some(y=>new Set(row(y)).size>1),name);
+ }
+});
+
+test('picker reaches the 63 distinct landmarks via all 34 regions, with persistent coordinates',()=>{
+ const rows=require('../tools/cities.json'),regions=[...new Set(rows.map(r=>r[0]))];
+ assert.equal(regions.length,34);assert.equal(rows.length,63);
+ assert.equal(rows.find(r=>r[1]==='qingdao')[5],'五月的风');
+ assert.equal(new Set(rows.map(r=>r[1])).size,63);
+ const hashes=new Set(),h=harness(true,{},true,{desktop_theme_applied:1});
+ h.app.on_start();
+ assert.deepEqual(JSON.parse(h.value('JSON.stringify(PLACES)')),rows);
+ for(const [area,id,name,lat,lon,art] of rows){
+   const group=rows.filter(r=>r[0]===area);
+   assert.equal(group.length,['北京','上海','天津','重庆','香港','澳门'].includes(area)?1:area==='甘肃'?3:2);
+   const asset=images['land_'+id];
+   assert.ok(asset && asset.preload===false,id);
+   const bytes=fs.readFileSync(path.join(__dirname,'../src/res/images',asset.src));
+   assert.equal(bytes.readUInt16LE(4),184);assert.equal(bytes.readUInt16LE(6),156);
+   hashes.add(require('node:crypto').createHash('sha256').update(bytes).digest('hex'));
+   h.app.on_action('compact.pick');assert.equal(h.value('fxTimer'),0);
+   const n=regions.indexOf(area);
+   for(let j=0;j<3&&h.value('page')!==Math.floor(n/12);j++)h.app.on_action('compact.next');
+   h.app.on_action('compact.r'+(n%12));
+   if(group.length>1)h.app.on_action('compact.c'+group.findIndex(r=>r[1]===id));
+   assert.equal(h.value('picking'),false);
+   assert.equal(h.value('location.city'),name);
+   assert.equal(h.value('location.landmark'),art);
+   assert.equal(h.files['/littlefs/weather-settings.json'].mode,id);
+   assert.ok(h.requests().at(-1).p.Request.url.includes('latitude='+lat+'&longitude='+lon+'&'));
+   assert.ok(h.calls.some(c=>c.name==='SetViewSrc'&&c.p.Src==='land_'+id));
+ }
+ assert.equal(hashes.size,63);
+ assert.equal(harness(false,h.files,true).app.on_start(),true);
+ assert.equal(h.files['/littlefs/weather-state.json'].mode,'newtaipei');
+});
+test('all 24 skies, animation, day ranges, screen sleep and pause use valid resources',()=>{
+ for(let i=0;i<3;i++)for(let day=0;day<=1;day++)for(const [sky,code] of [0,3,61,71].entries()){
+   const device={desktop_theme_applied:i,screen_asleep:false};
+   const h=harness(true,{},true,device),v=JSON.parse(JSON.stringify(fixture));
+   v.current.is_day=day;v.current.weather_code=code;
+   v.daily={time:['2026-10-18','2026-10-19','2026-10-20'],temperature_2m_max:[25,21,19],
+     temperature_2m_min:[15,13,9],weather_code:[code,3,71]};
+   h.app.on_start();h.complete(1,v);
+   assert.equal(h.value('fxSky'),'scene_'+i+'_'+sky+'_'+day);
+   assert.equal(h.value('fxDay'),day);assert.ok(h.value('fxTimer'));
+   h.advance(300);h.app.on_timer(99,'weather_fx');assert.equal(h.value('fxFrames'),1);
+   h.app.on_action('compact.days');
+   const updates=h.calls.filter(c=>c.name==='SetBindings').flatMap(c=>c.p.Updates);
+   assert.equal(updates.findLast(u=>u.Path.endsWith('/daily/range2')).Value,'9° / 19°');
+   assert.equal(updates.findLast(u=>u.Path.endsWith('/daily/sky2')).Value,'小雪');
+   h.app.on_action('compact.hours');
+   device.screen_asleep=true;h.app.on_timer();assert.equal(h.value('fxTimer'),0);
+   device.screen_asleep=false;h.app.on_timer();assert.ok(h.value('fxTimer'));
+   h.app.on_pause();assert.equal(h.value('fxTimer'),0);
+   h.app.on_resume();assert.ok(h.value('fxTimer'));
+   for(const c of h.calls){
+     if(c.name==='SetViewSrc'){assert.ok(images[c.p.Src]);assert.equal(nodes[c.p.Path].type,'image');}
+     if(c.name==='SetBindings')assert.ok(c.p.Updates.length<=16);
+   }
+ }
+});
+test('picker backs out without a write and keeps forecast hidden across an async response',()=>{
+ const h=harness(true,{},true);h.app.on_start();h.app.on_action('compact.pick');
+ h.app.on_action('compact.prev');assert.equal(h.value('page'),2);
+ h.app.on_action('compact.next');h.app.on_action('compact.r2');
+ h.complete(1);assert.equal(h.value('fxTimer'),0);assert.equal(h.value('region'),'河北');
+ h.app.on_action('compact.cancel');assert.equal(h.value('picking'),true);
+ h.app.on_action('compact.cancel');assert.equal(h.value('picking'),false);
+ assert.ok(h.value('fxTimer'));assert.equal(h.value('mode'),'shanghai');
+ assert.equal(h.files['/littlefs/weather-settings.json'],undefined);
+});
+
+test('uncached city transitions do not load a day texture or reload the same night texture',()=>{
+ const h=harness(true,{},true);
+ const skies=()=>h.calls.filter(c=>c.name==='SetViewSrc'&&c.p.Path.endsWith('/hero/sky')).map(c=>c.p.Src);
+ h.app.on_start();assert.deepEqual(skies(),[]);
+ h.complete(1);assert.deepEqual(skies(),['scene_1_2_0']);
+ h.app.on_action('compact.pick');h.app.on_action('compact.r0');
+ assert.equal(h.value('mode'),'beijing');assert.equal(h.value('fxSky'),null);
+ h.complete(2);assert.deepEqual(skies(),['scene_1_2_0']);
+ const last=h.calls.filter(c=>c.name==='SetBindings').flatMap(c=>c.p.Updates)
+  .filter(u=>u.Path.endsWith('/hero/sky')&&u.Key==='hidden').map(u=>u.Value);
+ assert.deepEqual(last.slice(-2),['true','false']);
+ assert.ok(h.value('fxTimer'));
+});
+
+test('Qingdao keeps its bay in every theme, sky and solar phase',()=>{
+ for(let theme=0;theme<3;theme++)for(let day=0;day<2;day++)for(const [sky,code] of [0,3,61,71].entries()){
+  const files={'/littlefs/weather-settings.json':{mode:'qingdao'}};
+  const h=harness(true,files,true,{desktop_theme_applied:theme});
+  h.app.on_start();
+  h.complete(1,{...fixture,current:{...fixture.current,weather_code:code,is_day:day}});
+  const id='bay_'+theme+'_'+sky+'_'+day;
+  assert.equal(h.value('fxSky'),id);assert.equal(images[id].preload,false);
+  assert.equal(h.value('location.landmark'),'五月的风');
+  assert.equal(images[id].width,480);assert.equal(images[id].height,240);
+  assert.ok(h.calls.some(c=>c.name==='SetViewSrc'&&c.p.Src==='land_qingdao'));
+ }
+});
+
+test('all large overview images use bounded native buffers and valid two-byte RLE blocks',()=>{
+ const art=imageIndex.filter(a=>/^(scene|bay|land)_/.test(a.id));
+ assert.equal(art.length,111);
+ for(const a of art){
+  const b=fs.readFileSync(path.join(__dirname,'../src/res/images',a.src));
+  const alpha=a.id.startsWith('land_');
+  assert.equal(b[0],0x19);assert.equal(b[1],alpha?0x14:0x12);
+  assert.equal(b.readUInt16LE(2),8);assert.equal(b.readUInt16LE(8),a.width*2);
+  assert.equal(b.readUInt32LE(12),1);assert.equal(b.readUInt32LE(16),b.length-24);
+  let p=24,n=0;
+  while(p<b.length){
+   const code=b[p++],len=code&127;
+   assert.ok(len>0);
+   p+=code&128?len*2:2;n+=len*2;
+  }
+  assert.equal(p,b.length);assert.equal(n,b.readUInt32LE(20));
+  assert.equal(n,a.width*a.height*(alpha?3:2));
+ }
+});
+
+test('the 24-hour strip and overview textures never stay mounted together',()=>{
+ const h=harness(true,{},true);h.app.on_start();h.complete(1);
+ assert.equal(nodes['/main/content/hourly'].children.length,0);
+ assert.equal(h.value('mountedHours'),0);
+ for(let i=0;i<2;i++){
+  h.app.on_action('compact.details');
+  assert.equal(h.value('mountedHours'),24);
+  const added=h.calls.filter(c=>c.name==='CreateView');
+  assert.equal(added.length,24*(i+1));
+  assert.equal(added.at(-1).p.TemplateId,template.id);
+  assert.equal(added.at(-1).p.InstanceId,'h23');
+  h.app.on_action('compact.overview');
+  assert.equal(h.value('mountedHours'),0);
+  assert.equal(h.calls.filter(c=>c.name==='DestroyView').length,24*(i+1));
+  assert.equal(h.value('fxSky'),'scene_1_2_0');
  }
 });
 

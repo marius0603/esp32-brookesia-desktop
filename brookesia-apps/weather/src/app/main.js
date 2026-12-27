@@ -1,10 +1,77 @@
 (function () {
 'use strict';
 // Device-side Wi-Fi -> verified HTTPS -> GUI. No computer weather bridge.
-const CITIES = {
-  shanghai: {city:'上海', latitude:31.2304, longitude:121.4737, origin:'手动选择'},
-  qingdao: {city:'青岛', latitude:36.0671, longitude:120.3826, origin:'手动选择'}
-};
+// Generated from tools/cities.json by tools/build_cities.cjs.
+const PLACES = [
+  ["北京","beijing","北京",39.9042,116.4074,"天坛祈年殿"],
+  ["天津","tianjin","天津",39.0842,117.201,"天津之眼"],
+  ["河北","tangshan","唐山",39.6305,118.1804,"开滦矿井井架"],
+  ["河北","shijiazhuang","石家庄",38.0428,114.5149,"石家庄电视塔"],
+  ["山西","taiyuan","太原",37.8706,112.5489,"永祚寺双塔"],
+  ["山西","lvliang","吕梁",37.5193,111.1449,"碛口古镇黑龙庙"],
+  ["内蒙古","ordos","鄂尔多斯",39.6086,109.7813,"成吉思汗陵"],
+  ["内蒙古","baotou","包头",40.6574,109.8403,"草原风电场"],
+  ["辽宁","dalian","大连",38.914,121.6147,"星海湾大桥"],
+  ["辽宁","shenyang","沈阳",41.8057,123.4315,"沈阳故宫大政殿"],
+  ["吉林","changchun","长春",43.8171,125.3235,"净月潭碧松净月塔"],
+  ["吉林","jilin","吉林",43.8378,126.5497,"松花江雾凇"],
+  ["黑龙江","harbin","哈尔滨",45.8038,126.535,"圣索菲亚教堂"],
+  ["黑龙江","daqing","大庆",46.5907,125.1038,"油田抽油机"],
+  ["上海","shanghai","上海",31.2304,121.4737,"东方明珠"],
+  ["江苏","suzhou","苏州",31.2989,120.5853,"东方之门"],
+  ["江苏","nanjing","南京",32.0603,118.7969,"紫峰大厦"],
+  ["浙江","hangzhou","杭州",30.2741,120.1551,"雷峰塔与三潭印月"],
+  ["浙江","ningbo","宁波",29.8683,121.544,"三江口灵桥"],
+  ["安徽","hefei","合肥",31.8206,117.2272,"天鹅湖安徽广电中心"],
+  ["安徽","wuhu","芜湖",31.3525,118.4331,"芜湖长江大桥"],
+  ["福建","fuzhou","福州",26.0745,119.2965,"于山白塔"],
+  ["福建","quanzhou","泉州",24.8741,118.6759,"开元寺东西塔"],
+  ["江西","nanchang","南昌",28.682,115.8579,"滕王阁"],
+  ["江西","ganzhou","赣州",25.8311,114.935,"郁孤台"],
+  ["山东","qingdao","青岛",36.0671,120.3826,"五月的风"],
+  ["山东","jinan","济南",36.6512,117.1201,"泉城广场泉标"],
+  ["河南","zhengzhou","郑州",34.7466,113.6254,"千玺广场"],
+  ["河南","luoyang","洛阳",34.6197,112.454,"应天门"],
+  ["湖北","wuhan","武汉",30.5928,114.3055,"黄鹤楼"],
+  ["湖北","yichang","宜昌",30.6919,111.2865,"三峡大坝"],
+  ["湖南","changsha","长沙",28.2282,112.9388,"贺龙体育中心摩天轮"],
+  ["湖南","yueyang","岳阳",29.3571,113.1289,"岳阳楼"],
+  ["广东","shenzhen","深圳",22.5431,114.0579,"平安金融中心"],
+  ["广东","guangzhou","广州",23.1291,113.2644,"广州塔"],
+  ["广西","nanning","南宁",22.817,108.3669,"南宁大桥"],
+  ["广西","liuzhou","柳州",24.3264,109.4286,"蟠龙山双塔"],
+  ["海南","haikou","海口",20.044,110.1999,"世纪大桥"],
+  ["海南","sanya","三亚",18.2528,109.5119,"凤凰岛"],
+  ["重庆","chongqing","重庆",29.563,106.5516,"来福士朝天扬帆"],
+  ["四川","chengdu","成都",30.5728,104.0668,"天府熊猫塔"],
+  ["四川","mianyang","绵阳",31.4675,104.6796,"越王楼"],
+  ["贵州","guiyang","贵阳",26.647,106.6302,"甲秀楼与浮玉桥"],
+  ["贵州","zunyi","遵义",27.7257,106.9272,"遵义会议会址"],
+  ["云南","kunming","昆明",25.0389,102.7183,"金马碧鸡坊"],
+  ["云南","qujing","曲靖",25.49,103.7963,"九龙瀑布群"],
+  ["西藏","lhasa","拉萨",29.652,91.1721,"布达拉宫"],
+  ["西藏","shigatse","日喀则",29.2675,88.8814,"扎什伦布寺"],
+  ["陕西","xian","西安",34.3416,108.9398,"大雁塔"],
+  ["陕西","yulin","榆林",38.2852,109.7346,"镇北台"],
+  ["甘肃","lanzhou","兰州",36.0611,103.8343,"中山桥"],
+  ["甘肃","qingyang","庆阳",35.7091,107.6436,"董志塬窑洞"],
+  ["甘肃","dunhuang","敦煌",40.1421,94.6619,"鸣沙山月牙泉"],
+  ["青海","xining","西宁",36.6171,101.7782,"塔尔寺八宝如意塔"],
+  ["青海","haidong","海东",36.4821,102.4017,"瞿昙寺"],
+  ["宁夏","yinchuan","银川",38.4872,106.2309,"西夏陵"],
+  ["宁夏","wuzhong","吴忠",37.9975,106.1984,"黄河楼"],
+  ["新疆","urumqi","乌鲁木齐",43.8256,87.6168,"国际大巴扎观光塔"],
+  ["新疆","karamay","克拉玛依",45.5799,84.8892,"大油泡"],
+  ["香港","hongkong","香港",22.3193,114.1694,"中银大厦"],
+  ["澳门","macao","澳门",22.1987,113.5439,"大三巴牌坊"],
+  ["台湾","taipei","台北",25.033,121.5654,"台北101"],
+  ["台湾","newtaipei","新北",25.012,121.4657,"淡水情人桥"]
+];
+const CITIES=Object.create(null), REGIONS=[];
+for(const [region,id,city,latitude,longitude,landmark] of PLACES){
+  if(REGIONS.indexOf(region)<0)REGIONS.push(region);
+  CITIES[id]={region,city,latitude,longitude,landmark,origin:'手动选择'};
+}
 const CACHE = '/littlefs/weather-cache.json', SETTINGS = '/littlefs/weather-settings.json';
 const STATE = '/littlefs/weather-state.json', REFRESH_MS = 10*60*1000, STALE_MS = 30*60*1000;
 const RETRY_DELAYS = [10000,30000];
@@ -57,8 +124,8 @@ function condition(code, day) {
 }
 function forecastUrl(place) {
   return 'https://api.open-meteo.com/v1/forecast?latitude='+place.latitude+'&longitude='+place.longitude+
-    '&current=temperature_2m,relative_humidity_2m,is_day,weather_code'+
-    '&hourly=temperature_2m,weather_code,is_day&daily=sunrise,sunset,daylight_duration&forecast_days=3&forecast_hours=25&timezone=auto';
+    '&current=temperature_2m,relative_humidity_2m,is_day,weather_code,apparent_temperature'+
+    '&hourly=temperature_2m,weather_code,is_day&daily=sunrise,sunset,daylight_duration,temperature_2m_max,temperature_2m_min,weather_code&forecast_days=3&forecast_hours=25&timezone=auto';
 }
 // API ISO times use the returned fixed city offset, never the device TZ.
 function cityTime(value) {
@@ -127,12 +194,43 @@ function startTick() {
   if (!tickTimer) tickTimer=call(timer,'StartPeriodic',{Name:'weather',IntervalMs:5000});
 }
 
+// The full detail strip contains 120 views. Only mount it when requested,
+// after releasing the two large overview textures. Never keep both in RAM.
+let mountedHours=0;
+function mountHours(){
+  while(mountedHours<24){
+    call(gui,'CreateView',{TemplateId:'weather_hour',ParentPath:'/main/content/hourly',InstanceId:'h'+mountedHours});
+    mountedHours++;
+  }
+}
+function releaseHours(){
+  while(mountedHours>0){
+    call(gui,'DestroyView',{Path:'/main/content/hourly/h'+(mountedHours-1)});
+    mountedHours--;
+  }
+}
+function releasePicture(path){
+  if(!rendered[path])return;
+  // Move the view off its old binary source before asking for a second buffer.
+  updateBindings([binding(path,'hidden',true)]);
+  call(gui,'SetViewSrc',{Path:path,Src:'wx_cloud'});
+  delete rendered[path];
+}
 function showCompact(show) {
   if (!hasCompact) return;
+  stopFx();
+  if(show)releaseHours();
+  else{
+    releasePicture(HERO+'/sky');
+    releasePicture(HERO+'/landmark');
+    try{mountHours();}
+    catch(e){
+      releaseHours();fxError=String(e);compactKey='';fxScene='';render();persistState();return;
+    }
+  }
   compact = show;
   compactKey = '';
   rendered = {};
-  stopFx();
   fxScene = '';
   updateBindings([
     binding('/main/content', 'hidden', show),
@@ -143,54 +241,177 @@ function showCompact(show) {
   ]);
 }
 
-function renderCompact() {
-  const path = '/main/compact';
-  const stale = !!data && (Date.now() - receivedAt >= STALE_MS || Date.now() < receivedAt);
-  const cached = !!data && (!connected || stale || !!error);
-  const key = JSON.stringify([receivedAt, location.city, status, cached]);
-  if (key === compactKey) return;
-  const updates = [
-    binding(path + '/city', 'selected', mode === 'qingdao' ? 1 : 0),
-    binding(path + '/source', 'text', cached ? '缓存天气' : status === '已更新' ? 'Open-Meteo' : status),
-    binding(path + '/data/forecast', 'hidden', !data),
-    binding(path + '/data/hero/icon', 'hidden', !data)
-  ];
-  if (data) {
-    const current = data.current;
-    const day = daylightNow().day;
-    const hours = hours24(data);
-    const temps = hours.map(hour => hour.temperature).filter(Number.isFinite);
-    const forecast = path + '/data/forecast';
-    const hero = path + '/data/hero';
-    const samples = [0, 2, 4, 6, 8, 10].map(index => hours[index]);
-    const sampleTemps = samples.map(hour => hour.temperature).filter(Number.isFinite);
-    updates.push(
-      binding(hero + '/temperature', 'text', num(current.temperature_2m) + '°'),
-      binding(hero + '/condition', 'text', condition(current.weather_code, day)),
-      binding(hero + '/range', 'text', temps.length ? '未来 24 小时  ' + num(Math.min(...temps)) + '° – ' + num(Math.max(...temps)) + '°' : '')
-    );
-    const low = Math.min(...sampleTemps);
-    const span = Math.max(2, Math.max(...sampleTemps) - low);
-    const points = [];
-    samples.forEach((hour, index) => {
-      const valid = Number.isFinite(hour.temperature);
-      const y = valid ? 72 - Math.round((hour.temperature - low) * 51 / span) : 72;
-      if (valid) points.push({x: 45 + 67 * index, y});
-      updates.push(binding(forecast + '/temp' + index, 'text', valid ? num(hour.temperature) + '°' : ''),
-        binding(forecast + '/temp' + index, 'point_y', 47 + y - 23),
-        binding(forecast + '/hour' + index, 'text', index === 0 ? '现在' : hour.time.slice(11, 16)));
-    });
-    updates.push(binding(forecast + '/trace', 'points', JSON.stringify(points)));
-    call(gui, 'SetViewSrc', {Path: hero + '/icon', Src: iconFor(current.weather_code, day)});
-  } else {
-    updates.push(
-      binding(path + '/data/hero/temperature', 'text', '--°'),
-      binding(path + '/data/hero/condition', 'text', status),
-      binding(path + '/data/hero/range', 'text', '')
-    );
+const HOME='/main/compact/home', PICK='/main/compact/picker', HERO=HOME+'/data/hero';
+let picking=false, region='', page=0, tab='hours', theme=1, drift='';
+const pages=Math.ceil(REGIONS.length/12);
+function readTheme(){
+  try{
+    const s=call(modes,'GetState');
+    themedBackground=!!s.app_background_follows_theme;
+    const index=s.desktop_theme_applied ?? s.desktop_theme_index;
+    if(index===0||index===1||index===2) theme=index;
+    screenAsleep=!!s.screen_asleep;
+  }catch(_){}
+}
+function flush(updates){
+  for(let i=0;i<updates.length;i+=16)updateBindings(updates.slice(i,i+16));
+}
+function picture(path,src){
+  if(rendered[path]===src)return;
+  call(gui,'SetViewSrc',{Path:path,Src:src});
+  rendered[path]=src;
+}
+function picker(show){
+  picking=show;
+  stopFx();compactKey='';
+  if(show){
+    const paths=PICK+(region?'/cities':'/regions');
+    const choices=region?PLACES.filter(r=>r[0]===region):REGIONS.slice(12*page,12*page+12);
+    const list=[binding(PICK+'/title','text',region||'选择地区'),
+      binding(PICK+'/regions','hidden',!!region),binding(PICK+'/cities','hidden',!region),
+      binding(PICK+'/regions/page','text',(page+1)+' / '+pages)];
+    for(let i=0;i<(region?3:12);i++){
+      const path=paths+(region?'/c':'/r')+i,item=choices[i];
+      list.push(binding(path,'hidden',!item));
+      if(!item)continue;
+      const selected=region?item[1]===mode:item===location.region;
+      list.push(binding(path+'/text','text',region?item[2]:item),
+        binding(path+'/text','ink',selected?desktopColors.accent:desktopColors.text));
+    }
+    flush(list);
   }
-  for (let offset = 0; offset < updates.length; offset += 16) updateBindings(updates.slice(offset, offset + 16));
-  compactKey = key;
+  updateBindings([binding(HOME,'hidden',show),binding(PICK,'hidden',!show)]);
+  if(!show)render();
+}
+function choose(action){
+  if(action==='pick'){
+    region='';page=Math.floor(REGIONS.indexOf(location.region)/12);
+    picker(true);return;
+  }
+  if(!picking)return;
+  if(action==='cancel'){
+    if(region){region='';picker(true);}else picker(false);
+  }else if(!region&&(action==='prev'||action==='next')){
+    page=(page+(action==='next'?1:pages-1))%pages;picker(true);
+  }else if(!region&&/^r(\d|1[01])$/.test(action)){
+    const name=REGIONS[page*12+Number(action.slice(1))];
+    if(!name)return;
+    const rows=PLACES.filter(r=>r[0]===name);
+    if(rows.length===1){selectCity(rows[0][1]);picker(false);}
+    else {region=name;picker(true);}
+  }else if(region&&/^c[012]$/.test(action)){
+    const row=PLACES.filter(r=>r[0]===region)[Number(action.slice(1))];
+    if(row){selectCity(row[1]);picker(false);}
+  }
+}
+function driftUpdates(t){
+  const list=[];
+  const snow=drift==='snow',rain=drift==='rain';
+  for(let i=0;i<(snow||rain?6:1);i++){
+    const p=HERO+'/motion'+i;
+    if(snow||rain){
+      const y=(t*(rain?109:22+i*3)+i*81)%203;
+      list.push(binding(p,'y',Math.round(y)),
+        binding(p,'x',Math.round(198+43*i+(snow?10*Math.sin(t+i):12-y*.19))));
+    }else if(drift==='star'){
+      list.push(binding(p,'opacity',Math.round(146+90*Math.sin(t*1.6))));
+    }else{
+      list.push(binding(p,'x',Math.round(229+34*Math.sin(t*.36))),
+        binding(p,'y',Math.round(84+7*Math.cos(t*.56))));
+    }
+  }
+  return list;
+}
+function sceneOverview(day,scene){
+  const sky=scene==='snow'?3:scene==='rain'||scene==='storm'?2:scene==='fog'||scene.startsWith('cloudy')?1:0;
+  // A city without a cache must not allocate a spare full-size daytime image.
+  // Leave the previous texture hidden and reuse it if the new forecast matches.
+  const family=mode==='qingdao'?'bay_':'scene_';
+  const name=data?family+theme+'_'+sky+'_'+day:null;
+  const land='land_'+mode;
+  const changed=rendered[HERO+'/landmark']!==land;
+  if(changed)releasePicture(HERO+'/landmark');
+  if(name&&rendered[HERO+'/sky']!==name)releasePicture(HERO+'/sky');
+  if(name)picture(HERO+'/sky',name);
+  picture(HERO+'/landmark',land);
+  if(!changed && fxSky===name && fxScene===scene && (fxTimer||!data))return;
+  stopFx();
+  fxSky=name;fxScene=scene;fxDay=day;fxFrames=0;fxProbe=null;fxError='';
+  drift=['bird','cloud','rain','snow'][sky];
+  if(!day&&sky<2)drift='star';
+  const list=[binding(HERO+'/sky','hidden',!data),binding(HERO+'/landmark','hidden',false)];
+  for(let i=0;i<6;i++){
+    const path=HERO+'/motion'+i, visible=!!data&&(i===0||sky>=2);
+    list.push(binding(path,'hidden',!visible));
+    if(visible){
+      picture(path,'drift_'+drift);
+      list.push(binding(path,'opacity',sky===1?98:206));
+    }
+  }
+  flush(list);
+  if(!data)return;
+  flush(driftUpdates(0));
+  fxInterval=sky===2?150:250;fxLastTick=Date.now();fxElapsed=0;
+  fxTimer=call(timer,'StartPeriodic',{Name:'weather_fx',IntervalMs:fxInterval});
+}
+function dailyRange(d,i){
+  const min=d?.temperature_2m_min?.[i],max=d?.temperature_2m_max?.[i];
+  return Number.isFinite(min)&&Number.isFinite(max)?num(min)+'° / '+num(max)+'°':'';
+}
+function renderCompact(){
+  if(picking||screenAsleep||paused)return;
+  const stale=!!data && (Date.now()-receivedAt>=STALE_MS || Date.now()<receivedAt);
+  const cached=!!data&&(!connected||stale||!!error);
+  const now=data?.current,day=daylightNow().day,scene=data?sceneFor(now.weather_code,day):'idle';
+  const key=JSON.stringify([receivedAt,mode,theme,day,status,cached,tab]);
+  if(key===compactKey)return;
+  sceneOverview(day,scene);
+  const d=data?.daily, daily=tab==='days';
+  const hasDays=d?.time?.length>=3 && !!dailyRange(d,0);
+  const show=!!data&&(!daily||hasDays);
+  const updates=[];
+  const put=(path,text)=>updates.push(binding(path,'text',text));
+  const hide=(path,value)=>updates.push(binding(HOME+'/data/'+path,'hidden',value));
+  put(HOME+'/city/text',location.city+'  >');
+  put(HOME+'/refresh/text',status==='无法保存城市'?status:cached?'缓存 · 刷新':status==='已更新'?now.time.slice(11,16)+' 刷新':status==='连接中'?'连接中':'刷新');
+  put(HERO+'/temperature',data?num(now.temperature_2m)+'°':'--°');
+  const feel=Number.isFinite(now?.apparent_temperature)?'体感 '+num(now.apparent_temperature)+'°':'湿度 '+num(now?.relative_humidity_2m)+'%';
+  put(HERO+'/condition',data?condition(now.weather_code,day)+'  '+feel:status);
+  put(HERO+'/range',dailyRange(d,0)?'今日  '+dailyRange(d,0):'');
+  hide('forecast',!show||daily);hide('daily',!show||!daily);hide('empty',show);
+  for(const name of ['hours','days']){
+    updates.push(binding(HOME+'/'+name+'/text','ink',tab===name?desktopColors.accent:desktopColors.muted),
+      binding(HOME+'/'+name,'fill',tab===name?desktopColors.raised:desktopColors.card));
+  }
+  if(!show)put(HOME+'/data/empty/status',data?'暂无三天预报':status);
+  else if(daily){
+    const path=HOME+'/data/daily/';
+    for(let j=0;j<3;j++){
+      const code=d.weather_code?.[j];
+      const date=typeof d.time[j]==='string'?d.time[j]:'';
+      put(path+'date'+j,date===cityTime(data).slice(0,10)?'今天':date.slice(5).replace('-','/'));
+      put(path+'sky'+j,Number.isFinite(code)?condition(code,1):'--');
+      put(path+'range'+j,dailyRange(d,j)||'--');
+      hide('daily/icon'+j,!Number.isFinite(code));
+      if(Number.isFinite(code))picture(path+'icon'+j,iconFor(code,1));
+    }
+  }else{
+    const list=hours24(data),samples=[{temperature:now.temperature_2m,code:now.weather_code,day},...([1,3,5,7,9].map(i=>list[i]))];
+    const temps=samples.map(h=>h.temperature).filter(Number.isFinite);
+    const low=Math.min(...temps),span=Math.max(2,Math.max(...temps)-low);
+    const points=[],path=HOME+'/data/forecast/';
+    samples.forEach((h,i)=>{
+      const valid=Number.isFinite(h.temperature);
+      const y=valid?78-Math.round((h.temperature-low)*38/span):78;
+      if(valid)points.push({x:45+67*i,y});
+      put(path+'temp'+i,valid?num(h.temperature)+'°':'--');
+      updates.push(binding(path+'temp'+i,'point_y',y-33));
+      put(path+'hour'+i,i?h.time.slice(11,16):'现在');
+      picture(path+'icon'+i,iconFor(h.code,h.day));
+    });
+    updates.push(binding(path+'trace','points',JSON.stringify(points.length>1?points:[])));
+  }
+  flush(updates);compactKey=key;
 }
 function applyScene() {
   if (paused) return;
@@ -240,6 +461,17 @@ function animateFx() {
   if (paused || !fxTimer) return;
   const now=Date.now(),delta=now-fxLastTick;fxLastTick=now;
   fxElapsed+=(delta>=0 && delta<=1000?delta:fxInterval)/1000;
+  if(compact){
+    if(screenAsleep||picking)return;
+    try{
+      updateBindings(driftUpdates(fxElapsed));fxFrames++;
+      if(fxFrames===8||fxFrames===40){
+        const path=HERO+'/motion0';
+        fxProbe={path,frame:call(gui,'GetViewFrame',{Path:path}),tick:fxFrames};persistState();
+      }
+    }catch(e){fxError=String(e);stopFx();persistState();}
+    return;
+  }
   const elapsed=fxElapsed, updates=[];
   function add(path,key,value) {
     value=Math.round(value);const id=path+'/'+key;
@@ -283,7 +515,7 @@ function animateFx() {
   catch(e) { fxError=String(e);stopFx();persistState(); }
 }
 function persistState() {
-  write(STATE,{version:4,background:fxScene,sky_texture:fxSky,day_phase:fxDay?'day':'night',solar:daylightNow(),screen_asleep:screenAsleep,fx_probe:fxProbe,fx_frames:fxFrames,fx_error:fxError,fx_active:!!fxTimer,fx_interval_ms:fxInterval,paused:paused,hourly_count:data?hours24(data).length:0,status:status,error:error,connected:connected,mode:mode,location:location,
+  write(STATE,{version:5,theme,tab,mounted_hours:mountedHours,landmark:location.landmark,daily_count:data?.daily?.temperature_2m_max?.length||0,background:fxScene,sky_texture:fxSky,day_phase:fxDay?'day':'night',solar:daylightNow(),screen_asleep:screenAsleep,fx_probe:fxProbe,fx_frames:fxFrames,fx_error:fxError,fx_active:!!fxTimer,fx_interval_ms:fxInterval,paused:paused,hourly_count:data?hours24(data).length:0,status:status,error:error,connected:connected,mode:mode,location:location,
     pending:pending?pending.kind:null,last_weather_request_id:lastRequest,
     received_at:receivedAt,source_time:data?data.current.time:null,
     temperature:data?data.current.temperature_2m:null,ui_updated:!paused && !!data});
@@ -380,7 +612,7 @@ function handleResponse(items) {
 }
 function tick() {
   try {
-    if(modes){try{const state=call(modes,'GetState'),asleep=!!(state && state.screen_asleep);if(asleep!==screenAsleep){screenAsleep=asleep;applyScene();persistState();}}catch(_){}}
+    if(modes){try{const state=call(modes,'GetState'),asleep=!!(state && state.screen_asleep);if(asleep!==screenAsleep){screenAsleep=asleep;compactKey='';if(asleep)stopFx();else render();persistState();}}catch(_){}}
     if(screenAsleep)stopFx();
     let link;
     try {link=call(wifi,'GetGeneralState',{});} catch (_) {link=null;}
@@ -396,7 +628,7 @@ function tick() {
   } catch(e) { failed(String(e)); }
 }
 function cachePath() {
-  return mode === 'qingdao' ? '/littlefs/weather-cache-qingdao.json' : CACHE;
+  return mode==='shanghai'?CACHE:'/littlefs/weather-cache-'+mode+'.json';
 }
 function loadCityCache() {
   location = CITIES[mode];
@@ -409,10 +641,8 @@ function loadCityCache() {
     receivedAt = cache.received_at || 0;
   } catch (_) {}
 }
-function selectCity(index) {
-  if (index !== 0 && index !== 1) return;
-  const next = index === 1 ? 'qingdao' : 'shanghai';
-  if (next === mode) return;
+function selectCity(next) {
+  if(!CITIES[next] || next===mode)return;
   try {
     const previous = read(SETTINGS) || {};
     call(storage, 'FSWriteText', {Path:SETTINGS, Data:JSON.stringify({...previous, mode:next})});
@@ -429,7 +659,7 @@ function selectCity(index) {
   nextFetch = 0;
   lastRequest = 0;
   compactKey = '';
-  rendered = {};
+  if(!compact)rendered = {};
   setStatus(connected ? '正在更新' : '未联网');
   tick();
 }
@@ -438,7 +668,7 @@ globalThis.brookesia_app = {
     themedBackground=false;
     try{
       modes=brookesia.start_service('DeviceModes');
-      themedBackground=Boolean(call(modes,'GetState')?.app_background_follows_theme);
+      readTheme();
     }catch(_){}
     gui=brookesia.start_service('SystemGui'); storage=brookesia.start_service('Storage');
     wifi=brookesia.start_service('Wifi'); http=brookesia.start_service('Http'); timer=brookesia.start_service('SystemTimer');
@@ -449,10 +679,15 @@ globalThis.brookesia_app = {
     if (hasCompact) {
       core = brookesia.start_service('SystemCore');
       for (const action of ['compact.back', 'compact.details', 'compact.overview', 'compact.refresh', 'compact.city']) call(gui, 'SubscribeAction', {Action: action});
+      for(const action of ['pick','cancel','prev','next','hours','days',
+          'r0','r1','r2','r3','r4','r5','r6','r7','r8','r9','r10','r11','c0','c1','c2']){
+        call(gui,'SubscribeAction',{Action:'compact.'+action});
+      }
       showCompact(true);
     }
+    if(!hasCompact)mountHours();
     const settings = read(SETTINGS);
-    mode = settings?.mode === 'qingdao' ? 'qingdao' : 'shanghai';
+    mode = CITIES[settings?.mode] ? settings.mode : 'shanghai';
     status = '未联网';
     loadCityCache();
     stopFx();stopTick();fxScene='';paused=false;rendered={};render();startTick();tick();return true;
@@ -461,17 +696,21 @@ globalThis.brookesia_app = {
     if (name === 'compact.city' && !paused) {
       let selected;
       try { selected = JSON.parse(payload || '{}').selectedIndex; } catch (_) {}
-      selectCity(selected);
+      if(selected===0||selected===1)selectCity(selected===1?'qingdao':'shanghai');
       return true;
     }
     if((name==='refresh'||name==='compact.refresh')&&!paused&&!pending){failures=0;nextFetch=0;tick();}
     if (!paused && hasCompact) {
-      if (name === 'compact.back') {
+      if(compact&&(name==='compact.pick'||picking)){
+        choose(name.slice(8));
+      }else if(compact&&(name==='compact.hours'||name==='compact.days')){
+        tab=name.slice(8);render();
+      }else if (name === 'compact.back') {
         const app = call(core, 'GetActiveApp');
         if (app?.manifest?.id === 'local.weather') call(core, 'RequestCloseApp', {AppId:app.app_id});
       } else if (name === 'compact.details' || name === 'compact.overview') {
         showCompact(name === 'compact.overview');
-        render();
+        render();persistState();
       }
     }
     return true;
@@ -486,7 +725,7 @@ globalThis.brookesia_app = {
     return true;
   },
   on_pause() { paused=true;stopFx();stopTick();cancelPending();persistState();return true; },
-  on_resume() { paused=false;failures=0;nextFetch=0;rendered={};fxScene='';compactKey='';render();startTick();tick();persistState();return true; },
+  on_resume() { readTheme();paused=false;failures=0;nextFetch=0;if(!compact)rendered={};fxScene='';compactKey='';render();startTick();tick();persistState();return true; },
   on_stop() { paused=true;stopFx();stopTick();cancelPending();persistState();return true; }
 };
 

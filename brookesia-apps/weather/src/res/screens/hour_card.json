@@ -1,0 +1,119 @@
+{
+  "type": "viewTemplate",
+  "id": "weather_hour",
+  "node": {
+    "type": "container",
+    "commonProps": {
+      "clickable": false,
+      "scrollable": false
+    },
+    "placement": {
+      "width": 60,
+      "height": 104
+    },
+    "style": {
+      "bgColor": "${color.surface.base}",
+      "radius": 16,
+      "padding": 4,
+      "borderWidth": 1,
+      "borderColor": "${color.border.default}"
+    },
+    "layout": {
+      "type": "flex",
+      "flexFlow": "column",
+      "mainAlign": "center",
+      "crossAlign": "center",
+      "gap": 3
+    },
+    "children": [
+      {
+        "type": "label",
+        "id": "time",
+        "commonProps": {
+          "clickable": false
+        },
+        "placement": {
+          "width": "match",
+          "height": "wrap"
+        },
+        "style": {
+          "textColor": "${color.text.default}",
+          "font": "${font.zh_CN}",
+          "fontSize": 13,
+          "textAlign": "center"
+        },
+        "labelProps": {
+          "text": "--:--"
+        },
+        "bindings": {
+          "style.textColor": "ink"
+        }
+      },
+      {
+        "type": "image",
+        "id": "icon",
+        "placement": {
+          "width": 26,
+          "height": 26
+        },
+        "commonProps": {
+          "clickable": false
+        },
+        "imageProps": {
+          "src": "${image.wx_cloud}",
+          "innerAlign": "contain"
+        }
+      },
+      {
+        "type": "label",
+        "id": "condition",
+        "commonProps": {
+          "clickable": false
+        },
+        "placement": {
+          "width": "match",
+          "height": "wrap"
+        },
+        "style": {
+          "textColor": "${color.text.muted}",
+          "font": "${font.zh_CN}",
+          "fontSize": 12,
+          "textAlign": "center"
+        },
+        "labelProps": {
+          "text": "--"
+        },
+        "bindings": {
+          "style.textColor": "muted_ink"
+        }
+      },
+      {
+        "type": "label",
+        "id": "temperature",
+        "commonProps": {
+          "clickable": false
+        },
+        "placement": {
+          "width": "match",
+          "height": "wrap"
+        },
+        "style": {
+          "textColor": "${color.text.default}",
+          "font": "${font.zh_CN}",
+          "fontSize": 17,
+          "textAlign": "center"
+        },
+        "labelProps": {
+          "text": "--°"
+        },
+        "bindings": {
+          "style.textColor": "ink"
+        }
+      }
+    ],
+    "bindings": {
+      "style.bgColor": "card_bg",
+      "style.borderColor": "card_edge"
+    }
+  }
+}

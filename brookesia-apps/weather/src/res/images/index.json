@@ -138,6 +138,818 @@
       "src": "sky_fog_night.bin",
       "width": 32,
       "height": 480
+    },
+    {
+      "id": "land_beijing",
+      "src": "land_beijing.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_tianjin",
+      "src": "land_tianjin.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_tangshan",
+      "src": "land_tangshan.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_shijiazhuang",
+      "src": "land_shijiazhuang.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_taiyuan",
+      "src": "land_taiyuan.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_lvliang",
+      "src": "land_lvliang.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_ordos",
+      "src": "land_ordos.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_baotou",
+      "src": "land_baotou.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_dalian",
+      "src": "land_dalian.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_shenyang",
+      "src": "land_shenyang.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_changchun",
+      "src": "land_changchun.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_jilin",
+      "src": "land_jilin.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_harbin",
+      "src": "land_harbin.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_daqing",
+      "src": "land_daqing.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_shanghai",
+      "src": "land_shanghai.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_suzhou",
+      "src": "land_suzhou.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_nanjing",
+      "src": "land_nanjing.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_hangzhou",
+      "src": "land_hangzhou.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_ningbo",
+      "src": "land_ningbo.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_hefei",
+      "src": "land_hefei.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_wuhu",
+      "src": "land_wuhu.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_fuzhou",
+      "src": "land_fuzhou.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_quanzhou",
+      "src": "land_quanzhou.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_nanchang",
+      "src": "land_nanchang.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_ganzhou",
+      "src": "land_ganzhou.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_qingdao",
+      "src": "land_qingdao.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_jinan",
+      "src": "land_jinan.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_zhengzhou",
+      "src": "land_zhengzhou.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_luoyang",
+      "src": "land_luoyang.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_wuhan",
+      "src": "land_wuhan.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_yichang",
+      "src": "land_yichang.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_changsha",
+      "src": "land_changsha.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_yueyang",
+      "src": "land_yueyang.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_shenzhen",
+      "src": "land_shenzhen.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_guangzhou",
+      "src": "land_guangzhou.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_nanning",
+      "src": "land_nanning.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_liuzhou",
+      "src": "land_liuzhou.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_haikou",
+      "src": "land_haikou.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_sanya",
+      "src": "land_sanya.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_chongqing",
+      "src": "land_chongqing.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_chengdu",
+      "src": "land_chengdu.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_mianyang",
+      "src": "land_mianyang.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_guiyang",
+      "src": "land_guiyang.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_zunyi",
+      "src": "land_zunyi.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_kunming",
+      "src": "land_kunming.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_qujing",
+      "src": "land_qujing.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_lhasa",
+      "src": "land_lhasa.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_shigatse",
+      "src": "land_shigatse.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_xian",
+      "src": "land_xian.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_yulin",
+      "src": "land_yulin.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_lanzhou",
+      "src": "land_lanzhou.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_qingyang",
+      "src": "land_qingyang.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_dunhuang",
+      "src": "land_dunhuang.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_xining",
+      "src": "land_xining.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_haidong",
+      "src": "land_haidong.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_yinchuan",
+      "src": "land_yinchuan.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_wuzhong",
+      "src": "land_wuzhong.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_urumqi",
+      "src": "land_urumqi.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_karamay",
+      "src": "land_karamay.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_hongkong",
+      "src": "land_hongkong.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_macao",
+      "src": "land_macao.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_taipei",
+      "src": "land_taipei.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "land_newtaipei",
+      "src": "land_newtaipei.bin",
+      "width": 184,
+      "height": 156,
+      "preload": false
+    },
+    {
+      "id": "bay_0_0_0",
+      "src": "bay_0_0_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_0_0_0",
+      "src": "scene_0_0_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_0_0_1",
+      "src": "bay_0_0_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_0_0_1",
+      "src": "scene_0_0_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_0_1_0",
+      "src": "bay_0_1_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_0_1_0",
+      "src": "scene_0_1_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_0_1_1",
+      "src": "bay_0_1_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_0_1_1",
+      "src": "scene_0_1_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_0_2_0",
+      "src": "bay_0_2_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_0_2_0",
+      "src": "scene_0_2_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_0_2_1",
+      "src": "bay_0_2_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_0_2_1",
+      "src": "scene_0_2_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_0_3_0",
+      "src": "bay_0_3_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_0_3_0",
+      "src": "scene_0_3_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_0_3_1",
+      "src": "bay_0_3_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_0_3_1",
+      "src": "scene_0_3_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_1_0_0",
+      "src": "bay_1_0_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_1_0_0",
+      "src": "scene_1_0_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_1_0_1",
+      "src": "bay_1_0_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_1_0_1",
+      "src": "scene_1_0_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_1_1_0",
+      "src": "bay_1_1_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_1_1_0",
+      "src": "scene_1_1_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_1_1_1",
+      "src": "bay_1_1_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_1_1_1",
+      "src": "scene_1_1_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_1_2_0",
+      "src": "bay_1_2_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_1_2_0",
+      "src": "scene_1_2_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_1_2_1",
+      "src": "bay_1_2_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_1_2_1",
+      "src": "scene_1_2_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_1_3_0",
+      "src": "bay_1_3_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_1_3_0",
+      "src": "scene_1_3_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_1_3_1",
+      "src": "bay_1_3_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_1_3_1",
+      "src": "scene_1_3_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_2_0_0",
+      "src": "bay_2_0_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_2_0_0",
+      "src": "scene_2_0_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_2_0_1",
+      "src": "bay_2_0_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_2_0_1",
+      "src": "scene_2_0_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_2_1_0",
+      "src": "bay_2_1_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_2_1_0",
+      "src": "scene_2_1_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_2_1_1",
+      "src": "bay_2_1_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_2_1_1",
+      "src": "scene_2_1_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_2_2_0",
+      "src": "bay_2_2_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_2_2_0",
+      "src": "scene_2_2_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_2_2_1",
+      "src": "bay_2_2_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_2_2_1",
+      "src": "scene_2_2_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_2_3_0",
+      "src": "bay_2_3_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_2_3_0",
+      "src": "scene_2_3_0.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "bay_2_3_1",
+      "src": "bay_2_3_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "scene_2_3_1",
+      "src": "scene_2_3_1.bin",
+      "width": 480,
+      "height": 240,
+      "preload": false
+    },
+    {
+      "id": "drift_snow",
+      "src": "drift_snow.png",
+      "width": 52,
+      "height": 26,
+      "preload": false
+    },
+    {
+      "id": "drift_rain",
+      "src": "drift_rain.png",
+      "width": 52,
+      "height": 26,
+      "preload": false
+    },
+    {
+      "id": "drift_bird",
+      "src": "drift_bird.png",
+      "width": 52,
+      "height": 26,
+      "preload": false
+    },
+    {
+      "id": "drift_star",
+      "src": "drift_star.png",
+      "width": 52,
+      "height": 26,
+      "preload": false
+    },
+    {
+      "id": "drift_cloud",
+      "src": "drift_cloud.png",
+      "width": 52,
+      "height": 26,
+      "preload": false
     }
   ]
 }
