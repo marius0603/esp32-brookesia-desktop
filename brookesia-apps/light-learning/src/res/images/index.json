@@ -6,6 +6,167 @@
       "src": "launcher_icon.png",
       "width": 96,
       "height": 96
+    },
+    {
+      "id": "book",
+      "src": "book.bin",
+      "width": 66,
+      "height": 66,
+      "preload": false
+    },
+    {
+      "id": "cards0",
+      "src": "cards0.bin",
+      "width": 436,
+      "height": 116,
+      "preload": false
+    },
+    {
+      "id": "arithmetic0",
+      "src": "arithmetic0.bin",
+      "width": 436,
+      "height": 116,
+      "preload": false
+    },
+    {
+      "id": "english0",
+      "src": "english0.bin",
+      "width": 436,
+      "height": 116,
+      "preload": false
+    },
+    {
+      "id": "cards1",
+      "src": "cards1.bin",
+      "width": 436,
+      "height": 172,
+      "preload": false
+    },
+    {
+      "id": "arithmetic1",
+      "src": "arithmetic1.bin",
+      "width": 210,
+      "height": 180,
+      "preload": false
+    },
+    {
+      "id": "english1",
+      "src": "english1.bin",
+      "width": 210,
+      "height": 180,
+      "preload": false
+    },
+    {
+      "id": "cards2",
+      "src": "cards2.bin",
+      "width": 210,
+      "height": 364,
+      "preload": false
+    },
+    {
+      "id": "arithmetic2",
+      "src": "arithmetic2.bin",
+      "width": 210,
+      "height": 176,
+      "preload": false
+    },
+    {
+      "id": "english2",
+      "src": "english2.bin",
+      "width": 210,
+      "height": 176,
+      "preload": false
+    },
+    {
+      "id": "bird",
+      "src": "bird.bin",
+      "width": 164,
+      "height": 174,
+      "preload": false
+    },
+    {
+      "id": "garden",
+      "src": "garden.bin",
+      "width": 78,
+      "height": 78,
+      "preload": false
+    },
+    {
+      "id": "peek",
+      "src": "peek.bin",
+      "width": 78,
+      "height": 78,
+      "preload": false
+    },
+    {
+      "id": "apple",
+      "src": "apple.bin",
+      "width": 46,
+      "height": 46,
+      "preload": false
+    },
+    {
+      "id": "taken",
+      "src": "taken.bin",
+      "width": 46,
+      "height": 46,
+      "preload": false
+    },
+    {
+      "id": "symbol_back",
+      "src": "symbol_back.bin",
+      "width": 42,
+      "height": 42,
+      "preload": false
+    },
+    {
+      "id": "symbol_forward",
+      "src": "symbol_forward.bin",
+      "width": 42,
+      "height": 42,
+      "preload": false
+    },
+    {
+      "id": "symbol_speaker",
+      "src": "symbol_speaker.bin",
+      "width": 42,
+      "height": 42,
+      "preload": false
+    },
+    {
+      "id": "symbol_mic",
+      "src": "symbol_mic.bin",
+      "width": 42,
+      "height": 42,
+      "preload": false
+    },
+    {
+      "id": "symbol_replay",
+      "src": "symbol_replay.bin",
+      "width": 42,
+      "height": 42,
+      "preload": false
+    },
+    {
+      "id": "symbol_stop",
+      "src": "symbol_stop.bin",
+      "width": 42,
+      "height": 42,
+      "preload": false
+    },
+    {
+      "id": "symbol_wave",
+      "src": "symbol_wave.bin",
+      "width": 42,
+      "height": 42,
+      "preload": false
+    },
+    {
+      "id": "blank",
+      "src": "blank.bin",
+      "width": 2,
+      "height": 2,
+      "preload": false
     }
   ]
 }
