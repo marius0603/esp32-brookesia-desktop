@@ -1,4 +1,4 @@
-"""Check the shared touch targets and the independent s3.103 UI update."""
+"""Check shared touch targets and the independent square UI overlay."""
 import hashlib
 import json
 from pathlib import Path
@@ -77,6 +77,70 @@ class DeviceUI(unittest.TestCase):
                     png = (images / entry['src']).read_bytes()
                     self.assertEqual(int.from_bytes(png[16:20], 'big'), entry['width'])
                     self.assertEqual(int.from_bytes(png[20:24], 'big'), entry['height'])
+
+    def test_control_layouts(self):
+        # These offsets are set by refresh_controls_palette at runtime.
+        page = ui.child(ui.control_home(), 'page')
+        sliders = ui.child(page, 'quick_controls')
+        menu = ui.child(page, 'main_list')
+        self.assertEqual(len(menu['children']), 6)
+        for theme, quick_y, menu_y in [('jade', 80, 341), ('coast', 230, 94), ('amber', 80, 326)]:
+            with self.subTest(theme=theme):
+                bands = [(0, 74), (quick_y, sliders['placement']['height']),
+                         (menu_y, menu['placement']['height'])]
+                if theme == 'jade':
+                    section = ui.child(page, 'section')['placement']
+                    bands.append((section['y'], section['height']))
+                bands.sort()
+                for (y, height), (next_y, _) in zip(bands, bands[1:]):
+                    self.assertLessEqual(y + height, next_y)
+                self.assertLessEqual(sum(bands[-1]), 460)
+
+        def inside(parent):
+            p = parent['placement']
+            for c in parent.get('children', []):
+                pos = c['placement']
+                for axis, length in [('x', 'width'), ('y', 'height')]:
+                    self.assertGreaterEqual(pos[axis], 0, c['id'])
+                    self.assertLessEqual(pos[axis] + pos[length], p[length], c['id'])
+                inside(c)
+
+        inside(page)
+        inside(ui.child(dict(ui.settings())['screens/header.json'], 'lock_dialog/card'))
+        for index, name in enumerate(('brightness', 'volume')):
+            tile = ui.child(sliders, name)
+            self.assertEqual(tile['placement']['x'], index * 217)
+            track = ui.child(tile, 'slider')
+            pos = track['placement']
+            self.assertGreaterEqual(pos['height'], 32)
+            extra = pos['height'] // 2 + track['partStyles']['knob']['style']['padding']
+            self.assertGreaterEqual(pos['x'], extra)
+            self.assertLessEqual(pos['x'] + pos['width'] + extra, tile['placement']['width'])
+            self.assertEqual(track['rangeProps']['max'], 100)
+            self.assertEqual(track['rangeProps']['min'], 3 if index == 0 else 0)
+            self.assertEqual(track['events'], [{'type': 'released', 'action': 'settings.controls.' + name}])
+            self.assertGreaterEqual(ui.child(tile, 'amount')['placement']['width'], 80)
+        targets = []
+        for container in (sliders, menu):
+            for b in container['children']:
+                if b['type'] != 'button':
+                    continue
+                pos = b['placement']
+                x, y = pos['x'], pos['y'] + container['placement']['y']
+                for x0, y0, x1, y1 in targets:
+                    self.assertTrue(x + pos['width'] <= x0 or y + pos['height'] <= y0
+                                    or x >= x1 or y >= y1, b['id'])
+                targets.append((x, y, x + pos['width'], y + pos['height']))
+        self.assertEqual(len(targets), 8)
+        self.assertFalse(ui.child(sliders, 'quiet/toggle')['commonProps']['clickable'])
+        self.assertEqual(ui.child(sliders, 'quiet/toggle')['bindings']['toggleProps.checked'], 'checked')
+        self.assertEqual(ui.child(sliders, 'lock')['events'][0]['action'], 'settings.controls.lock')
+        for n in ('bluetooth', 'wifi'):
+            card = ui.child(dict(ui.settings())[f'screens/{n}.json'], 'page/phone_provisioning')
+            needed = 2 * card['style']['padding'] + (len(card['children'])-1) * card['layout']['gap']
+            needed += sum(ch['placement']['height'] for ch in card['children'])
+            self.assertLessEqual(needed, card['placement']['height'])
+            self.assertEqual(ui.child(card, 'status')['bindings']['labelProps.text'], 'text')
 
     def test_native_overlay(self):
         sums = json.loads((ROOT / 'packages/SHA256.json').read_bytes())

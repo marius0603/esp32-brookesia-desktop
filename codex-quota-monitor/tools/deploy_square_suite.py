@@ -12,7 +12,7 @@ from maintenance_client import SharedPowerDiagnosticClient
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / 'codex-quota-monitor/runtime'
-NATIVE_PACKAGE = 'packages/resources/square-suite-v2.zip'
+NATIVE_PACKAGE = 'packages/resources/square-suite-v3.zip'
 SUPPORTED = ['0.8.3-s3.101', '0.8.3-s3.102', '0.8.3-s3.103', '0.8.3-s3.104']
 CHILD = 'local.childmode'
 SHELL = 'brookesia.system.super.shell'
@@ -67,7 +67,7 @@ def native_files():
             assert digest == entry['sha256'], name
             target = entry['target']
             folder, app, rel = name.split('/', 2)
-            assert folder == 'square-ui-v2' and app in {'settings', 'files', 'app_store'}
+            assert folder == 'square-ui-v3' and app in {'settings', 'files', 'app_store'}
             assert rel.endswith('.json') and '..' not in rel and '\\' not in rel and not rel.startswith('/')
             assert target == f'/littlefs/apps/brookesia.general.{app}/res/{rel}'
             assert target not in files

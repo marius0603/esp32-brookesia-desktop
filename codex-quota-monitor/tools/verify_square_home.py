@@ -35,6 +35,8 @@ def main():
     parser.add_argument('--port', default='COM5')
     parser.add_argument('--finish', type=int, choices=range(3))
     parser.add_argument('--expect-saved', type=int, choices=range(3))
+    parser.add_argument('--audio', action='store_true',
+                        help='Also open the four audio apps without starting playback or recording')
     parser.add_argument('--require-cache', action='store_true',
                         help='Also verify every idle launcher snapshot on the standard app set')
     args = parser.parse_args()
@@ -85,7 +87,12 @@ def main():
                 seen = wait(layers, lambda items: any(item.get('rgb') == base and item['width'] >= 450
                             and item['height'] >= 440 for item in items), 32)
                 if package == 'brookesia.general.settings':
-                    assert any(v.get('rgb') == tile and v['width'] == 434 and v['height'] == 143 for v in seen)
+                    def panel(items):
+                        return next((v for v in items if v.get('rgb') == tile and v['width'] == 434
+                                     and v['height'] == 143), None)
+                    card = panel(seen) or panel(wait(layers, panel))
+                    assert card['y'] == (230 if base == 0x071626 else 80), card['y']
+                    print('  Control panel y', card['y'], flush=True)
                 if package == 'local.weather':
                     assert any(v['width'] == 428 and v['height'] in (163, 167) for v in seen)
                 print(f'  {package}  #{base:06X}', flush=True)
@@ -144,8 +151,11 @@ def main():
                 refresh_us = statistics.median(frame['refresh_us'] for frame in sweep['frames'])
                 print(f'{name}: {cols}x{rows}, {expected} tiles, {len(art)} illustrations, 24 scroll steps, cached={cached}', flush=True)
                 returned = {}
-                for package in ('brookesia.general.settings','brookesia.general.files',
-                                'brookesia.general.app_store','local.weather'):
+                packages = ['brookesia.general.settings', 'brookesia.general.files',
+                            'brookesia.general.app_store', 'local.weather']
+                if args.audio:
+                    packages += ['local.audiobook', 'local.nurserysongs', 'local.radio', 'local.voiceassistant']
+                for package in packages:
                     returned[package] = app_test(package, base, tile)
                 print('  Cache after return:', returned, flush=True)
                 expected_bytes = w*h*2*expected
@@ -160,10 +170,10 @@ def main():
                 select(args.finish if args.finish is not None else original)
         out = ROOT/'codex-quota-monitor/runtime/square-home-verification.json'
         out.write_text(json.dumps(report, indent=2), encoding='utf-8')
-        print('Three home layouts and all 12 app round trips passed.')
+        print('Three home layouts and', sum(len(t['returned']) for t in report), 'app round trips passed.')
         if args.require_cache:
             assert all(t['cache_bytes'] and all(t['returned'].values()) for t in report), 'Cache unavailable'
-            print('All three scroll runs and 12 app returns had a valid launcher cache.')
+            print('All scroll runs and app returns had a valid launcher cache.')
 
 
 if __name__ == '__main__':

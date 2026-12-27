@@ -248,5 +248,6 @@
   "packages/apps/local.virtualpet.debug.0.1.6.bpk": "8f1881d1c8991f7a8ea78cd85f7564f0f84094d3d574d79f4f1e322fcd4df9c7",
   "packages/apps/local.weather.debug.0.2.17.bpk": "744251fe449f726011f1924902a4f6c5d8d1f4f23867e681dd283fc3236c2d68",
   "packages/resources/square-suite-v2.zip": "a8258c9b49ec9c2edb89465a1aed3eac7c038b1230cf74b2873b1d8bba0b9fcf",
-  "packages/firmware/brookesia-0.8.3-s3.104-app-only.zip": "e7c3a8ec891d08dbdc0aba90c259a18aa48ab8e5770f50043a9aca5742cff5ff"
+  "packages/firmware/brookesia-0.8.3-s3.104-app-only.zip": "e7c3a8ec891d08dbdc0aba90c259a18aa48ab8e5770f50043a9aca5742cff5ff",
+  "packages/resources/square-suite-v3.zip": "8f3f3cf90470a161976b7901515946629f742eb6f27287dcae5a165560e418a5"
 }

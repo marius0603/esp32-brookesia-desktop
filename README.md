@@ -128,6 +128,8 @@ if (!(Test-Path -LiteralPath "$project\sdkconfig")) { Copy-Item -LiteralPath "$p
 
 ## 方屏桌面
 
+[控制中心 v3](codex-quota-monitor/SQUARE_SUITE.md) 在三套桌面上分别保留原来的入口顺序和主题色。亮度和音量并排显示，勿扰与触屏锁独立操作。已安装 s3.101 至 s3.104 和三套桌面的设备可单独更新系统界面包，无需重刷固件。
+
 s3.104 改善小马助手在小智模式下的语音连续性。设备先短暂缓冲，再边播放边解码，收到结束信号后立即释放余音。已装 s3.103 的设备只需备份并更新应用分区。见[语音播放与验证](codex-quota-monitor/VOICE_ASSISTANT.md)。
 
 s3.103 调整桌面滑动和点按。短划看松手前的速度，慢拖约五分之一页即可翻页。小幅回弹更快结束，停稳后可立即点按。已装 s3.102 的设备只需备份并更新应用分区，无需重装桌面或应用资源。见[手势与测试方法](codex-quota-monitor/PHONE_LAUNCHER.md)。
@@ -177,7 +179,7 @@ s3.92 恢复 s3.90 的深墨绿桌面和控制色板，底色为 `#101714`。天
 
 ## 固件文件与备份
 
-`packages/apps` 保存可安装 BPK，天气 [0.2.17](packages/apps/local.weather.debug.0.2.17.bpk)、听书 [0.3.10](packages/apps/local.audiobook.debug.0.3.10.bpk)、小马助手 [0.2.6](packages/apps/local.voiceassistant.debug.0.2.6.bpk)、儿歌 [0.1.6](packages/apps/local.nurserysongs.debug.0.1.6.bpk)、鱼缸 [0.1.12](packages/apps/local.aquarium.debug.0.1.12.bpk)。内置控制、文件与应用商店的更新见 [方屏资源包](packages/resources/square-suite-v2.zip)。`packages/firmware` 包含 [s3.104 应用分区固件](packages/firmware/brookesia-0.8.3-s3.104-app-only.zip) 及历史版本，更新步骤见 [资源监控](codex-quota-monitor/RESOURCE_MONITOR.md)。历史 [s3.58 更新包](packages/firmware/brookesia-0.8.3-s3.58-app-only.zip) 附带只用于核对的分区表。校验值见 `packages/SHA256.json`。
+`packages/apps` 保存可安装 BPK，天气 [0.2.17](packages/apps/local.weather.debug.0.2.17.bpk)、听书 [0.3.10](packages/apps/local.audiobook.debug.0.3.10.bpk)、小马助手 [0.2.6](packages/apps/local.voiceassistant.debug.0.2.6.bpk)、儿歌 [0.1.6](packages/apps/local.nurserysongs.debug.0.1.6.bpk)、鱼缸 [0.1.12](packages/apps/local.aquarium.debug.0.1.12.bpk)。内置控制、文件与应用商店的更新见 [方屏资源包 v3](packages/resources/square-suite-v3.zip)。`packages/firmware` 包含 [s3.104 应用分区固件](packages/firmware/brookesia-0.8.3-s3.104-app-only.zip) 及历史版本，更新步骤见 [资源监控](codex-quota-monitor/RESOURCE_MONITOR.md)。历史 [s3.58 更新包](packages/firmware/brookesia-0.8.3-s3.58-app-only.zip) 附带只用于核对的分区表。校验值见 `packages/SHA256.json`。
 它们不包含用户 NVS、Wi-Fi 数据或设备系统资源分区，不能当成任意新设备的完整恢复镜像。
 
 原电脑的恢复工具会检查完整备份和设备身份，新电脑没有备份时会拒绝直接烧录。这是已有防误刷机制。
