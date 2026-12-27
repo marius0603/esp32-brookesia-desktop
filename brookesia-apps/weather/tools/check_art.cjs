@@ -1,6 +1,6 @@
 // Independently decode the device files and compare with the original canvases.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
-const root=path.resolve(__dirname,'..'),art=require(root+'/tools/landmarks.cjs'),land=require(root+'/tools/landscapes.cjs')
+const root=path.resolve(__dirname,'..'),art=require(root+'/tools/city_views.cjs'),land=require(root+'/tools/landscapes.cjs')
 const index=require(root+'/src/res/images/index.json')
 let n=0,bytes=0
 for(const entry of index.images){

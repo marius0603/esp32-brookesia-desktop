@@ -342,7 +342,7 @@ test('picker reaches the 63 distinct landmarks via all 34 regions, with persiste
    const asset=images['land_'+id];
    assert.ok(asset && asset.preload===false,id);
    const bytes=fs.readFileSync(path.join(__dirname,'../src/res/images',asset.src));
-   assert.equal(bytes.readUInt16LE(4),184);assert.equal(bytes.readUInt16LE(6),156);
+   assert.equal(bytes.readUInt16LE(4),296);assert.equal(bytes.readUInt16LE(6),164);
    hashes.add(require('node:crypto').createHash('sha256').update(bytes).digest('hex'));
    h.app.on_action('compact.pick');assert.equal(h.value('fxTimer'),0);
    const n=regions.indexOf(area);
@@ -461,6 +461,37 @@ test('the 24-hour strip and overview textures never stay mounted together',()=>{
   assert.equal(h.calls.filter(c=>c.name==='DestroyView').length,24*(i+1));
   assert.equal(h.value('fxSky'),'scene_1_2_0');
  }
+});
+
+test('each city outside Qingdao has a distinct painted landscape beyond its landmark and fits the hero',()=>{
+ const crypto=require('node:crypto'),local=new Set();
+ const box=nodes['/main/compact/home/data/hero/landmark'].placement;
+ assert.equal(box.x+box.width,480);assert.equal(box.y+box.height,240);
+ for(const [,id] of require('../tools/cities.json')){
+  const a=images['land_'+id];
+  assert.equal(a.width,box.width);assert.equal(a.height,box.height);
+  const bytes=fs.readFileSync(path.join(__dirname,'../src/res/images',a.src));
+  const decoded=Buffer.alloc(bytes.readUInt32LE(20));
+  let n=0;
+  for(let i=24;i<bytes.length;){
+   const code=bytes[i++],len=code&127;
+   if(code&128){bytes.copy(decoded,n,i,i+2*len);i+=2*len;}
+   else{decoded.fill(bytes.subarray(i,i+2),n,n+2*len);i+=2;}
+   n+=2*len;
+  }
+  // The left 100 columns exclude the landmark. Qingdao uses dedicated bay skies.
+  const hash=crypto.createHash('sha256');let painted=0;
+  for(let y=0;y<a.height;y++){
+   const j=y*a.width;
+   hash.update(decoded.subarray(2*j,2*j+200));
+   const alpha=decoded.subarray(2*a.width*a.height+j,2*a.width*a.height+j+100);
+   painted+=alpha.filter(v=>v>20).length;
+   assert.equal(alpha[0]<8,true,id);
+  }
+  if(id==='qingdao')assert.equal(painted,0);
+  else {assert.ok(painted>900,id+' is missing its landscape');local.add(hash.digest('hex'));}
+ }
+ assert.equal(local.size,62);
 });
 
 console.log(count+' weather tests passed');

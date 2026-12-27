@@ -1,7 +1,7 @@
 // Run from any directory with Node and @napi-rs/canvas 0.1.100.
 const {createCanvas}=require('@napi-rs/canvas')
 const fs=require('node:fs'),path=require('node:path')
-const rows=require('./cities.json'),landmark=require('./landmarks.cjs'),landscape=require('./landscapes.cjs')
+const rows=require('./cities.json'),vista=require('./city_views.cjs'),landscape=require('./landscapes.cjs')
 const dir=path.join(__dirname,'../src/res/images')
 const file=path.join(dir,'index.json'),index=JSON.parse(fs.readFileSync(file,'utf8'))
 index.images=index.images.filter(a=>!/^(land_|scene_|drift_|bay_)/.test(a.id))
@@ -49,18 +49,19 @@ function save(id,canvas){
  fs.writeFileSync(path.join(dir,src),native?encode(canvas,id.startsWith('land_')):canvas.toBuffer('image/png'))
  index.images.push({id,src,width:canvas.width,height:canvas.height,preload:false})
 }
-const sheet=createCanvas(7*200,9*202),g=sheet.getContext('2d')
+const sheet=createCanvas(7*304,9*215),g=sheet.getContext('2d')
+const clear=landscape(1,0,false),coast=landscape(1,0,false,true)
 g.fillStyle='#071626';g.fillRect(0,0,sheet.width,sheet.height)
 rows.forEach(([region,id,name],i)=>{
- const art=landmark(id)
+ const art=vista(id)
  save('land_'+id,art)
- g.save();g.translate(i%7*200,Math.floor(i/7)*202)
- const sky=g.createLinearGradient(0,0,0,160)
- sky.addColorStop(0,'#1d456e');sky.addColorStop(1,'#efa56f')
- g.fillStyle=sky;g.beginPath();g.roundRect(4,4,192,156,15);g.fill()
- g.drawImage(art,8,4)
- g.fillStyle='#f9eddb';g.font='19px "Microsoft YaHei"';g.textAlign='center'
- g.fillText(name,100,187)
+ g.save();g.translate(i%7*304,Math.floor(i/7)*215)
+ g.save();g.beginPath();g.roundRect(4,4,296,164,14);g.clip()
+ g.drawImage(id==='qingdao'?coast:clear,-180,-72)
+ g.drawImage(art,4,4)
+ g.restore()
+ g.fillStyle='#f9eddb';g.font='20px "Microsoft YaHei"';g.textAlign='center'
+ g.fillText(name,152,196)
  g.restore()
 })
 if(process.argv[2])fs.writeFileSync(process.argv[2],sheet.toBuffer('image/png'))
@@ -68,7 +69,7 @@ if(process.argv[3]){
  const example=createCanvas(1440,240),pen=example.getContext('2d')
  for(const [x,theme,sky,night] of [[0,1,0,false],[480,0,0,false],[960,2,0,false]]){
   pen.drawImage(landscape(theme,sky,night,true),x,0)
-  pen.drawImage(landmark('qingdao'),x+288,77)
+  pen.drawImage(vista('qingdao'),x+184,76)
  }
  fs.writeFileSync(process.argv[3],example.toBuffer('image/png'))
 }

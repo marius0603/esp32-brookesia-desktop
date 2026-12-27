@@ -1,6 +1,6 @@
 # 项目接续状态
 
-- 天气 0.2.18 已扩充至 34 个地区、63 座城市，手动选城和三天预报已通过实屏确认。青岛为五四广场“五月的风”，三套主题都保留海景。见[地标总览](brookesia-apps/weather/assets/cities.png)和[更新说明](codex-quota-monitor/WEATHER.md)。
+- 天气 0.2.19 已安装到 s3.104，青岛保留海湾，另 62 座城市逐一绘制当地风貌。91 个更新文件通过回读校验，三套主题下抽查成都、敦煌、青岛、杭州通过，已恢复杭州和海上晨光。见[地标总览](brookesia-apps/weather/assets/cities.png)和[更新说明](codex-quota-monitor/WEATHER.md)。
 
 - s3.103 在 s3.102 的三套方屏桌面上优化了左右短划、按剩余距离吸附和图标点按。应用分区已读回校验，三套主题的滚动和 12 次应用往返通过，海上晨光已恢复。见[桌面实测](codex-quota-monitor/PHONE_LAUNCHER.md)。
 

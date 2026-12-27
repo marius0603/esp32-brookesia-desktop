@@ -40,7 +40,7 @@ for(let j=0;j<3;j++){
   label('sky'+j,142,y+4,136,32,'',19,muted,'left'),label('range'+j,273,y+2,143,36,'',22,accent))
 }
 const hero=panel('hero',0,0,480,240,[
- image('sky',0,0,480,240),image('landmark',288,77,184,156),
+ image('sky',0,0,480,240),image('landmark',184,76,296,164),
  ...Array.from({length:6},(_,i)=>image('motion'+i,222+i*35,78,52,26,
   {'placement.x':'x','placement.y':'y','style.opacity':'opacity'})),
  label('temperature',30,64,232,112,'--°',86,'#fff9e8','left'),

@@ -546,7 +546,7 @@ module.exports = id=>{
  oval(92,140,91,7,ink+'aa')
  main()
  oval(92,142,89,4,ink)
- line('M25 145H77M102 147H155M72 151H118',glass,1.2)
+ if(id==='qingdao')line('M25 145H77M102 147H155M72 151H118',glass,1.2)
  const out=createCanvas(184,156)
  out.getContext('2d').drawImage(art,0,0,184,156)
  return out

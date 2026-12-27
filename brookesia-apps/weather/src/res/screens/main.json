@@ -2209,10 +2209,10 @@
                       "id": "landmark",
                       "placement": {
                         "mode": "absolute",
-                        "x": 288,
-                        "y": 77,
-                        "width": 184,
-                        "height": 156
+                        "x": 184,
+                        "y": 76,
+                        "width": 296,
+                        "height": 164
                       },
                       "commonProps": {
                         "scrollable": false,
