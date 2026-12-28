@@ -43,7 +43,8 @@
     "patches/native-frame-surface.patch",
     "patches/three-home-layouts.patch",
     "patches/launcher-touch-response.patch",
-    "patches/launcher-release-response.patch"
+    "patches/launcher-release-response.patch",
+    "patches/control-touch-response.patch"
   ],
   "sha256": {
     "patches/brookesia-s3.patch": "75e0bb3f720b9bd442955f1b04ab4d6f1437c2cbdfa4359646f1176044bc0346",
@@ -57,7 +58,7 @@
     "phone-remote/tools/downloads.json": "f4dca27ac3cb2d5b30d308eafae0ae106e9108809f3d0d0f595664f98f0e8e1d",
     "phone-remote/tools/requirements-signing.txt": "8b5c18678b29b5e8e0fb586a35ac1dce3ccd9da321e8f12ace0e118350b4e568",
     "platform/super_s3_216/sdkconfig.reproducible": "909bf7e7e565b5dc1e9f02f20b954daf34b6a07272a44b976fb3b2aae30593e0",
-    "versions.json": "23ef447de05026967c99dbcbdddc0b32c2d2a62c7ba12a2d7283f93cf6cab445",
+    "versions.json": "1be5a03d95e9d250944d16debeca711fe648bbd677498bf93fb9443a77b7a82d",
     "platform/super_s3_216/main/modules/audiobook/sonic/sonic.c": "52a51002bd22aac5c2105187c27cd393a34f13143c8ae97b0964ad27dec1c1ea",
     "platform/super_s3_216/main/modules/audiobook/sonic/sonic.h": "a2fc087b68c25141e2fb7ab56e71b111bee79cf311fcc850d492eb574c0eeffe",
     "patches/transparent-launcher.patch": "b9cbe446371691db2c9e4674b73293646b63ca003a24f59a5c0a2646ce871732",
@@ -71,7 +72,7 @@
     "patches/bounded-display-dma.patch": "b1e6eb13627718506036f14f94f0a9cb3bac0a893094068084707bb29152e290",
     "patches/persistent-display-dma.patch": "cc8c6cf3dbe36d4089abff0242a3f740cca31e111138ea88df3a341b09d8c264",
     "patches/aligned-display-strips.patch": "1629b23605921dd00fab60995969fd3ad5c5243cb540b9f20a64da4841d25dc2",
-    "platform/super_s3_216/CMakeLists.txt": "1a7a91da7eba5cd1d38b28e5a150faa5dd8e2a64cf69083b7729e62213107497",
+    "platform/super_s3_216/CMakeLists.txt": "149a0cdc1544fdff1afc37e762a69b6dcdf5bcfd4efee750424c10b8ebfc0424",
     "platform/super_s3_216/main/modules/display.cpp": "1042ec98b45d8f95bf94200ca0ba09f18d03e607eca9bbcd7db0d745c5fd9dad",
     "platform/super_s3_216/main/modules/device_modes/device_modes.cpp": "168952332c3df2d1ed3379460155d0368f0045dc1a44ac9c61a9a72a090ec8e6",
     "platform/super_s3_216/main/modules/device_modes/resource_monitor.cpp": "0f4d6b9c6fa5d4247a4e74e3335a0c82a46d8080ec6f2c191149df38c558a85f",
@@ -219,8 +220,8 @@
     "packages/resources/square-home/shell/screens/app_launcher.json": "15ca2a4a912d5ff4703ad1437fd70bce41fde30c6b507907610a886780edb044",
     "packages/resources/square-home/shell/templates/launcher_app_button.json": "e72d6ef0e892874b358616c210bd925f20bb2f97650749447fb621f09e839f28",
     "codex-quota-monitor/tools/verify_square_home.py": "5787acc3f2712c6fd26f7efe79f9fc35583a6c1331347fd2d21dd8ab4ad6af56",
-    "codex-quota-monitor/tools/deploy_square_control_themes.py": "a6b2b131ba0aa07c547ad11ce3ac9e5037cc08c784ea60797922b836cac8a571",
-    "codex-quota-monitor/tools/package_app_only_firmware.py": "c75c79f95b7f60eb0d6bb61b1000becee0afdb1f42f3b899b212562bbdb9cb60",
+    "codex-quota-monitor/tools/deploy_square_control_themes.py": "ee4e52feb91fecf28c102b60a24d232170413ec243403f242092b1cbab778189",
+    "codex-quota-monitor/tools/package_app_only_firmware.py": "5c18ba379932219a1399df2945302aa1ccdbf5b772ea8e49424d9039acd321ac",
     "platform/super_s3_216/main/modules/aquarium/swim.hpp": "f135e0e2b5a019425d41f8e59c625f3ff684cfcffc0973b5029cde7282cca000",
     "codex-quota-monitor/tools/verify_aquarium_scene.py": "41ae321ef27e440fedc0b50420a563a6b85ceb1ce7acd7fb0d9358c92c15e18a",
     "codex-quota-monitor/tools/deploy_aquarium.py": "a2f9ad1d3e833ae650605faec106e091446c26cf30627fc0b97d04eda8f00744",
@@ -232,8 +233,8 @@
     "brookesia-apps/aquarium/src/res/screens/main.json": "4a3e3890dbfa07501abafe9f989db28c34bca55e3eb87c9dc98aaf7d519e9ca4",
     "brookesia-apps/aquarium/tools/build_resources.py": "0d9d31537bcccb4b0461dd3fb094357f775a7c1803a57f4cb1c68379a9fcf9fb",
     "tools/build_player_art.cjs": "e390540050bca10b31ae831b8932e766b89ca262634f20cc9c18551771e7493f",
-    "tools/package_square_apps.py": "43f6435ef77af687dee66a073d0002dccbacd77366354bbeef096136f97d7db3",
-    "codex-quota-monitor/tools/deploy_square_suite.py": "cfea3b013bc86522e40bc06496e9296f9a3f1cd52c9a97c669669936023ee6e4",
+    "tools/package_square_apps.py": "7e93dda1f8c3106ffa9cb084b259b216e608a558a166b6a2ed7819f5532a98d3",
+    "codex-quota-monitor/tools/deploy_square_suite.py": "6e1519c835b5a1110b708a9c5084ab06d82203f6a1eee801b88fe98e9f699556",
     "codex-quota-monitor/tools/verify_square_suite.py": "7ab4ba51780df2be4dea967f4f223fd0da97ac3ad564ead315d00488f6bdae4e",
     "codex-quota-monitor/tools/verify_story_covers.py": "c7de0b659e706b8e1dc10336eabbaf4ba4f6ead16cbcb691281c1c9ccd985136",
     "tools/encode_square_headers.cjs": "510cd5b8bebb6ea6e9177108b0d64bdddecc328d90ee788de6ab7fecdcc091dc",
@@ -243,7 +244,7 @@
     "patches/launcher-touch-response.patch": "949688adc3f6ba0d330027bd79d65a63429d319f33acf711d12afd03df5b57bc",
     "platform/super_s3_216/main/modules/launcher_motion.hpp": "490cfaa5612bca03bfcba64229b64f9c98f4f204e95b8269ecb6d29da8bbf67b",
     "tests/launcher_swipe_static.cpp": "c3c3a3a755594fd6535e3138ee9a9696401afa16ee896062718e5ca44378ff9e",
-    "tests/test_square_home.py": "ee2e3e39de567a76b4ec517e00886954baae2b9ef1f864426d4a70d7c2d7ac39",
+    "tests/test_square_home.py": "b27397c3aca35216f549048477dbcefe42a3a3667e7f0e6e48145d87e6d2b217",
     "codex-quota-monitor/tools/benchmark_launcher.py": "1f12c571088fce84373a2cd071d23e735e6f978d6a5ba203e6e7b888353e9d28",
     "brookesia-apps/audiobook/src/res/screens/main.json": "a051c839a7e866092f29ddc22f3dc8145c021a9901d154ea70adc50163a8e131",
     "brookesia-apps/radio/src/res/screens/main.json": "abe669f653d963304f8d73db154484ce2230bd3879f3725b47faac5551fecf44",
@@ -285,6 +286,9 @@
     "tools/encode_lvgl_rle.cjs": "86110fec014b06376883ef45e50afea205647df87e8788e5dc6728105b35aaf5",
     "patches/launcher-release-response.patch": "c4a0fd9ddfb2138112e5165e4a509d8d82f0d5e98eb9376892c913e9847a6e13",
     "platform/super_s3_216/main/modules/launcher_strip.hpp": "2876eb10103689c92dc5b621e5209dd0962ec2a261311ce66ffcf4dc8fe810ae",
-    "tests/launcher_strip.cpp": "e17f6a058e183e48d27eb8ad3495bc981eeaa0bc7c40ff85ab232f6224b6a282"
+    "tests/launcher_strip.cpp": "e17f6a058e183e48d27eb8ad3495bc981eeaa0bc7c40ff85ab232f6224b6a282",
+    "codex-quota-monitor/tools/benchmark_controls.py": "3985eec9322993002ed5fc580b8a67b81938f100c6d766589ad85e575e1e4785",
+    "patches/control-touch-response.patch": "fc9072a3d4d1346f1f3bbcaf00202b7bcbf819b2c5c223b752e24070a5ed3028",
+    "tests/control_touch.cpp": "b0a7f8b89ce0287745ac434557011cbf2735c5d3d8c89064f186aa84da2023ce"
   }
 }

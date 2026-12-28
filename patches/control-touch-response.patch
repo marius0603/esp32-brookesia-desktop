@@ -1,0 +1,714 @@
+diff --git a/gui/brookesia_gui_lvgl/src/event.cpp b/gui/brookesia_gui_lvgl/src/event.cpp
+--- a/gui/brookesia_gui_lvgl/src/event.cpp
++++ b/gui/brookesia_gui_lvgl/src/event.cpp
+@@ -16,101 +16,6 @@
+ namespace esp_brookesia::gui::lvgl {
+ 
+ namespace {
+-
+-static void track_touch_guard(TouchGuard &gesture, lv_indev_t *indev)
+-{
+-    lv_point_t point{};
+-    lv_indev_get_point(indev, &point);
+-    const auto dx = std::abs(point.x - gesture.origin.x);
+-    const auto dy = std::abs(point.y - gesture.origin.y);
+-    const int limit = gesture.launcher ? 10 : 8;
+-    gesture.moved |= dx >= limit || dy >= limit;
+-    if (gesture.direction == TouchGuard::Direction::Pending) {
+-        if (dy >= 8 && dx <= dy + 3) {
+-            gesture.direction = TouchGuard::Direction::Vertical;
+-        } else if (dx >= 12 && dx >= dy + 6) {
+-            gesture.direction = TouchGuard::Direction::Horizontal;
+-        }
+-    }
+-}
+-
+-static void on_touch_guard(lv_event_t *event)
+-{
+-    auto *indev = lv_indev_active();
+-    if (indev == nullptr || lv_indev_get_type(indev) != LV_INDEV_TYPE_POINTER) {
+-        return;
+-    }
+-    auto *object = lv_event_get_current_target_obj(event);
+-    if (object != lv_event_get_target_obj(event)) {
+-        return;
+-    }
+-    auto &gesture = *static_cast<TouchGuard *>(lv_event_get_user_data(event));
+-    const bool slider = lv_obj_check_type(object, &lv_slider_class);
+-    const auto code = lv_event_get_code(event);
+-    if (code == LV_EVENT_PRESSED) {
+-        gesture.pointer = indev;
+-        lv_indev_get_point(indev, &gesture.origin);
+-        gesture.direction = TouchGuard::Direction::Pending;
+-        gesture.moved = false;
+-        if (gesture.grid_button) {
+-            // Keep a press that landed on a moving page from launching an
+-            // icon that slid away. A fresh tap at rest has no cooldown.
+-            for (auto *parent = lv_obj_get_parent(object); parent; parent = lv_obj_get_parent(parent)) {
+-                if (!lv_obj_has_flag(parent, LV_OBJ_FLAG_SCROLLABLE)) continue;
+-                lv_point_t end{};
+-                lv_obj_get_scroll_end(parent, &end);
+-                const auto x = lv_obj_get_scroll_x(parent);
+-                const auto width = lv_obj_get_width(parent);
+-                if (width > 0) {
+-                    const auto offset = std::abs(x % width);
+-                    gesture.moved |= std::abs(end.x - x) >= 10 || (offset >= 10 && width - offset >= 10);
+-                }
+-            }
+-        }
+-        gesture.click_allowed = false;
+-        if (!lv_obj_has_flag(object, LV_OBJ_FLAG_PRESS_LOCK)) {
+-            // Keep the original scroll chain when the finger leaves the widget.
+-            lv_obj_add_flag(object, LV_OBJ_FLAG_PRESS_LOCK);
+-            gesture.temporary_press_lock = true;
+-        }
+-        return;
+-    }
+-    if (code == LV_EVENT_CLICKED) {
+-        if (!gesture.click_allowed) lv_event_stop_processing(event);
+-        gesture.click_allowed = false;
+-        return;
+-    }
+-
+-    const bool owned = gesture.pointer == indev;
+-    if (owned && code != LV_EVENT_PRESS_LOST) track_touch_guard(gesture, indev);
+-    const bool horizontal = owned && gesture.direction == TouchGuard::Direction::Horizontal;
+-    if (code == LV_EVENT_PRESSING) {
+-        // LVGL runs the slider before resolving its parent scroll. An early
+-        // value change takes the vertical scroll chain away from the page.
+-        if (slider && !horizontal) lv_event_stop_processing(event);
+-        return;
+-    }
+-
+-    const bool scrolling = lv_indev_get_scroll_obj(indev) != nullptr;
+-    const bool tapped = owned && !gesture.moved && !scrolling;
+-    if (owned) {
+-        gesture.pointer = nullptr;
+-        if (gesture.temporary_press_lock) {
+-            lv_obj_remove_flag(object, LV_OBJ_FLAG_PRESS_LOCK);
+-            gesture.temporary_press_lock = false;
+-        }
+-    }
+-    gesture.click_allowed = code == LV_EVENT_RELEASED && tapped;
+-    const bool accepted = code == LV_EVENT_PRESS_LOST ? !slider || horizontal :
+-                          tapped || (slider && horizontal && !scrolling);
+-    // Let press.scale see the release even on a drag. Only gate CLICKED.
+-    if (!accepted && !gesture.launcher) {
+-        // A native slider also changes value on PRESS_LOST. Clear its pressed
+-        // style without forwarding an unclaimed touch to the widget.
+-        lv_obj_remove_state(object, LV_STATE_PRESSED);
+-        lv_event_stop_processing(event);
+-    }
+-}
+ 
+ static void bind_touch_guard(Record &record, const std::vector<EventBinding> &events)
+ {
+@@ -136,13 +41,11 @@
+     const bool launcher = grid_button || emits([](const auto &action) {
+         return action.starts_with("super.square.");
+     });
+-    if (!launcher && !std::any_of(events.begin(), events.end(), [](const EventBinding &event) {
+-        return event.action.starts_with("settings.");
+-    })) {
+-        return;
+-    }
+-    if (record.type == NodeType::Slider && std::any_of(events.begin(), events.end(), [](const EventBinding &event) {
+-        return event.action == "settings.controls.brightness" || event.action == "settings.controls.volume";
++    if (!launcher && !emits([](const auto &action) { return action.starts_with("settings."); })) {
++        return;
++    }
++    if (record.type == NodeType::Slider && emits([](const auto &action) {
++        return action == "settings.controls.brightness" || action == "settings.controls.volume";
+     })) {
+         lv_obj_set_ext_click_area(record.object, 15);
+     }
+@@ -150,11 +53,7 @@
+     record.touch_guard->launcher = launcher;
+     record.touch_guard->grid_button = grid_button;
+     if (grid_button) lv_obj_set_ext_click_area(record.object, 3);
+-    for (const auto code : {LV_EVENT_PRESSED, LV_EVENT_PRESSING, LV_EVENT_PRESS_LOST,
+-                            LV_EVENT_RELEASED, LV_EVENT_CLICKED}) {
+-        lv_obj_add_event_cb(record.object, on_touch_guard,
+-                            static_cast<lv_event_code_t>(code | LV_EVENT_PREPROCESS), record.touch_guard.get());
+-    }
++    install_touch_guard(record.object, *record.touch_guard);
+ }
+ 
+ static void append_pointer_payload(BackendEvent &event)
+diff --git a/gui/brookesia_gui_lvgl/src/private/types.hpp b/gui/brookesia_gui_lvgl/src/private/types.hpp
+--- a/gui/brookesia_gui_lvgl/src/private/types.hpp
++++ b/gui/brookesia_gui_lvgl/src/private/types.hpp
+@@ -5,6 +5,7 @@
+  */
+ #pragma once
+ 
++#include "control_touch.hpp"
+ #include <array>
+ #include <cstdint>
+ #include <cstddef>
+@@ -66,19 +67,6 @@
+ };
+ 
+ BROOKESIA_DESCRIBE_STRUCT(EventContext, (), (impl, handle, type, action))
+-
+-struct TouchGuard {
+-    enum class Direction { Pending, Horizontal, Vertical };
+-
+-    lv_indev_t *pointer = nullptr;
+-    lv_point_t origin{};
+-    Direction direction = Direction::Pending;
+-    bool moved = false;
+-    bool click_allowed = false;
+-    bool temporary_press_lock = false;
+-    bool launcher = false;
+-    bool grid_button = false;
+-};
+ 
+ struct ArcGradientContext {
+     BackendImpl *impl = nullptr;
+diff --git a/gui/brookesia_gui_lvgl/src/private/control_touch.hpp b/gui/brookesia_gui_lvgl/src/private/control_touch.hpp
+new file mode 100644
+--- /dev/null
++++ b/gui/brookesia_gui_lvgl/src/private/control_touch.hpp
+@@ -0,0 +1,200 @@
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++#include <algorithm>
++#include <cstdlib>
++#if __has_include("lvgl/lvgl.h")
++#   include "lvgl/lvgl.h"
++#   include "lvgl/src/indev/lv_indev_private.h"
++#else
++#   include "lvgl.h"
++#   include "src/indev/lv_indev_private.h"
++#endif
++
++namespace esp_brookesia::gui::lvgl {
++
++namespace control_motion {
++
++// LVGL 9.5 stops a throw before sending PRESSED to the new target. Both
++// events are dispatched by the same input sample. Consume only that press.
++struct StopSample {
++    lv_indev_t *source = nullptr;
++    uint32_t timestamp = 0;
++};
++inline StopSample stopped;
++
++inline bool interrupted(lv_indev_t *indev, lv_obj_t *object)
++{
++    if (stopped.source == indev && stopped.timestamp == indev->timestamp) {
++        stopped = {};
++        return true;
++    }
++    for (auto *parent = lv_obj_get_parent(object); parent; parent = lv_obj_get_parent(parent)) {
++        if (lv_obj_has_flag(parent, LV_OBJ_FLAG_SCROLLABLE) && lv_obj_is_scrolling(parent)) return true;
++    }
++    return false;
++}
++
++inline void on_scroll(lv_event_t *event)
++{
++    if (lv_event_get_current_target(event) != lv_event_get_target(event)) return;
++    auto *indev = lv_indev_active();
++    if (!indev || lv_event_get_param(event) != indev || lv_indev_get_type(indev) != LV_INDEV_TYPE_POINTER) return;
++    if (lv_event_get_code(event) == LV_EVENT_SCROLL_END) {
++        if (lv_indev_get_state(indev) == LV_INDEV_STATE_PRESSED) stopped = {indev, indev->timestamp};
++        return;
++    }
++    // Preserve native LVGL decay. Its velocity estimate sums several
++    // displacements, so bound the initial throw to avoid skipping rows.
++    auto &v = indev->pointer.scroll_throw_vect;
++    v.x = 0;
++    v.y = std::clamp<int32_t>(v.y, -26, 26);
++    if (std::abs(v.y) <= 2) v.y = 0;
++}
++
++inline void configure_page(lv_obj_t *object)
++{
++    for (auto *p = lv_obj_get_parent(object); p; p = lv_obj_get_parent(p)) {
++        if (!lv_obj_has_flag(p, LV_OBJ_FLAG_SCROLLABLE)) continue;
++        for (uint32_t i = 0; i < lv_obj_get_event_count(p); ++i) {
++            if (lv_event_dsc_get_cb(lv_obj_get_event_dsc(p, i)) == on_scroll) return;
++        }
++        lv_obj_set_scroll_dir(p, LV_DIR_VER);
++        lv_obj_add_flag(p, LV_OBJ_FLAG_SCROLL_MOMENTUM);
++        lv_obj_add_event_cb(p, on_scroll, LV_EVENT_SCROLL_THROW_BEGIN, nullptr);
++        lv_obj_add_event_cb(p, on_scroll, LV_EVENT_SCROLL_END, nullptr);
++        return;
++    }
++}
++
++} // namespace control_motion
++
++struct TouchGuard {
++    enum class Direction { Pending, Horizontal, Vertical };
++
++    lv_indev_t *pointer = nullptr;
++    lv_point_t origin{};
++    Direction direction = Direction::Pending;
++    bool moved = false;
++    bool stopping = false;
++    bool click_allowed = false;
++    bool temporary_press_lock = false;
++    bool launcher = false;
++    bool grid_button = false;
++};
++
++inline void track_touch_guard(TouchGuard &gesture, lv_indev_t *indev)
++{
++    lv_point_t point{};
++    lv_indev_get_point(indev, &point);
++    const auto dx = std::abs(point.x - gesture.origin.x);
++    const auto dy = std::abs(point.y - gesture.origin.y);
++    const int limit = gesture.launcher ? 10 : 7;
++    gesture.moved |= dx >= limit || dy >= limit;
++    if (!gesture.launcher && gesture.direction == TouchGuard::Direction::Pending) {
++        // Keep the first clear axis for the entire contact, including a
++        // reversal back over the initial position. Diagonals favour scrolling.
++        if (dy >= 7 && dx <= dy + 4) {
++            gesture.direction = TouchGuard::Direction::Vertical;
++        } else if (dx >= 10 && dx >= dy + 6 && 2 * dx >= 3 * dy) {
++            gesture.direction = TouchGuard::Direction::Horizontal;
++        }
++    } else if (gesture.direction == TouchGuard::Direction::Pending) {
++        if (dy >= 8 && dx <= dy + 3) {
++            gesture.direction = TouchGuard::Direction::Vertical;
++        } else if (dx >= 12 && dx >= dy + 6) {
++            gesture.direction = TouchGuard::Direction::Horizontal;
++        }
++    }
++}
++
++inline void on_touch_guard(lv_event_t *event)
++{
++    auto *indev = lv_indev_active();
++    if (indev == nullptr || lv_indev_get_type(indev) != LV_INDEV_TYPE_POINTER) {
++        return;
++    }
++    auto *object = lv_event_get_current_target_obj(event);
++    if (object != lv_event_get_target_obj(event)) {
++        return;
++    }
++    auto &gesture = *static_cast<TouchGuard *>(lv_event_get_user_data(event));
++    const bool slider = lv_obj_check_type(object, &lv_slider_class);
++    const auto code = lv_event_get_code(event);
++    if (code == LV_EVENT_PRESSED) {
++        gesture.pointer = indev;
++        lv_indev_get_point(indev, &gesture.origin);
++        gesture.direction = TouchGuard::Direction::Pending;
++        gesture.stopping = !gesture.launcher && control_motion::interrupted(indev, object);
++        gesture.moved = gesture.stopping;
++        if (gesture.grid_button) {
++            // Keep a press that landed on a moving page from launching an
++            // icon that slid away. A fresh tap at rest has no cooldown.
++            for (auto *parent = lv_obj_get_parent(object); parent; parent = lv_obj_get_parent(parent)) {
++                if (!lv_obj_has_flag(parent, LV_OBJ_FLAG_SCROLLABLE)) continue;
++                lv_point_t end{};
++                lv_obj_get_scroll_end(parent, &end);
++                const auto x = lv_obj_get_scroll_x(parent);
++                const auto width = lv_obj_get_width(parent);
++                if (width > 0) {
++                    const auto offset = std::abs(x % width);
++                    gesture.moved |= std::abs(end.x - x) >= 10 || (offset >= 10 && width - offset >= 10);
++                }
++            }
++        }
++        gesture.click_allowed = false;
++        if (!lv_obj_has_flag(object, LV_OBJ_FLAG_PRESS_LOCK)) {
++            // Keep the original scroll chain when the finger leaves the widget.
++            lv_obj_add_flag(object, LV_OBJ_FLAG_PRESS_LOCK);
++            gesture.temporary_press_lock = true;
++        }
++        return;
++    }
++    if (code == LV_EVENT_CLICKED) {
++        if (!gesture.click_allowed) lv_event_stop_processing(event);
++        gesture.click_allowed = false;
++        return;
++    }
++
++    const bool owned = gesture.pointer == indev;
++    if (owned && code != LV_EVENT_PRESS_LOST) track_touch_guard(gesture, indev);
++    const bool horizontal = owned && !gesture.stopping && gesture.direction == TouchGuard::Direction::Horizontal;
++    if (code == LV_EVENT_PRESSING) {
++        // LVGL runs the slider before resolving its parent scroll. An early
++        // value change takes the vertical scroll chain away from the page.
++        if (slider && (!horizontal || lv_indev_get_scroll_obj(indev))) lv_event_stop_processing(event);
++        return;
++    }
++
++    const bool scrolling = lv_indev_get_scroll_obj(indev) != nullptr;
++    const bool tapped = owned && !gesture.moved && !scrolling;
++    if (owned) {
++        gesture.pointer = nullptr;
++        if (gesture.temporary_press_lock) {
++            lv_obj_remove_flag(object, LV_OBJ_FLAG_PRESS_LOCK);
++            gesture.temporary_press_lock = false;
++        }
++    }
++    gesture.click_allowed = code == LV_EVENT_RELEASED && tapped;
++    const bool accepted = code == LV_EVENT_PRESS_LOST ? !slider || horizontal :
++                          tapped || (slider && horizontal && !scrolling);
++    // Let press.scale see the release even on a drag. Only gate CLICKED.
++    if (!accepted && !gesture.launcher) {
++        // A native slider also changes value on PRESS_LOST. Clear its pressed
++        // style without forwarding an unclaimed touch to the widget.
++        lv_obj_remove_state(object, LV_STATE_PRESSED);
++        lv_event_stop_processing(event);
++    }
++}
++
++inline void install_touch_guard(lv_obj_t *object, TouchGuard &guard)
++{
++    if (!guard.launcher) control_motion::configure_page(object);
++    for (const auto code : {LV_EVENT_PRESSED, LV_EVENT_PRESSING, LV_EVENT_PRESS_LOST,
++                            LV_EVENT_RELEASED, LV_EVENT_CLICKED}) {
++        lv_obj_add_event_cb(object, on_touch_guard,
++                            static_cast<lv_event_code_t>(code | LV_EVENT_PREPROCESS), &guard);
++    }
++}
++
++} // namespace esp_brookesia::gui::lvgl
+diff --git a/app/brookesia_app_settings/src/app/lifecycle.ipp b/app/brookesia_app_settings/src/app/lifecycle.ipp
+--- a/app/brookesia_app_settings/src/app/lifecycle.ipp
++++ b/app/brookesia_app_settings/src/app/lifecycle.ipp
+@@ -160,23 +160,25 @@
+     if (!result) {
+         return result;
+     }
+-    stage_started_at = SteadyClock::now();
+-    result = refresh_theme_state(context);
+-    log_start_profile("refresh_theme_state", stage_started_at, start_profile_started_at);
+-    if (!result) {
+-        return result;
+-    }
+-    stage_started_at = SteadyClock::now();
+-    result = refresh_language_state(context);
+-    log_start_profile("refresh_language_state", stage_started_at, start_profile_started_at);
+-    if (!result) {
+-        return result;
++    if (!impl_->square_controls_ui) {
++        stage_started_at = SteadyClock::now();
++        result = refresh_theme_state(context);
++        log_start_profile("refresh_theme_state", stage_started_at, start_profile_started_at);
++        if (!result) {
++            return result;
++        }
++        stage_started_at = SteadyClock::now();
++        result = refresh_language_state(context);
++        log_start_profile("refresh_language_state", stage_started_at, start_profile_started_at);
++        if (!result) {
++            return result;
++        }
+     }
+ 
+     stage_started_at = SteadyClock::now();
+     bind_storage_service();
+     bind_wifi_service();
+-    bind_sntp_service();
++    if (!impl_->square_controls_ui) bind_sntp_service();
+     log_start_profile("bind_services", stage_started_at, start_profile_started_at);
+ 
+     stage_started_at = SteadyClock::now();
+@@ -203,6 +205,12 @@
+         BROOKESIA_LOGW("Failed to refresh Device service state: %1%", result.error());
+     }
+     wifi_ui_state_.service_ready = wifi_service_binding_.is_valid() && WifiHelper::is_running();
++    // The square home has no visible network summary, language or timezone.
++    // Populate those screens on demand. Preferences still apply on startup.
++    if (impl_->square_controls_ui) {
++        start_profile_succeeded = true;
++        return {};
++    }
+     if (wifi_ui_state_.enabled) {
+         stage_started_at = SteadyClock::now();
+         result = refresh_wifi_service_state(context);
+@@ -349,7 +357,9 @@
+     if(name=="quiet_hours_refresh"){
+         if(context_){
+             refresh_controls_palette(context);
+-            if(current_page_==PAGE_SOUND)(void)refresh_sound_state(context);
++            if (current_page_ == PAGE_SOUND) {
++                (void)refresh_sound_options(context, impl_->sound_options, false);
++            }
+             if((current_page_==PAGE_WIFI || current_page_=="bluetooth") && brookesia_board_phone_provisioning_text){
+                 const std::string base=current_page_==PAGE_WIFI?"/wifi/page/phone_provisioning":"/bluetooth/page/phone_provisioning";
+                 const auto text=brookesia_board_phone_provisioning_text();
+@@ -575,8 +585,27 @@
+         if (current_page_ != PAGE_WIFI) {
+             update_wifi_refresh_animation(context);
+         }
++        if (impl_->square_controls_ui) {
++            // Service callbacks update the model on the app worker. Bind only
++            // the visible controls, and resync on each navigation, including Back.
++            if (current_page_ == PAGE_HOME || current_page_ == PAGE_DISPLAY) {
++                if (current_page_ == PAGE_DISPLAY) {
++                    if (auto theme = refresh_theme_state(context); !theme) return theme;
++                }
++                if (auto display = refresh_display_state(context); !display) return display;
++            }
++            if (current_page_ == PAGE_HOME || current_page_ == PAGE_SOUND) {
++                if (auto sound = refresh_sound_state(context); !sound) return sound;
++            }
++            if (current_page_ == PAGE_MORE) {
++                if (auto language = refresh_language_state(context); !language) return language;
++                (void)refresh_time_zone_state(context);
++                subscribe_sntp_events();
++            }
++        }
+         if (effective_action == "settings.open.wifi") {
+             wifi_ui_state_.service_ready = wifi_service_binding_.is_valid() && WifiHelper::is_running();
++            if (impl_->square_controls_ui) subscribe_wifi_events();
+             if (wifi_ui_state_.enabled) {
+                 if (auto wifi_result = refresh_wifi_service_state(context); !wifi_result) {
+                     BROOKESIA_LOGW("Failed to refresh Wi-Fi state: %1%", wifi_result.error());
+diff --git a/app/brookesia_app_settings/src/service/device.ipp b/app/brookesia_app_settings/src/service/device.ipp
+--- a/app/brookesia_app_settings/src/service/device.ipp
++++ b/app/brookesia_app_settings/src/service/device.ipp
+@@ -319,8 +319,8 @@
+ {
+     const bool enabled = device_ui_state_.display_service_ready && device_ui_state_.display_backlight_supported;
+     std::vector<gui::BindingValueUpdate> updates;
+-    add_control_state_updates(updates, DISPLAY_BRIGHTNESS_ROW_PATH, DISPLAY_BRIGHTNESS_SLIDER_PATH, enabled);
+-    if (current_page_ == PAGE_HOME && context.gui().get_view_frame("/settings_home/page/quick_controls")) {
++    if (impl_->square_controls_ui && current_page_ != PAGE_HOME && current_page_ != PAGE_DISPLAY) return {};
++    if (current_page_ == PAGE_HOME && (impl_->square_controls_ui || context.gui().get_view_frame("/settings_home/page/quick_controls"))) {
+         constexpr auto row = "/settings_home/page/quick_controls/brightness";
+         constexpr auto slider = "/settings_home/page/quick_controls/brightness/slider";
+         add_control_state_updates(updates, row, slider, enabled);
+@@ -330,6 +330,8 @@
+                                enabled ? std::to_string(device_ui_state_.brightness) + "%" : "—");
+         }
+     }
++    if (impl_->square_controls_ui && current_page_ == PAGE_HOME) return context.gui().set_binding_values(updates);
++    add_control_state_updates(updates, DISPLAY_BRIGHTNESS_ROW_PATH, DISPLAY_BRIGHTNESS_SLIDER_PATH, enabled);
+     add_binding_update(updates,"/display/page/desktop_theme_card/choice","selected",std::to_string(brookesia_board_desktop_theme?brookesia_board_desktop_theme():0));
+     add_binding_update(updates,"/display/page/deep_sleep_card/after","selected",
+         std::to_string(brookesia_board_auto_deep_sleep_index?brookesia_board_auto_deep_sleep_index():0));
+@@ -361,22 +363,8 @@
+ {
+     const bool enabled = device_ui_state_.audio_service_ready && device_ui_state_.audio_player_supported;
+     std::vector<gui::BindingValueUpdate> updates;
+-    if(brookesia_board_offline_voice_enabled)
+-        add_binding_update(updates,"/sound/page/offline_voice_card/enabled/toggle","checked",brookesia_board_offline_voice_enabled()?"true":"false");
+-    if(brookesia_board_quiet_enabled && brookesia_board_quiet_start && brookesia_board_quiet_end){
+-        const std::string base="/sound/page/quiet_card/";
+-        const int start=brookesia_board_quiet_start(),end=brookesia_board_quiet_end();
+-        add_binding_update(updates,base+"quiet_enabled/toggle","checked",brookesia_board_quiet_enabled()?"true":"false");
+-        add_binding_update(updates,base+"start/hour","selected",std::to_string(start/60));
+-        add_binding_update(updates,base+"start/minute","selected",std::to_string(start%60));
+-        add_binding_update(updates,base+"end/hour","selected",std::to_string(end/60));
+-        add_binding_update(updates,base+"end/minute","selected",std::to_string(end%60));
+-        const bool synced=brookesia_board_local_minute && brookesia_board_local_minute()>=0;
+-        const bool active=brookesia_board_do_not_disturb && brookesia_board_do_not_disturb();
+-        add_binding_update(updates,base+"status","text",!synced?"北京时间 · 等待网络校时":active?(start==end?"北京时间 · 正在全天静音":"北京时间 · 正在静音"):"北京时间 · 当前不在静音时段");
+-    }
+-    add_control_state_updates(updates, SOUND_VOLUME_ROW_PATH, SOUND_VOLUME_SLIDER_PATH, enabled);
+-    if (current_page_ == PAGE_HOME && context.gui().get_view_frame("/settings_home/page/quick_controls")) {
++    if (impl_->square_controls_ui && current_page_ != PAGE_HOME && current_page_ != PAGE_SOUND) return {};
++    if (current_page_ == PAGE_HOME && (impl_->square_controls_ui || context.gui().get_view_frame("/settings_home/page/quick_controls"))) {
+         constexpr auto row = "/settings_home/page/quick_controls/volume";
+         constexpr auto slider = "/settings_home/page/quick_controls/volume/slider";
+         add_control_state_updates(updates, row, slider, enabled);
+@@ -388,6 +376,9 @@
+         add_binding_update(updates, "/settings_home/page/quick_controls/quiet/toggle", "checked",
+                            brookesia_board_manual_dnd && brookesia_board_manual_dnd() ? "true" : "false");
+     }
++    if (impl_->square_controls_ui && current_page_ == PAGE_HOME) return context.gui().set_binding_values(updates);
++    if (auto options = refresh_sound_options(context, impl_->sound_options, true); !options) return options;
++    add_control_state_updates(updates, SOUND_VOLUME_ROW_PATH, SOUND_VOLUME_SLIDER_PATH, enabled);
+     add_control_state_updates(updates, SOUND_MUTE_ROW_PATH, SOUND_MUTE_TOGGLE_PATH, enabled);
+     add_binding_update(
+         updates,
+@@ -423,7 +414,7 @@
+ 
+     if (device_ui_state_.display_backlight_supported) {
+         const service::EventRegistry::SignalSlot brightness_callback =
+-            [this](const std::string &, const service::EventItemMap &items) {
++            defer_service_ui([this](const std::string &, const service::EventItemMap &items) {
+             const auto *output_id = std::get_if<double>(find_event_item(items, "OutputId"));
+             const auto *output_name = std::get_if<std::string>(find_event_item(items, "OutputName"));
+             const auto *brightness = std::get_if<double>(find_event_item(items, "Brightness"));
+@@ -437,11 +428,12 @@
+                     *device_ui_state_.backlight_output_id != static_cast<uint32_t>(std::lround(*output_id))) {
+                 return;
+             }
++            if (device_ui_state_.brightness == clamp_percent(*brightness)) return;
+             device_ui_state_.brightness = clamp_percent(*brightness);
+             if (auto result = refresh_display_state(*context_); !result) {
+                 BROOKESIA_LOGW("Failed to refresh display after brightness event: %1%", result.error());
+             }
+-        };
++        });
+         auto brightness_connection = DisplayHelper::subscribe_event(
+                                          DisplayHelper::EventId::BacklightBrightnessChanged,
+                                          brightness_callback
+@@ -455,7 +447,7 @@
+ 
+     if (device_ui_state_.audio_player_supported) {
+         const service::EventRegistry::SignalSlot volume_callback =
+-            [this](const std::string &, const service::EventItemMap &items) {
++            defer_service_ui([this](const std::string &, const service::EventItemMap &items) {
+             const auto *volume = std::get_if<double>(find_event_item(items, "Volume"));
+             if (!volume) {
+                 return;
+@@ -463,11 +455,12 @@
+             if (context_ == nullptr) {
+                 return;
+             }
++            if (device_ui_state_.volume == clamp_percent(*volume)) return;
+             device_ui_state_.volume = clamp_percent(*volume);
+             if (auto result = refresh_sound_state(*context_); !result) {
+                 BROOKESIA_LOGW("Failed to refresh sound after volume event: %1%", result.error());
+             }
+-        };
++        });
+         auto volume_connection = AudioPlaybackHelper::subscribe_event(
+                                      AudioPlaybackHelper::EventId::VolumeChanged,
+                                      volume_callback
+@@ -479,7 +472,7 @@
+         }
+ 
+         const service::EventRegistry::SignalSlot mute_callback =
+-            [this](const std::string &, const service::EventItemMap &items) {
++            defer_service_ui([this](const std::string &, const service::EventItemMap &items) {
+             const auto *muted = std::get_if<bool>(find_event_item(items, "IsMuted"));
+             if (!muted) {
+                 return;
+@@ -487,11 +480,12 @@
+             if (context_ == nullptr) {
+                 return;
+             }
++            if (device_ui_state_.muted == *muted) return;
+             device_ui_state_.muted = *muted;
+             if (auto result = refresh_sound_state(*context_); !result) {
+                 BROOKESIA_LOGW("Failed to refresh sound after mute event: %1%", result.error());
+             }
+-        };
++        });
+         auto mute_connection = AudioPlaybackHelper::subscribe_event(
+                                    AudioPlaybackHelper::EventId::MuteChanged,
+                                    mute_callback
+diff --git a/app/brookesia_app_settings/src/private/settings_app_internal.hpp b/app/brookesia_app_settings/src/private/settings_app_internal.hpp
+--- a/app/brookesia_app_settings/src/private/settings_app_internal.hpp
++++ b/app/brookesia_app_settings/src/private/settings_app_internal.hpp
+@@ -549,6 +549,7 @@
+     bool square_controls_ui = false;
+     bool controls_lock_prompt_open = false;
+     int controls_palette_index = -1;
++    std::array<int, 6> sound_options{-1, -1, -1, -1, -1, -1};
+     SettingsApp::RestartPromptKind restart_prompt_kind = SettingsApp::RestartPromptKind::None;
+     bool restart_in_progress = false;
+     system::core::TimerId pending_wifi_scan_retry_timer_id = system::core::INVALID_TIMER_ID;
+@@ -639,3 +640,51 @@
+ extern "C" const char *brookesia_board_phone_provisioning_text() __attribute__((weak));
+ 
+ extern "C" bool brookesia_board_phone_remote_start() __attribute__((weak));
++
++namespace esp_brookesia::app::settings::detail {
++
++// Poll the values that can change while this screen is visible. In particular,
++// a clock tick must never overwrite a slider that is still being dragged.
++inline std::expected<void, std::string> refresh_sound_options(
++    system::core::AppContext &context, std::array<int, 6> &previous, bool force)
++{
++    const std::array<int, 6> options = {
++        brookesia_board_quiet_enabled && brookesia_board_quiet_enabled(),
++        brookesia_board_quiet_start ? brookesia_board_quiet_start() : -1,
++        brookesia_board_quiet_end ? brookesia_board_quiet_end() : -1,
++        brookesia_board_local_minute && brookesia_board_local_minute() >= 0,
++        brookesia_board_do_not_disturb && brookesia_board_do_not_disturb(),
++        brookesia_board_offline_voice_enabled && brookesia_board_offline_voice_enabled(),
++    };
++    if (!force && previous == options) return {};
++    const auto [enabled, start, end, synced, active, offline] = options;
++    std::vector<gui::BindingValueUpdate> updates;
++    if (brookesia_board_offline_voice_enabled && (force || previous[5] != offline)) {
++        add_binding_update(updates, "/sound/page/offline_voice_card/enabled/toggle", "checked", offline ? "true" : "false");
++    }
++    if (brookesia_board_quiet_enabled && start >= 0 && end >= 0) {
++        const std::string base = "/sound/page/quiet_card/";
++        if (force || previous[0] != enabled) {
++            add_binding_update(updates, base+"quiet_enabled/toggle", "checked", enabled ? "true" : "false");
++        }
++        if (force || previous[1] != start) {
++            add_binding_update(updates, base+"start/hour", "selected", std::to_string(start/60));
++            add_binding_update(updates, base+"start/minute", "selected", std::to_string(start%60));
++        }
++        if (force || previous[2] != end) {
++            add_binding_update(updates, base+"end/hour", "selected", std::to_string(end/60));
++            add_binding_update(updates, base+"end/minute", "selected", std::to_string(end%60));
++        }
++        add_binding_update(updates, base+"status", "text", !synced ? "北京时间 · 等待网络校时" :
++                           active ? (start == end ? "北京时间 · 正在全天静音" : "北京时间 · 正在静音") :
++                           "北京时间 · 当前不在静音时段");
++    }
++    if (!updates.empty()) {
++        auto result = context.gui().set_binding_values(updates);
++        if (!result) return result;
++    }
++    previous = options;
++    return {};
++}
++
++} // namespace esp_brookesia::app::settings::detail
+diff --git a/app/brookesia_app_settings/src/service/wifi.ipp b/app/brookesia_app_settings/src/service/wifi.ipp
+--- a/app/brookesia_app_settings/src/service/wifi.ipp
++++ b/app/brookesia_app_settings/src/service/wifi.ipp
+@@ -1048,6 +1048,7 @@
+                            BROOKESIA_DESCRIBE_TO_STR(WifiHelper::GeneralState::Connected) &&
+                            !wifi_ui_state_.connected_ssid.empty();
+     connected_wifi_ssid_ = connected ? wifi_ui_state_.connected_ssid : "";
++    if (impl_->square_controls_ui) return {};
+     const std::string summary = connected ? connected_wifi_ssid_ :
+                                 localized_text(current_locale_, "wifi_not_connected");
+     std::vector<gui::BindingValueUpdate> updates;
+diff --git a/app/brookesia_app_settings/src/service/services.ipp b/app/brookesia_app_settings/src/service/services.ipp
+--- a/app/brookesia_app_settings/src/service/services.ipp
++++ b/app/brookesia_app_settings/src/service/services.ipp
+@@ -69,6 +69,7 @@
+         if (context_ == nullptr) {
+             return;
+         }
++        if (impl_->square_controls_ui && current_page_ != PAGE_MORE && current_page_ != PAGE_TIME_ZONE) return;
+         if (auto result = refresh_time_zone_state(*context_); !result) {
+             BROOKESIA_LOGW("Failed to refresh Time zone state after SNTP event: %1%", result.error());
+         }
+@@ -257,7 +258,7 @@
+ 
+     const auto preferred_enabled = wifi_ui_state_.enabled;
+     const auto generation = wifi_operation_generation_;
+-    const auto state_handler = [this, preferred_enabled, generation](service::FunctionResult && result) {
++    const auto state_handler = defer_service_ui([this, preferred_enabled, generation](service::FunctionResult && result) {
+         if (generation != wifi_operation_generation_ || preferred_enabled != wifi_ui_state_.enabled) {
+             return;
+         }
+@@ -278,7 +279,7 @@
+ 
+         const auto action = preferred_enabled ? WifiHelper::GeneralAction::Start : WifiHelper::GeneralAction::Stop;
+         const auto action_name = BROOKESIA_DESCRIBE_TO_STR(action);
+-        const auto action_handler = [this, action_name, generation](service::FunctionResult && action_result) {
++        const auto action_handler = defer_service_ui([this, action_name, generation](service::FunctionResult && action_result) {
+             if (generation != wifi_operation_generation_) {
+                 return;
+             }
+@@ -290,7 +291,7 @@
+                 action_name,
+                 action_result.error_message
+             );
+-        };
++        });
+         if (!WifiHelper::call_function_async(
+                     WifiHelper::FunctionId::TriggerGeneralAction,
+                     action_name,
+@@ -298,7 +299,7 @@
+                 )) {
+             BROOKESIA_LOGW("Failed to submit Settings Wi-Fi preference action '%1%'", action_name);
+         }
+-    };
++    });
+     if (!WifiHelper::call_function_async(WifiHelper::FunctionId::GetGeneralState, state_handler)) {
+         BROOKESIA_LOGW("Failed to submit Settings Wi-Fi state request before applying preference");
+     }

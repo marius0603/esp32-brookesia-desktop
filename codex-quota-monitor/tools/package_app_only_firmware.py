@@ -22,7 +22,7 @@ def main():
     revision = int(match[1]) if match else -1
 
     def since(first):
-        return first <= revision <= 105
+        return first <= revision <= 106
 
     config = json.loads((build / 'flasher_args.json').read_text(encoding='utf-8'))
     keep = {offset: name for offset, name in config['flash_files'].items()
@@ -122,6 +122,9 @@ def main():
     if since(105):
         manifest['features'].update(launcher_sample_ms=16, launcher_release_debounce_ms=14,
                                     launcher_recoil_guard=True, launcher_rgb565_strips=True)
+    if since(106):
+        manifest['features'].update(controls_stop_tap_guard=True, controls_throw_limit=26,
+                                    controls_lazy_pages=True)
     if since(91):
         manifest['features'].update(weather_surface_palette=True)
         if since(100):

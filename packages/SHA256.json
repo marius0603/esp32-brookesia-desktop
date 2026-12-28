@@ -230,7 +230,7 @@
   "packages/apps/local.virtualpet.debug.0.1.5.bpk": "66b0fb80b970ea7513d30ab497fd9ff6c8a5293ef80227bdd8b567f75b751d32",
   "packages/apps/local.voiceassistant.debug.0.2.5.bpk": "b5f0e3334ec574da006e0e4fbcb601ac386696c992f5d7bf88b7dcd429525a77",
   "packages/apps/local.weather.debug.0.2.16.bpk": "e0bb54e7e27b52d1c5fa89a0212b22e4b590f682d8a05d7425d2f1513ca33ae1",
-  "packages/resources/square-suite-v1.zip": "87419b31dae78bdccebec3776c7ef093115e8da565f9f7ee9946779cd09930a4",
+  "packages/resources/square-suite-v1.zip": "fbb657b9dc8ea71ad6011f7d88494d895e874365b6f183d8bb800e06b4cdec74",
   "packages/firmware/brookesia-0.8.3-s3.102-app-only.zip": "28fa29829c924c1e38cc3b893c518b20a78cdb221385880fc20cf7f2c8a10d0b",
   "packages/firmware/brookesia-0.8.3-s3.103-app-only.zip": "4e16d139937b93f188cd7e635a20bfd5f0d38dbb8a270e5e043cb01fac270f2b",
   "packages/apps/local.audiobook.debug.0.3.10.bpk": "a0691cbfa5c49d44e9b0127d72b232f698c43d23bf54a09d861eaa0361fb106f",
@@ -249,9 +249,10 @@
   "packages/apps/local.weather.debug.0.2.17.bpk": "744251fe449f726011f1924902a4f6c5d8d1f4f23867e681dd283fc3236c2d68",
   "packages/resources/square-suite-v2.zip": "a8258c9b49ec9c2edb89465a1aed3eac7c038b1230cf74b2873b1d8bba0b9fcf",
   "packages/firmware/brookesia-0.8.3-s3.104-app-only.zip": "e7c3a8ec891d08dbdc0aba90c259a18aa48ab8e5770f50043a9aca5742cff5ff",
-  "packages/resources/square-suite-v3.zip": "ae130441d43bc5d3e4403b499b1fdc8d65dd433e6630447e51af88bfce6c4825",
+  "packages/resources/square-suite-v3.zip": "263ce73256036f1595cbb0d70c176d3eec7e38f1e8711d999a8515487ae1b31c",
   "packages/apps/local.weather.debug.0.2.18.bpk": "3431b488d43a714f157ecaf6a171545500d906c3be3dd095f3c8f2fe9d447814",
   "packages/apps/local.weather.debug.0.2.19.bpk": "68f8dc5ea5ade0479ee3f689a060c62447629bfd02659b0f8b036a39a9af3274",
   "packages/apps/local.lightlearning.debug.0.1.5.bpk": "264900bdf3e9a2bc037481a0913bd47de1ab829b6f808ec33e10a1fe0d448994",
-  "packages/firmware/brookesia-0.8.3-s3.105-app-only.zip": "58bdcaa4c258fba8b7d794f6afe3b1990e7d695ef99dae94192a87be5cbdddf4"
+  "packages/firmware/brookesia-0.8.3-s3.105-app-only.zip": "58bdcaa4c258fba8b7d794f6afe3b1990e7d695ef99dae94192a87be5cbdddf4",
+  "packages/firmware/brookesia-0.8.3-s3.106-app-only.zip": "e2a6e09d31164cec345ecd343d6548ff58a7f36b4f09f812a8d9289f3a17ae7d"
 }

@@ -1,4 +1,4 @@
-"""Upgrade the s3.101–105 square UI. Stage changes on SD and keep verified rollback copies."""
+"""Upgrade the s3.101–106 square UI. Stage changes on SD and keep verified rollback copies."""
 import argparse
 import hashlib
 import json
@@ -13,7 +13,7 @@ from maintenance_client import SharedPowerDiagnosticClient
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / 'codex-quota-monitor/runtime'
 NATIVE_PACKAGE = 'packages/resources/square-suite-v3.zip'
-SUPPORTED = [f'0.8.3-s3.{n}' for n in range(101, 106)]
+SUPPORTED = [f'0.8.3-s3.{n}' for n in range(101, 107)]
 CHILD = 'local.childmode'
 SHELL = 'brookesia.system.super.shell'
 

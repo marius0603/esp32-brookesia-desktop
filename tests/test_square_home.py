@@ -106,6 +106,9 @@ class HomeLayouts(unittest.TestCase):
             self.assertEqual(doc['features']['launcher_release_debounce_ms'], 14)
             self.assertTrue(doc['features']['launcher_recoil_guard'])
             self.assertTrue(doc['features']['launcher_rgb565_strips'])
+            self.assertTrue(doc['features']['controls_stop_tap_guard'])
+            self.assertEqual(doc['features']['controls_throw_limit'], 26)
+            self.assertTrue(doc['features']['controls_lazy_pages'])
             # Apps can be upgraded independently after the firmware release.
             baseline = doc['features']['square_apps']
             self.assertEqual(set(baseline), set(versions['apps']))

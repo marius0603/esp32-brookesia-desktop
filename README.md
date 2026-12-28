@@ -6,7 +6,7 @@
 
 | 内容 | 版本与当前行为 |
 | --- | --- |
-| 桌面固件 | ESP-IDF 6.0.2，ESP-Brookesia 本地适配 0.8.3-s3.105；基础功能保留Flash、附加App脚本与资源使用SD；手机BLE加密配网与独立蓝牙遥控；方屏桌面提供三套布局和配套子界面，顶部显示 CPU、RAM、音量和电量，每套桌面保留一个「控制」入口；图标原生预载、跟手分页并按拖动距离和松手速度吸附，每页显示九个、八个或六个应用；保留应用前台恢复、离线轻学习、电脑语音助手、公网WSS、听书锁屏、双击音量＋解锁、离线命令、音量及息屏设置、儿童模式和重力旋转；迷宫运动租约临时锁方向，超时自动释放 |
+| 桌面固件 | ESP-IDF 6.0.2，ESP-Brookesia 本地适配 0.8.3-s3.106；基础功能保留Flash、附加App脚本与资源使用SD；手机BLE加密配网与独立蓝牙遥控；方屏桌面提供三套布局和配套子界面，顶部显示 CPU、RAM、音量和电量，每套桌面保留一个「控制」入口；图标原生预载、跟手分页并按拖动距离和松手速度吸附，每页显示九个、八个或六个应用；保留应用前台恢复、离线轻学习、电脑语音助手、公网WSS、听书锁屏、双击音量＋解锁、离线命令、音量及息屏设置、儿童模式和重力旋转；迷宫运动租约临时锁方向，超时自动释放 |
 | 额度显示 | 0.2.8，跟随系统深浅配色的双卡片、左侧大数字与紧跟百分号、右侧倒计时及独立天数、底部吃豆人轨道；保留60秒请求/15秒超时与Codex联动 |
 | 天气 | 0.2.19，[63 座城市地标与当地风貌](brookesia-apps/weather/assets/cities.png)，含港澳台和敦煌。手动选城、分城缓存、体感温度、三天预报与 24 小时详情，地貌随城市变化，天色随桌面主题、昼夜和天气变化。详见[城市清单与操作](codex-quota-monitor/WEATHER.md) |
 | 听书 | 0.3.10，30 篇故事各有独立封面，四行缩略图书架，支持手动标记进度。六档保持音高倍速、开机默认1倍；64KiB PCM缓冲修复周期性卡顿，手机与设备通过内存同步播放模式；30篇故事使用统一响度目标，移出月亮灯并分两批新增21篇中文朗读，保留双声道抵消修正；图标切换顺序播放、随机播放与单故事循环，自动保存模式；音量与锁屏置顶、Q版图标、中文书名、大号播放按钮、睡眠选择框、语音控制、章节与书签；连按两次音量＋解锁，最后2分钟声音/亮度渐弱，到时离线“晚安”并停播 |
@@ -128,7 +128,9 @@ if (!(Test-Path -LiteralPath "$project\sdkconfig")) { Copy-Item -LiteralPath "$p
 
 ## 方屏桌面
 
-[控制中心 v3](codex-quota-monitor/SQUARE_SUITE.md) 在三套桌面上分别保留原来的入口顺序和主题色。亮度和音量并排显示，勿扰与触屏锁独立操作。已安装 s3.101 至 s3.105 和三套桌面的设备可单独更新系统界面包，无需重刷固件。
+[控制中心 v3](codex-quota-monitor/SQUARE_SUITE.md) 在三套桌面上分别保留原来的入口顺序和主题色。亮度和音量并排显示，勿扰与触屏锁独立操作。已安装 s3.101 至 s3.106 和三套桌面的设备可单独更新系统界面包，无需重刷固件。
+
+s3.106 优化「控制」的触摸处理。上下滚动时经过亮度和音量滑块会保留原值，点住正在滑行的列表可停止滚动，停下后再点选。已有 s3.105 和系统界面包 v3 的设备只需备份并更新应用分区。见[控制手势与测试](codex-quota-monitor/SQUARE_SUITE.md)。
 
 s3.105 缩短手势松手确认时间，桌面短划允许抬手时的小幅回摆，竖划起步后斜移也能保持方向。图标区域按可见范围直接合成 RGB565 图块。已有 s3.104 及配套资源时，只需备份并更新应用分区。见[桌面滑动与点按](codex-quota-monitor/PHONE_LAUNCHER.md)。
 
@@ -181,7 +183,7 @@ s3.92 恢复 s3.90 的深墨绿桌面和控制色板，底色为 `#101714`。天
 
 ## 固件文件与备份
 
-`packages/apps` 保存可安装 BPK，天气 [0.2.19](packages/apps/local.weather.debug.0.2.19.bpk)、听书 [0.3.10](packages/apps/local.audiobook.debug.0.3.10.bpk)、小马助手 [0.2.6](packages/apps/local.voiceassistant.debug.0.2.6.bpk)、儿歌 [0.1.6](packages/apps/local.nurserysongs.debug.0.1.6.bpk)、鱼缸 [0.1.12](packages/apps/local.aquarium.debug.0.1.12.bpk)。内置控制、文件与应用商店的更新见 [方屏资源包 v3](packages/resources/square-suite-v3.zip)。`packages/firmware` 包含 [s3.105 应用分区固件](packages/firmware/brookesia-0.8.3-s3.105-app-only.zip) 及历史版本，更新步骤见 [资源监控](codex-quota-monitor/RESOURCE_MONITOR.md)。历史 [s3.58 更新包](packages/firmware/brookesia-0.8.3-s3.58-app-only.zip) 附带只用于核对的分区表。校验值见 `packages/SHA256.json`。
+`packages/apps` 保存可安装 BPK，天气 [0.2.19](packages/apps/local.weather.debug.0.2.19.bpk)、听书 [0.3.10](packages/apps/local.audiobook.debug.0.3.10.bpk)、小马助手 [0.2.6](packages/apps/local.voiceassistant.debug.0.2.6.bpk)、儿歌 [0.1.6](packages/apps/local.nurserysongs.debug.0.1.6.bpk)、鱼缸 [0.1.12](packages/apps/local.aquarium.debug.0.1.12.bpk)。内置控制、文件与应用商店的更新见 [方屏资源包 v3](packages/resources/square-suite-v3.zip)。`packages/firmware` 包含 [s3.106 应用分区固件](packages/firmware/brookesia-0.8.3-s3.106-app-only.zip) 及历史版本，更新步骤见 [资源监控](codex-quota-monitor/RESOURCE_MONITOR.md)。历史 [s3.58 更新包](packages/firmware/brookesia-0.8.3-s3.58-app-only.zip) 附带只用于核对的分区表。校验值见 `packages/SHA256.json`。
 它们不包含用户 NVS、Wi-Fi 数据或设备系统资源分区，不能当成任意新设备的完整恢复镜像。
 
 原电脑的恢复工具会检查完整备份和设备身份，新电脑没有备份时会拒绝直接烧录。这是已有防误刷机制。
