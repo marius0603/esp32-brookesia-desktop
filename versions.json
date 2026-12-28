@@ -6,9 +6,9 @@
   "toolkit": "1.0.1",
   "apps": {
     "local.radio": "0.1.7",
-    "local.audiobook": "0.3.10",
+    "local.audiobook": "0.3.11",
     "local.codex.quota": "0.2.9",
-    "local.flipclock": "0.2.9",
+    "local.flipclock": "0.2.10",
     "local.weather": "0.2.19",
     "local.voiceassistant": "0.2.6",
     "local.childmode": "0.1.9",

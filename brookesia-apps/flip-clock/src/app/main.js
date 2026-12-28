@@ -268,8 +268,17 @@ function extraTick(){
  }
 }
 function select(next,persist){
+ const previous=face;
  stopSlide();finish();nextDrift=0;interacted=Date.now();face=(next+3)%3;cache={};lastSecond=-1;pawFrame=-1;second=-1;shown=null;nextStatus=0;
- for(const [id,i] of [['flip',0],['analog',1],['companion',2]])set(id,'hidden',face!==i);
+ // The document loader decodes even hidden .bin nodes. Reuse an existing
+ // small resource for inactive images and drop the previous face first.
+ for(const id of layers)if(id!==layers[face])set(id,'hidden',true);
+ if(previous===1&&face!==1)icon('analog/dial','icon_wifi_off');
+ if(previous===2&&face!==2){
+  icon('companion/motion','icon_wifi_off');icon('companion/scene','icon_wifi_off');
+  catScene='';catError='';
+ }
+ if(face===1)icon('analog/dial','metal_dial');
  set('status','hidden',false);set('status/divider','hidden',face===1);set('status/date','y',face===1?410:77);
  for(const [key,value] of [['x',face===1?80:32],['width',face===1?320:205],['fontSize',face===1?19:28]])set('status/date',key,value);
  set('status/weather','y',face===1?437:77);
@@ -282,6 +291,7 @@ function select(next,persist){
   set(path,'color',i===face?'#FFCE7B':'#65778D');set(path,'width',i===face?30:8);set(path,'x',240+(i-1)*34-(i===face?15:4));
  }
  extraTick();
+ set(layers[face],'hidden',false);
  if(persist)try{call(storage,'FSWriteText',{Path:'/littlefs/clock-face.json',Data:JSON.stringify({face})});}catch(_){}
  record();
 }

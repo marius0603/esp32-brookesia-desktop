@@ -198,7 +198,10 @@
                 "innerAlign": "contain"
               }
             }
-          ]
+          ],
+          "bindings": {
+            "style.bgColor": "surface"
+          }
         }
       ]
     },
@@ -256,11 +259,11 @@
             "x": 222,
             "y": 0,
             "width": 210,
-            "height": 29
+            "height": 30
           },
           "style": {
             "font": "${font.audiobook_title}",
-            "fontSize": 20,
+            "fontSize": 19,
             "textColor": "#86E5D1",
             "textAlign": "left"
           },
@@ -277,7 +280,7 @@
           "placement": {
             "mode": "absolute",
             "x": 222,
-            "y": 32,
+            "y": 30,
             "width": 210,
             "height": 48
           },
@@ -299,16 +302,17 @@
           "id": "mark",
           "placement": {
             "mode": "absolute",
-            "x": 217,
+            "x": 221,
             "y": 80,
-            "width": 139,
+            "width": 137,
             "height": 56
           },
           "style": {
             "padding": 0,
             "borderWidth": 0,
-            "radius": 19,
-            "bgOpacity": 0
+            "radius": 18,
+            "bgOpacity": 255,
+            "bgColor": "#1B271F"
           },
           "events": [
             {
@@ -362,7 +366,10 @@
                 "text": "书签"
               }
             }
-          ]
+          ],
+          "bindings": {
+            "style.bgColor": "surface"
+          }
         },
         {
           "type": "button",
@@ -377,8 +384,9 @@
           "style": {
             "padding": 0,
             "borderWidth": 0,
-            "radius": 19,
-            "bgOpacity": 0
+            "radius": 18,
+            "bgOpacity": 255,
+            "bgColor": "#1B271F"
           },
           "events": [
             {
@@ -412,7 +420,10 @@
                 "innerAlign": "contain"
               }
             }
-          ]
+          ],
+          "bindings": {
+            "style.bgColor": "surface"
+          }
         },
         {
           "type": "label",
@@ -426,7 +437,7 @@
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 20,
+            "fontSize": 21,
             "textColor": "#F3F6ED",
             "textAlign": "left"
           },
@@ -444,14 +455,14 @@
           "placement": {
             "mode": "absolute",
             "x": 83,
-            "y": 168,
+            "y": 166,
             "width": 266,
-            "height": 7
+            "height": 10
           },
           "style": {
             "padding": 0,
             "borderWidth": 0,
-            "radius": 4,
+            "radius": 5,
             "bgOpacity": 255,
             "bgColor": "#30475C"
           },
@@ -468,12 +479,12 @@
                 "x": 0,
                 "y": 0,
                 "width": 1,
-                "height": 7
+                "height": 10
               },
               "style": {
                 "padding": 0,
                 "borderWidth": 0,
-                "radius": 4,
+                "radius": 5,
                 "bgOpacity": 255,
                 "bgColor": "#86E5D1"
               },
@@ -497,7 +508,7 @@
           },
           "style": {
             "font": "${font.zh_CN}",
-            "fontSize": 20,
+            "fontSize": 21,
             "textColor": "#F3F6ED",
             "textAlign": "right"
           },
@@ -577,7 +588,10 @@
                 "innerAlign": "contain"
               }
             }
-          ]
+          ],
+          "bindings": {
+            "style.bgColor": "surface"
+          }
         },
         {
           "type": "button",
@@ -682,7 +696,10 @@
                 "innerAlign": "contain"
               }
             }
-          ]
+          ],
+          "bindings": {
+            "style.bgColor": "surface"
+          }
         }
       ]
     },
@@ -776,7 +793,10 @@
                 "text": "书架"
               }
             }
-          ]
+          ],
+          "bindings": {
+            "style.bgColor": "surface"
+          }
         },
         {
           "type": "button",
@@ -847,7 +867,10 @@
                 "text": "顺序"
               }
             }
-          ]
+          ],
+          "bindings": {
+            "style.bgColor": "surface"
+          }
         },
         {
           "type": "button",
@@ -918,7 +941,10 @@
                 "text": "定时"
               }
             }
-          ]
+          ],
+          "bindings": {
+            "style.bgColor": "surface"
+          }
         }
       ]
     },
@@ -1090,10 +1116,10 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 101,
-                "y": 16,
-                "width": 321,
-                "height": 36
+                "x": 99,
+                "y": 15,
+                "width": 270,
+                "height": 39
               },
               "style": {
                 "font": "${font.audiobook_title}",
@@ -1103,6 +1129,38 @@
               },
               "labelProps": {
                 "text": ""
+              }
+            },
+            {
+              "type": "label",
+              "id": "number",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgColor": "#000000",
+                "bgOpacity": 0,
+                "radius": 0,
+                "padding": 0,
+                "borderWidth": 0,
+                "font": "${font.zh_CN}",
+                "fontSize": 20,
+                "textColor": "#A7B2A9",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 371,
+                "y": 15,
+                "width": 54,
+                "height": 38
+              },
+              "labelProps": {
+                "text": ""
+              },
+              "bindings": {
+                "style.textColor": "ink"
               }
             }
           ],
@@ -1168,10 +1226,10 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 101,
-                "y": 16,
-                "width": 321,
-                "height": 36
+                "x": 99,
+                "y": 15,
+                "width": 270,
+                "height": 39
               },
               "style": {
                 "font": "${font.audiobook_title}",
@@ -1181,6 +1239,38 @@
               },
               "labelProps": {
                 "text": ""
+              }
+            },
+            {
+              "type": "label",
+              "id": "number",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgColor": "#000000",
+                "bgOpacity": 0,
+                "radius": 0,
+                "padding": 0,
+                "borderWidth": 0,
+                "font": "${font.zh_CN}",
+                "fontSize": 20,
+                "textColor": "#A7B2A9",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 371,
+                "y": 15,
+                "width": 54,
+                "height": 38
+              },
+              "labelProps": {
+                "text": ""
+              },
+              "bindings": {
+                "style.textColor": "ink"
               }
             }
           ],
@@ -1246,10 +1336,10 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 101,
-                "y": 16,
-                "width": 321,
-                "height": 36
+                "x": 99,
+                "y": 15,
+                "width": 270,
+                "height": 39
               },
               "style": {
                 "font": "${font.audiobook_title}",
@@ -1259,6 +1349,38 @@
               },
               "labelProps": {
                 "text": ""
+              }
+            },
+            {
+              "type": "label",
+              "id": "number",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgColor": "#000000",
+                "bgOpacity": 0,
+                "radius": 0,
+                "padding": 0,
+                "borderWidth": 0,
+                "font": "${font.zh_CN}",
+                "fontSize": 20,
+                "textColor": "#A7B2A9",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 371,
+                "y": 15,
+                "width": 54,
+                "height": 38
+              },
+              "labelProps": {
+                "text": ""
+              },
+              "bindings": {
+                "style.textColor": "ink"
               }
             }
           ],
@@ -1324,10 +1446,10 @@
               "id": "label",
               "placement": {
                 "mode": "absolute",
-                "x": 101,
-                "y": 16,
-                "width": 321,
-                "height": 36
+                "x": 99,
+                "y": 15,
+                "width": 270,
+                "height": 39
               },
               "style": {
                 "font": "${font.audiobook_title}",
@@ -1337,6 +1459,38 @@
               },
               "labelProps": {
                 "text": ""
+              }
+            },
+            {
+              "type": "label",
+              "id": "number",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgColor": "#000000",
+                "bgOpacity": 0,
+                "radius": 0,
+                "padding": 0,
+                "borderWidth": 0,
+                "font": "${font.zh_CN}",
+                "fontSize": 20,
+                "textColor": "#A7B2A9",
+                "textAlign": "center"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 371,
+                "y": 15,
+                "width": 54,
+                "height": 38
+              },
+              "labelProps": {
+                "text": ""
+              },
+              "bindings": {
+                "style.textColor": "ink"
               }
             }
           ],
@@ -1545,9 +1699,9 @@
           "placement": {
             "mode": "absolute",
             "x": 28,
-            "y": 112,
+            "y": 77,
             "width": 400,
-            "height": 38
+            "height": 35
           },
           "style": {
             "font": "${font.zh_CN}",
@@ -1565,7 +1719,7 @@
           "placement": {
             "mode": "absolute",
             "x": 24,
-            "y": 160,
+            "y": 115,
             "width": 432,
             "height": 76
           },
@@ -1607,11 +1761,89 @@
         },
         {
           "type": "button",
+          "id": "background",
+          "placement": {
+            "mode": "absolute",
+            "x": 24,
+            "y": 204,
+            "width": 432,
+            "height": 76
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "radius": 19,
+            "bgOpacity": 255,
+            "bgColor": "#1B271F"
+          },
+          "events": [
+            {
+              "type": "clicked",
+              "action": "background"
+            }
+          ],
+          "children": [
+            {
+              "type": "label",
+              "id": "label",
+              "placement": {
+                "mode": "absolute",
+                "x": 20,
+                "y": 19,
+                "width": 290,
+                "height": 38
+              },
+              "style": {
+                "font": "${font.zh_CN}",
+                "fontSize": 23,
+                "textColor": "#F3F6ED",
+                "textAlign": "left"
+              },
+              "labelProps": {
+                "text": "后台播完本篇"
+              }
+            },
+            {
+              "type": "label",
+              "id": "value",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgColor": "#000000",
+                "bgOpacity": 0,
+                "radius": 0,
+                "padding": 0,
+                "borderWidth": 0,
+                "font": "${font.zh_CN}",
+                "fontSize": 23,
+                "textColor": "#86E5D1",
+                "textAlign": "right"
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 315,
+                "y": 18,
+                "width": 96,
+                "height": 40
+              },
+              "labelProps": {
+                "text": "关闭"
+              },
+              "bindings": {
+                "style.textColor": "accent"
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
           "id": "voice",
           "placement": {
             "mode": "absolute",
             "x": 24,
-            "y": 266,
+            "y": 294,
             "width": 432,
             "height": 76
           },
@@ -1657,9 +1889,9 @@
           "placement": {
             "mode": "absolute",
             "x": 24,
-            "y": 368,
+            "y": 374,
             "width": 432,
-            "height": 72
+            "height": 66
           },
           "style": {
             "font": "${font.zh_CN}",

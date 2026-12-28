@@ -46,6 +46,12 @@ context.brookesia_app.on_pause();const stopped=calls.length;now+=2000;context.br
 swipe(-100);assert.equal(saved['/littlefs/clock-face.json'].face,0);const cut=calls.length;now+=250;context.brookesia_app.on_timer(1,'clock');assert(!calls.slice(cut).some(c=>c.a.Path==='/main/companion/motion'));
 swipe(100);assert.equal(saved['/littlefs/clock-face.json'].face,2);context.brookesia_app.on_stop();vm.runInContext(code,context);context.brookesia_app.on_start();assert.equal(binding('/main/companion','hidden'),'false','restore saved face');
 // The face follows the finger. Only release may commit a different face.
+for(const path of ['analog/dial','companion/scene','companion/motion']){
+ assert(!/cat_|metal_dial/.test(nodes.get('/main/'+path).imageProps.src),'defer large decoded images until visible');
+ const history=calls.filter(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/'+path);
+ assert(history.some(c=>c.a.Src==='icon_wifi_off'),path+' releases when inactive');
+ assert(history.some(c=>c.a.Src!=='icon_wifi_off'),path+' loads when selected');
+}
 const swipeLayer=nodes.get('/main/swipe');
 assert.equal(swipeLayer.placement.y,0);assert.equal(swipeLayer.placement.height,456);
 assert(swipeLayer.events.some(e=>e.type==='pressing'&&e.action==='faceMove'));
