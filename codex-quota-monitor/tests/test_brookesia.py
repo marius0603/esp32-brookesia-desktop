@@ -144,7 +144,8 @@ class BrookesiaTransportTests(unittest.TestCase):
         bridge = BrookesiaBridge({},lambda:packet.copy(),requests.append,lambda p:None,stop)
         with patch('quota_monitor.brookesia.StableUsbClient',Client):bridge._connect('COM5')
         self.assertEqual(requests,['test-1'])
-        self.assertEqual(len(writes),1)
+        self.assertEqual([w['Path'] for w in writes], ['/littlefs/quota-receipt.json', '/littlefs/quota.json'])
+        self.assertEqual(json.loads(writes[0]['Data']), {'type':'quota_receipt','request_id':'test-1'})
 
     def test_storage_failure_never_reports_connected(self):
         connected = []

@@ -6,8 +6,8 @@ const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/manifest.j
 assert.equal(manifest.package.name.zh_CN,'额度显示');
 for(const card of screen.children.filter(n=>n.id.startsWith('card_')))assert.equal(card.children[0].style.fontSize,28);
 assert.deepEqual(fs.readFileSync(path.join(__dirname,'../src/res/images/launcher_icon.png')),fs.readFileSync(path.join(__dirname,'../../../themes/cartoon-q-v1/flash-fallback/quota.png')));
-const views=new Set();
-function indexViews(node,parent=''){const p=parent+'/'+node.id;views.add(p);for(const child of node.children||[])indexViews(child,p);}
+const views=new Set(),actions=new Set();
+function indexViews(node,parent=''){const p=parent+'/'+node.id;views.add(p);for(const {action} of node.events||[]){assert(!actions.has(action),action+' must be unique');actions.add(action);}for(const child of node.children||[])indexViews(child,p);}
 indexViews(screen);
 let mode='dark';let now=1000000;const calls=[],texts={},files={};
 const packet={type:'quota',v:1,sampled_at:1000,bridge_at:1000,status:'ok',stale_after:180,
@@ -19,12 +19,13 @@ const ctx=vm.createContext({Date:Clock,console:{log(){}},brookesia:{start_servic
     if(name==='SetBindings')for(const update of p.Updates)assert.ok(views.has(update.Path),'Missing binding view: '+update.Path);
     if(name==='GetViewFrame')data={width:(texts[p.Path]||'').length*36};
     if(name==='GetEnvironment')data={theme_id:mode};
-    if(name==='FSReadText')data=JSON.stringify(packet);
+    if(name==='FSReadText')data=JSON.stringify(p.Path==='/littlefs/quota.json'?packet:files[p.Path]||{});
     if(name==='FSWriteText')files[p.Path]=JSON.parse(p.Data);
     if(name==='StartPeriodic')data=99;
     if(name==='SetText')texts[p.Path]=p.Text;
     return JSON.stringify({success:true,data});}}});
 vm.runInContext(source,ctx);ctx.brookesia_app.on_start();
+for(const action of actions)assert(calls.some(c=>c.name==='SubscribeAction'&&c.p.Action===action));
 assert.equal(texts['/main/sync/status'],'连接中');
 const initialRequest=files['/littlefs/quota-request.json'];
 assert.equal(initialRequest.active,true);
@@ -56,6 +57,21 @@ ctx.__test("percent('primary',27)");
 mode='light';ctx.__test('applyTheme()');assert.equal(ctx.__test('theme'),'light');
 assert.ok(calls.some(c=>c.name==='SetBindings'&&c.p.Updates.some(u=>u.Path==='/main'&&u.Value==='#f5eddf')));
 mode='dark';ctx.__test('applyTheme()');assert.equal(ctx.__test('theme'),'dark');
+assert.equal(texts['/main/lastSync'],'同步 今天 08:16');
+ctx.brookesia_app.on_action('toggleTime');
+assert.equal(texts['/main/card_primary/reset_primary'],'08:33');
+ctx.brookesia_app.on_action('toggleTime');
+assert.equal(texts['/main/card_primary/reset_primary'],'00:16:39');
+ctx.__test("percent('primary',80)");assert.equal(ctx.__test('cache.primaryColor'),'#ffbe54');
+ctx.__test("percent('primary',90)");assert.equal(ctx.__test('cache.primaryColor'),'#ff8088');
+ctx.__test("percent('primary',27)");
+ctx.brookesia_app.on_action('trend');
+assert.equal(texts['/main/week/primaryValue6'],'--');
+assert.equal(ctx.__test('fxTimer'),0);
+ctx.brookesia_app.on_action('trendClose');
+const reads=calls.filter(c=>c.name==='FSReadText').length;
+ctx.brookesia_app.on_timer(98,'quota');
+assert.equal(calls.filter(c=>c.name==='FSReadText').length,reads);
 const beansBefore=ctx.__test('JSON.stringify(pellets(primaryUsed))');
 for(let i=0;i<8;i++){now+=240;ctx.brookesia_app.on_timer(99,'pacman');}
 assert.equal(files['/littlefs/quota-ui-state.json'].animation_frames,8);
@@ -66,15 +82,15 @@ const nextRequest=files['/littlefs/quota-request.json'];
 assert.notEqual(nextRequest.request_id,initialRequest.request_id);
 assert.equal(texts['/main/sync/status'],'连接中');
 now+=15000;packet.bridge_at=Math.floor(now/1000);ctx.brookesia_app.on_timer(98,'quota');const before=ctx.__test('frames');
-assert.equal(texts['/main/sync/status'],'服务不可用');
+assert.equal(texts['/main/sync/status'],'电脑未响应');
 ctx.brookesia_app.on_timer(99,'pacman');assert.equal(ctx.__test('frames'),before);
 assert.equal(texts['/main/card_primary/primary'],'73');
 // A delayed answer for a previous request still cannot renew this sample.
 packet.sampled_at=packet.bridge_at;ctx.brookesia_app.on_timer(98,'quota');
-assert.equal(texts['/main/sync/status'],'服务不可用');
+assert.equal(texts['/main/sync/status'],'电脑未响应');
 packet.request_id=nextRequest.request_id;
 packet.bridge_at=Math.floor(now/1000);packet.sampled_at=packet.bridge_at;packet.status='auth_required';
-ctx.brookesia_app.on_timer(98,'quota');assert.equal(texts['/main/sync/status'],'服务不可用');
+ctx.brookesia_app.on_timer(98,'quota');assert.equal(texts['/main/sync/status'],'请登录');
 assert.equal(texts['/main/card_primary/primary'],'73'); // Retain the last real allowance.
 packet.status='ok';ctx.brookesia_app.on_timer(98,'quota');
 assert.equal(texts['/main/sync/status'],'已同步');
@@ -85,7 +101,11 @@ assert.notEqual(files['/littlefs/quota-request.json'].request_id,nextRequest.req
 assert.equal(texts['/main/sync/status'],'连接中');
 // No packet at all shows service unavailable after 15s, rather than a blank page.
 ctx.__test('data=null');packet.type='invalid';now+=15000;ctx.brookesia_app.on_timer(98,'quota');
-assert.equal(texts['/main/sync/status'],'服务不可用');
+assert.equal(texts['/main/sync/status'],'电脑未响应');
+files['/littlefs/quota-receipt.json']={type:'quota_receipt',request_id:ctx.__test('requestId')};
+assert.equal(ctx.__test('noReply()'),'timeout');
+ctx.__test("failures=0;requestFailed(Date.now(),'timeout')");ctx.brookesia_app.on_timer(98,'quota');
+assert.equal(texts['/main/sync/status'],'请求超时');
 // A failed request has two retries, then waits for the on-screen refresh.
 now+=5000;ctx.brookesia_app.on_timer(98,'quota');const retry1=files['/littlefs/quota-request.json'].request_id;
 now+=15000;ctx.brookesia_app.on_timer(98,'quota');
@@ -105,5 +125,20 @@ assert.equal(texts['/main/card_primary/primary'],'73');
 packet.type='quota';
 vm.runInContext(source,ctx);ctx.brookesia_app.on_start(); // Same retained VM: no global redeclaration.
 assert.equal(typeof ctx.brookesia_app.on_timer,'function');
+ctx.__test('week={v:1,days:[],last:{}}');
+function observe(at,used,reset=2000000){
+  ctx.__test('observe('+JSON.stringify({sampled_at:at,windows:[{kind:'primary',used,reset_at:reset}]})+')');
+}
+observe(1000,1);observe(1001,4.2);observe(1001,6);observe(1002,0,3000000);
+assert.equal(files['/littlefs/quota-week.json'].days[0].primary,3.2);
+observe(86400,10);observe(86401,15);
+ctx.__test("trendOpen=true;drawWeek(86402)");
+assert.equal(texts['/main/week/primaryValue6'],'5');
+assert.equal(texts['/main/week/primaryValue5'],'3.2');
+assert.equal(texts['/main/week/secondaryValue6'],'--');
+assert.ok(calls.some(c=>c.p.Updates?.some(u=>u.Path.endsWith('primaryLine5')&&u.Key==='points')));
+observe(9*86400,20);observe(9*86400+1,20);
+assert.equal(files['/littlefs/quota-week.json'].days.length,1);
+assert.equal(files['/littlefs/quota-week.json'].days[0].primary,0);
 const original=ctx.brookesia.call_function;ctx.brookesia.call_function=(h,n,a)=>n==='Stop'?JSON.stringify({success:false,error:'timer already removed'}):original(h,n,a);assert.equal(ctx.brookesia_app.on_stop(),true);assert.equal(ctx.__test('fxTimer'),0);
 console.log('Quota regression passed: device requests every 60s, exact-ID acknowledgements, 15s timeout, cached values, animation and resume');

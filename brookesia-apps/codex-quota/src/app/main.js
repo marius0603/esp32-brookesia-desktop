@@ -3,6 +3,9 @@
 let gui, storage, timer, lastBridge = 0, received = 0, rendered = 0, data = null, paused = false;
 let fxTimer=0, frames=0, isStale=true, cache={}, primaryUsed=null, secondaryUsed=null;
 let requestId='', requestAt=0, responded=false, fresh=false, quotaTimer=0;
+let reason='', absolute=false, trendOpen=false, trendKey='';
+const HISTORY='/littlefs/quota-week.json', kinds=['primary','secondary'];
+let week={v:1,days:[],last:{}};
 let nextFetch=0, failures=0, replyKey='';
 const RETRY_DELAYS=[5000,15000];
 const REQUEST_MS=60000, RESPONSE_MS=15000;
@@ -14,9 +17,25 @@ const themeNodes=[["/main","themebgColor","root"],["/main/sync","themebgColor","
 let core, theme='dark';
 function applyTheme(){
   try{if(!core)core=brookesia.start_service('SystemCore');theme=call(core,'GetEnvironment').theme_id==='dark'?'dark':'light';}catch(_){theme='dark';}
-  call(gui,'SetBindings',{Updates:themeNodes.map(n=>binding(n[0],n[1],themePalettes[theme][n[2]]))});
+  const palette=themePalettes[theme];
+  const updates=themeNodes.map(n=>binding(n[0],n[1],palette[n[2]]));
+  updates.push(binding('/main/lastSync','muted',palette.muted));
+  for(const [kind,color] of [['primary','gold'],['secondary','mint']]){
+    updates.push(binding('/main/card_'+kind+'/trend',color,palette[color]));
+    delete cache[kind+'Color'];
+  }
+  call(gui,'SetBindings',{Updates:updates});
+  trendKey='';
 }
 function percent(id,used){
+  const remaining=used===null?null:100-used;
+  const color=remaining!==null&&remaining<=10?(theme==='dark'?'#ff8088':'#bf2f42'):
+    remaining!==null&&remaining<=20?(theme==='dark'?'#ffbe54':'#a25000'):
+    themePalettes[theme][id==='primary'?'gold':'mint'];
+  if(cache[id+'Color']!==color){
+    call(gui,'SetBindings',{Updates:[id,'unit_'+id].map(k=>binding(textPath(k),'themetextColor',color))});
+    cache[id+'Color']=color;
+  }
   const value=used===null?'--':String(Number((100-used).toFixed(1)));
   const size=value.length<=2?72:value.length<=3?52:value.length<=4?40:32;
   if(cache[id+'Size']!==size){call(gui,'SetBindings',{Updates:[binding(textPath(id),'fontSize',size)]});cache[id+'Size']=size;}
@@ -29,9 +48,14 @@ function percent(id,used){
     call(gui,'SetBindings',{Updates:[binding(textPath('unit_'+id),'x',x)]});cache[id+'UnitX']=x;
   }
 }
+function dayOf(ts){return Math.floor((ts+28800)/86400);}
+function stamp(ts,date){
+  const d=new Date((ts+28800)*1000),pad=n=>String(n).padStart(2,'0');
+  return date?pad(d.getUTCMonth()+1)+'/'+pad(d.getUTCDate()):pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());
+}
 function resetText(kind,at,now){
-  const value=reset(at,now),split=value.indexOf(' ');
-  text('days_'+kind,split>=0?value.slice(0,split):'');
+  const value=absolute&&at>now?stamp(at,true)+' '+stamp(at,false):reset(at,now),split=value.indexOf(' ');
+  text('days_'+kind,split>=0?value.slice(0,split):at>now?'距重置':'');
   text('reset_'+kind,split>=0?value.slice(split+1):value);
   const size=/^\d{2}:/.test(split>=0?value.slice(split+1):value)?27:18;
   if(cache[kind+'TimeSize']!==size){call(gui,'SetBindings',{Updates:[binding(textPath('reset_'+kind),'fontSize',size)]});cache[kind+'TimeSize']=size;}
@@ -46,11 +70,11 @@ function retry(){
   failures=0;fresh=false;requestQuota();
 }
 function requestFailed(now,status){
-  responded=true;fresh=false;++failures;
+  reason=status;responded=true;fresh=false;++failures;
   nextFetch=status!=='auth_required'&&failures<=RETRY_DELAYS.length?now+RETRY_DELAYS[failures-1]:Infinity;
 }
 function trackPath(name){return '/main/card_'+name.replace('track_','')+'/'+name;}
-function textPath(id){return id==='status'?'/main/sync/status':'/main/card_'+(id.endsWith('primary')?'primary':'secondary')+'/'+id;}
+function textPath(id){return id==='lastSync'||id.startsWith('week/')?'/main/'+id:id==='status'?'/main/sync/status':'/main/card_'+(id.endsWith('primary')?'primary':'secondary')+'/'+id;}
 function call(handle, name, args) {
   const result = JSON.parse(brookesia.call_function(handle, name, JSON.stringify(args || {})));
   if (!result.success) throw new Error(result.error || name);
@@ -75,19 +99,21 @@ function persistState(){
     sampled_at:data?data.sampled_at:0,primary_remaining:primaryUsed===null?null:100-primaryUsed,
     secondary_remaining:secondaryUsed===null?null:100-secondaryUsed,stale:isStale,animation_frames:frames,
     primary_x:pacX(primaryUsed),secondary_x:pacX(secondaryUsed),request_id:requestId,
-    responded:responded,status:cache.status,theme:theme,ui_version:'0.2.8'})});}catch(_){}
+    responded:responded,status:cache.status,theme:theme,ui_version:'0.2.9',reason:fresh?'':reason,history_days:week.days.length})});}catch(_){}
 }
 function animate(){
-  if(paused||!data||isStale||data.status!=='ok')return;
-  const phase=['open','mid','closed','mid'][frames%4],updates=[];
-  for(const item of [['track_primary',primaryUsed],['track_secondary',secondaryUsed]]){
-    const name=item[0],used=item[1];if(used===null)continue;
-    call(gui,'SetViewSrc',{Path:trackPath(name)+'/pac',Src:'pac_'+(used>=100?'closed':phase)});
-    updates.push(binding(trackPath(name)+'/pac','x',Math.min(PAC_TRAVEL,pacX(used)+(used>=100?0:frames%2))));
+  if(paused||trendOpen||!data||isStale||data.status!=='ok')return;
+  const phase=['open','mid','closed','mid'][frames%4];
+  for(const [track,used] of [['track_primary',primaryUsed],['track_secondary',secondaryUsed]]){
+    if(used===null)continue;
+    const frame=used>=100?'closed':phase;
+    if(cache[track+'Frame']===frame)continue;
+    call(gui,'SetViewSrc',{Path:trackPath(track)+'/pac',Src:'pac_'+frame});
+    cache[track+'Frame']=frame;
   }
-  if(updates.length)call(gui,'SetBindings',{Updates:updates});frames++;if(frames===8)persistState();
+  frames++;if(frames===8)persistState();
 }
-function startFx(){if(!fxTimer)fxTimer=call(timer,'StartPeriodic',{Name:'pacman',IntervalMs:240});}
+function startFx(){if(!fxTimer&&!trendOpen)fxTimer=call(timer,'StartPeriodic',{Name:'pacman',IntervalMs:240});}
 function stopFx(){if(fxTimer){try{call(timer,'Stop',{TimerId:fxTimer});}catch(_){}fxTimer=0;}}
 function reset(at, now) {
   if (!at) return '暂无重置时间';
@@ -96,11 +122,82 @@ function reset(at, now) {
   const days = Math.floor(seconds/86400), hours=Math.floor(seconds%86400/3600), minutes=Math.floor(seconds%3600/60);
   return (days ? days+'天 ' : '')+String(hours).padStart(2,'0')+':'+String(minutes).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
 }
+function readHistory(){
+  try{
+    const h=JSON.parse(call(storage,'FSReadText',{Path:HISTORY}));
+    if(h.v===1&&Array.isArray(h.days)&&h.last&&typeof h.last==='object'&&
+       h.days.length<=7&&h.days.every(d=>d&&Number.isInteger(d.day)))week=h;
+  }catch(_){}
+}
+// A first sample is a baseline. Never spread a gap over unobserved days,
+// carry decreases forward, or subtract samples on opposite sides of a reset.
+function observe(packet){
+  const ts=packet.sampled_at,day=dayOf(ts);
+  if(ts<=week.at)return;
+  const before=JSON.stringify(week);
+  week.days=week.days.filter(d=>d.day>=day-6&&d.day<=day);
+  let row=week.days.find(d=>d.day===day);
+  for(const kind of kinds){
+    const w=packet.windows.find(v=>v.kind===kind),used=usedValue(w),prev=week.last[kind];
+    if(used===null)continue;
+    if(prev&&prev.day===day&&prev.reset===w.reset_at&&(!prev.reset||ts<prev.reset)){
+      if(!row){row={day};week.days.push(row);}
+      const delta=Math.max(0,used-prev.used);
+      row[kind]=Number(((row[kind]||0)+delta).toFixed(3));
+    }
+    week.last[kind]={day,used,reset:w.reset_at};
+  }
+  if(JSON.stringify(week)===before)return;
+  week.at=ts;
+  try{call(storage,'FSWriteText',{Path:HISTORY,Data:JSON.stringify(week)});}catch(_){}
+}
+function drawWeek(now){
+  const today=dayOf(now),key=[theme,today,week.at].join('/');
+  if(!trendOpen||trendKey===key)return;
+  const palette=themePalettes[theme],updates=[];
+  const set=(id,k,v)=>updates.push(binding('/main/week'+(id?'/'+id:''),k,v));
+  set('','card',palette.card);set('heading','ink',palette.ink);
+  for(const id of ['close','hint'])set(id,'muted',palette.muted);
+  const rows=[];
+  for(let i=0;i<7;i++){
+    const day=today-6+i;
+    rows.push(week.days.find(d=>d.day===day)||{});
+    set('date'+i,'muted',palette.muted);
+    text('week/date'+i,i===6?'今天':stamp(day*86400,true));
+  }
+  for(const kind of kinds){
+    const primary=kind==='primary',col=primary?'gold':'mint',base=primary?81:207;
+    const max=Math.max(1,...rows.map(row=>row[kind]||0));
+    const points=rows.map(row=>Number.isFinite(row[kind])?56-Math.round(50*row[kind]/max):null);
+    set(kind,col,palette[col]);set('base'+kind,'edge',palette.edge);
+    for(let i=0;i<7;i++){
+      const y=points[i],next=points[i+1],dot=kind+'Dot'+i,seg=kind+'Line'+i,id=kind+'Value'+i;
+      set(id,'ink',palette.ink);
+      text('week/'+id,y===null?'--':String(Number(rows[i][kind].toFixed(1))));
+      set(dot,'hidden',y===null);
+      if(y!==null){set(dot,'y',base+y-4);set(dot,col,palette[col]);}
+      if(i===6)continue;
+      set(seg,'hidden',y===null||next===null);
+      if(y!==null&&next!==null){
+        set(seg,col,palette[col]);set(seg,'points',JSON.stringify([{x:0,y},{x:58,y:next}]));
+      }
+    }
+  }
+  for(let i=0;i<updates.length;i+=40)call(gui,'SetBindings',{Updates:updates.slice(i,i+40)});
+  trendKey=key;
+}
+function noReply(){
+  try{
+    const receipt=JSON.parse(call(storage,'FSReadText',{Path:'/littlefs/quota-receipt.json'}));
+    if(receipt.type==='quota_receipt'&&receipt.request_id===requestId)return 'timeout';
+  }catch(_){}
+  return 'offline';
+}
 function tick() {
   if (paused) return;
   const localNow=Date.now();
   if(!requestId || localNow<requestAt)retry();
-  try {
+  if(!responded||!fresh)try {
     const packet = JSON.parse(call(storage,'FSReadText',{Path:'/littlefs/quota.json'}));
     if(packet.v!==1 || packet.type!=='quota' || !Array.isArray(packet.windows))throw new Error('quota format');
     const hasSample=Number.isFinite(packet.sampled_at) && packet.sampled_at>0 && packet.windows.some(w=>usedValue(w)!==null);
@@ -113,21 +210,28 @@ function tick() {
       const key=JSON.stringify([packet.bridge_at,packet.sampled_at,packet.status]);
       if(key!==replyKey){
         replyKey=key;
-        if(usable){responded=true;fresh=true;failures=0;nextFetch=requestAt+REQUEST_MS;}
-        else requestFailed(localNow,packet.status);
+        if(usable){
+          responded=true;fresh=true;failures=0;nextFetch=requestAt+REQUEST_MS;
+          if(Math.max(localNow/1000,lastBridge)-packet.sampled_at<(Number(packet.stale_after)||180))observe(packet);
+        }
+        else requestFailed(localNow,/timeout/i.test(packet.error||'')?'timeout':packet.status);
       }
     }
   } catch (_) { /* Keep the last usable sample when a file or transport is unavailable. */ }
-  if(!responded && localNow-requestAt>=RESPONSE_MS)requestFailed(localNow,'timeout');
+  if(!responded && localNow-requestAt>=RESPONSE_MS)requestFailed(localNow,noReply());
   if(responded && localNow>=nextFetch)requestQuota();
 
   const now=Math.max(localNow/1000,lastBridge+Math.max(0,localNow-received)/1000);
   const expired=!!data && now-data.sampled_at>=(Number(data.stale_after)||180);
   const oldStatus=cache.status;
   isStale=expired||!fresh;
-  const status=expired?'数据过期':!responded?'连接中':fresh?'已同步':'服务不可用';
+  const failure={offline:'电脑未响应',timeout:'请求超时',auth_required:'请登录'}[reason]||'服务不可用';
+  const status=!responded?'连接中':!fresh?failure:expired?'数据过期':'已同步';
+  const last=data&&data.sampled_at;
+  text('lastSync',last?'同步 '+(dayOf(last)===dayOf(now)?'今天':stamp(last,true))+' '+stamp(last,false):'上次同步  --');
+  drawWeek(now);
   text('status',status);
-  const dotColor=status==='已同步'?'#62e69b':status==='服务不可用'?'#ef8991':'#e9b65d';
+  const dotColor=status==='已同步'?'#62e69b':responded&&!fresh?'#ef8991':'#e9b65d';
   if(cache.dotColor!==dotColor){call(gui,'SetBindings',{Updates:[binding('/main/sync/dot','color',dotColor)]});cache.dotColor=dotColor;}
   if (!data){percent('primary',null);percent('secondary',null);if(oldStatus!==status)persistState();return;}
   const primary=data.windows.find(w=>w.kind==='primary')||data.windows[0];
@@ -148,7 +252,8 @@ globalThis.brookesia_app = {
     storage=brookesia.start_service('Storage');
     timer=brookesia.start_service('SystemTimer');
     applyTheme();
-    call(gui,'SubscribeAction',{Action:'refresh'});
+    readHistory();
+    for(const Action of ['refresh','toggleTime','toggleTimeWeek','trend','trendWeek','trendClose'])call(gui,'SubscribeAction',{Action});
     paused=false;
     if(!quotaTimer)quotaTimer=call(timer,'StartPeriodic',{Name:'quota',IntervalMs:1000});
     retry();
@@ -156,7 +261,17 @@ globalThis.brookesia_app = {
     startFx();
     return true;
   },
-  on_action(name){if(name==='refresh'&&!paused&&responded){retry();tick();}return true;},
+  on_action(name){
+    if(paused)return true;
+    if(name==='refresh'&&responded){retry();tick();}
+    if((name==='toggleTime'||name==='toggleTimeWeek')&&!trendOpen){absolute=!absolute;tick();}
+    if(name==='trend'||name==='trendWeek'||name==='trendClose'){
+      trendOpen=!trendOpen;
+      if(trendOpen){stopFx();tick();}else startFx();
+      call(gui,'SetBindings',{Updates:[binding('/main/week','hidden',!trendOpen)]});
+    }
+    return true;
+  },
   on_timer(id,name) {if(name==='pacman')animate();else tick(); return true;},
   on_pause() {paused=true;requestQuota(false);stopFx();return true;},
   on_resume() {paused=false;cache={};applyTheme();retry();tick();startFx();return true;},

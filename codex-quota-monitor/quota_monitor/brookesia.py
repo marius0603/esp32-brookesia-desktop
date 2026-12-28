@@ -100,6 +100,14 @@ class BrookesiaBridge(SerialBridge):
                         request = json.loads(client.call('Storage', 'FSReadText', {'Path': '/littlefs/quota-request.json'})['result'])
                         request_id = request.get('request_id')
                         if request.get('type') == 'quota_request' and request.get('v') == 1 and request.get('active') is True and isinstance(request_id, str) and 1 <= len(request_id) <= 120 and request_id != last_request:
+                            # A receipt is not a quota sample. Keep the last good
+                            # snapshot intact while the account query runs.
+                            receipt = client.call('Storage', 'FSWriteText', {
+                                'Path': '/littlefs/quota-receipt.json',
+                                'Data': json.dumps({'type': 'quota_receipt', 'request_id': request_id}),
+                            })
+                            if receipt.get('ok') is not True:
+                                raise RuntimeError('quota_receipt_failed')
                             self.request_refresh(request_id)
                             last_request = request_id
                         if request.get('active') is not True:
