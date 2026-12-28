@@ -1,5 +1,19 @@
 # 额度显示 App
 
+## 0.2.11 双卡片三主题版
+
+[下载三主题版](../packages/apps/local.codex.quota.debug.0.2.11.bpk) · [源码](../brookesia-apps/codex-quota/variants/0.2.11/src) · [测试](../brookesia-apps/codex-quota/variants/0.2.11/tests/main.test.cjs) · [SHA-256 清单](../packages/SHA256.json)
+
+本版本沿用 0.2.8 实屏修复版的整行刷新和吃豆人动效。两张卡片左侧显示剩余百分比，右侧显示重置倒计时。缺少任一额度时，对应卡片显示 `--` 并隐藏百分号和进度标记。需要七天趋势时可使用默认版 0.2.9。两版使用同一应用 ID，安装时会互相替换。
+
+在「控制 → 显示与亮度 → 桌面主题」选择配色。应用启动和恢复时读取 `DeviceModes.GetState`，优先使用 `desktop_theme_applied`，其次使用 `desktop_theme_index`。前台每 3 秒复查一次，主题不变时跳过配色更新。临时读取失败时保留上一次桌面配色，首次无法识别时使用系统深浅色。
+
+![墨绿时钟、海上晨光、琥珀双卡，使用示例数据](../brookesia-apps/codex-quota/variants/0.2.11/preview.png)
+
+在仓库根目录运行 `node brookesia-apps/codex-quota/variants/0.2.11/tests/main.test.cjs` 可复测配色、切换、暂停恢复、额度请求和倒计时重绘。
+
+实机使用 ESP32-S3-Touch-AMOLED-2.16 和固件 0.8.3-s3.106。切换三套桌面并重新打开额度应用，读回背景依次匹配相应色板。恢复原主题后再次核对。四轮共 24 次采样，每次刷新两条 480 × 84 横带，耗时约 43 至 66 毫秒，内存分配失败计数为零。
+
 ## 0.2.8 实屏修复版（rowfix2）
 
 [下载修复包](../packages/apps/local.codex.quota.debug.0.2.8-rowfix2.bpk) · [源码](../brookesia-apps/codex-quota/variants/0.2.8-rowfix2/src) · [回归测试](../brookesia-apps/codex-quota/variants/0.2.8-rowfix2/tests/main.test.cjs) · [SHA-256 清单](../packages/SHA256.json)

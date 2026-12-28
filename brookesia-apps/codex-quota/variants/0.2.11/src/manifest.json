@@ -1,0 +1,30 @@
+{
+  "package": {
+    "id": "local.codex.quota",
+    "name": {
+      "en": "Quota Display",
+      "zh_CN": "额度显示"
+    },
+    "version": "0.2.11",
+    "visible": true,
+    "systems": [
+      "super"
+    ]
+  },
+  "runtime": {
+    "type": "JavaScript",
+    "entry": "app/main.js",
+    "resource_dir": "res",
+    "arguments": []
+  },
+  "services": [
+    {
+      "name": "Storage",
+      "version": "0.8.3"
+    },
+    {
+      "name": "DeviceModes",
+      "version": "0.1.0"
+    }
+  ]
+}

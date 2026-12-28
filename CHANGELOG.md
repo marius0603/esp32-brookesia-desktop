@@ -1,5 +1,9 @@
 # 更新记录
 
+## 额度显示 0.2.11 三主题版
+
+[双卡片安装包](packages/apps/local.codex.quota.debug.0.2.11.bpk)跟随墨绿时钟、海上晨光和琥珀双卡换色。放大剩余百分比，分开显示同步状态与刷新按钮。保留吃豆人进度条和整行刷新。默认构建仍为 0.2.9。[三套配色与验证记录](codex-quota-monitor/PACMAN_QUOTA.md)
+
 ## 额度显示 0.2.8 实屏修复版（rowfix2）
 
 [修复包](packages/apps/local.codex.quota.debug.0.2.8-rowfix2.bpk)沿用双卡片布局。两行倒计时按整行重绘，背景跟随主题。实屏确认倒计时旁的竖线和卡片两侧的黑块均已消失。默认版仍为 0.2.9。[验证记录和源码](codex-quota-monitor/PACMAN_QUOTA.md)
