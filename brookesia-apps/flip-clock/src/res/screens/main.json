@@ -45,9 +45,9 @@
           },
           "style": {
             "bgColor": "#0a0b0e",
-            "borderColor": "#30333b",
+            "borderColor": "#3B4659",
             "borderWidth": 1,
-            "radius": 7,
+            "radius": 10,
             "clipCorner": true,
             "padding": 0
           },
@@ -109,6 +109,28 @@
                 "placement.y": "y",
                 "placement.height": "height",
                 "style.opacity": "opacity"
+              }
+            },
+            {
+              "type": "container",
+              "id": "hinge",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgColor": "#060810",
+                "bgOpacity": 255,
+                "radius": 0,
+                "padding": 0,
+                "borderWidth": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 74,
+                "width": 90,
+                "height": 2
               }
             }
           ]
@@ -129,9 +151,9 @@
           },
           "style": {
             "bgColor": "#0a0b0e",
-            "borderColor": "#30333b",
+            "borderColor": "#3B4659",
             "borderWidth": 1,
-            "radius": 7,
+            "radius": 10,
             "clipCorner": true,
             "padding": 0
           },
@@ -193,6 +215,28 @@
                 "placement.y": "y",
                 "placement.height": "height",
                 "style.opacity": "opacity"
+              }
+            },
+            {
+              "type": "container",
+              "id": "hinge",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgColor": "#060810",
+                "bgOpacity": 255,
+                "radius": 0,
+                "padding": 0,
+                "borderWidth": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 74,
+                "width": 90,
+                "height": 2
               }
             }
           ]
@@ -213,9 +257,9 @@
           },
           "style": {
             "bgColor": "#0a0b0e",
-            "borderColor": "#30333b",
+            "borderColor": "#3B4659",
             "borderWidth": 1,
-            "radius": 7,
+            "radius": 10,
             "clipCorner": true,
             "padding": 0
           },
@@ -277,6 +321,28 @@
                 "placement.y": "y",
                 "placement.height": "height",
                 "style.opacity": "opacity"
+              }
+            },
+            {
+              "type": "container",
+              "id": "hinge",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgColor": "#060810",
+                "bgOpacity": 255,
+                "radius": 0,
+                "padding": 0,
+                "borderWidth": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 74,
+                "width": 90,
+                "height": 2
               }
             }
           ]
@@ -297,9 +363,9 @@
           },
           "style": {
             "bgColor": "#0a0b0e",
-            "borderColor": "#30333b",
+            "borderColor": "#3B4659",
             "borderWidth": 1,
-            "radius": 7,
+            "radius": 10,
             "clipCorner": true,
             "padding": 0
           },
@@ -361,6 +427,28 @@
                 "placement.y": "y",
                 "placement.height": "height",
                 "style.opacity": "opacity"
+              }
+            },
+            {
+              "type": "container",
+              "id": "hinge",
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "style": {
+                "bgColor": "#060810",
+                "bgOpacity": 255,
+                "radius": 0,
+                "padding": 0,
+                "borderWidth": 0
+              },
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 74,
+                "width": 90,
+                "height": 2
               }
             }
           ]
@@ -404,10 +492,63 @@
           "commonProps": {
             "clickable": false
           }
+        },
+        {
+          "type": "container",
+          "id": "rule",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "style": {
+            "bgColor": "#303B4C",
+            "bgOpacity": 255,
+            "radius": 1,
+            "padding": 0,
+            "borderWidth": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 182,
+            "y": 349,
+            "width": 116,
+            "height": 2
+          }
+        },
+        {
+          "type": "label",
+          "id": "solar",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "style": {
+            "bgColor": "#000000",
+            "bgOpacity": 0,
+            "radius": 0,
+            "padding": 0,
+            "borderWidth": 0,
+            "font": "${font.zh_CN}",
+            "fontSize": 20,
+            "textColor": "#9AB2C8",
+            "textAlign": "center"
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 36,
+            "y": 372,
+            "width": 408,
+            "height": 32
+          },
+          "labelProps": {
+            "text": ""
+          }
         }
       ],
       "bindings": {
-        "commonProps.hidden": "hidden"
+        "commonProps.hidden": "hidden",
+        "placement.x": "x",
+        "placement.y": "y"
       }
     },
     {
@@ -589,7 +730,9 @@
         }
       ],
       "bindings": {
-        "commonProps.hidden": "hidden"
+        "commonProps.hidden": "hidden",
+        "placement.x": "x",
+        "placement.y": "y"
       }
     },
     {
@@ -1554,7 +1697,9 @@
         }
       ],
       "bindings": {
-        "commonProps.hidden": "hidden"
+        "commonProps.hidden": "hidden",
+        "placement.x": "x",
+        "placement.y": "y"
       }
     },
     {
@@ -1577,6 +1722,31 @@
         "bgOpacity": 0
       },
       "children": [
+        {
+          "type": "container",
+          "id": "divider",
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "style": {
+            "bgColor": "#344457",
+            "bgOpacity": 255,
+            "radius": 1,
+            "padding": 0,
+            "borderWidth": 0
+          },
+          "placement": {
+            "mode": "absolute",
+            "x": 237,
+            "y": 80,
+            "width": 2,
+            "height": 25
+          },
+          "bindings": {
+            "commonProps.hidden": "hidden"
+          }
+        },
         {
           "type": "image",
           "id": "network",
@@ -1645,7 +1815,7 @@
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
             "fontSize": 28,
-            "textColor": "#c3cedf",
+            "textColor": "#DBE5F2",
             "textAlign": "center"
           },
           "labelProps": {
@@ -1698,7 +1868,7 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 28,
-                "textColor": "#c3cedf",
+                "textColor": "#D0DDED",
                 "textAlign": "center"
               },
               "labelProps": {
@@ -1757,7 +1927,7 @@
                 "bgOpacity": 0,
                 "font": "${font.zh_CN}",
                 "fontSize": 28,
-                "textColor": "#c3cedf",
+                "textColor": "#FFD08B",
                 "textAlign": "center"
               },
               "labelProps": {
@@ -1793,8 +1963,8 @@
             "borderWidth": 0,
             "bgOpacity": 0,
             "font": "${font.zh_CN}",
-            "fontSize": 12,
-            "textColor": "#8390a6",
+            "fontSize": 14,
+            "textColor": "#D8AD7D",
             "textAlign": "center"
           },
           "labelProps": {
@@ -1806,7 +1976,9 @@
         }
       ],
       "bindings": {
-        "commonProps.hidden": "hidden"
+        "commonProps.hidden": "hidden",
+        "placement.x": "x",
+        "placement.y": "y"
       }
     },
     {
@@ -1912,7 +2084,35 @@
         }
       ],
       "bindings": {
-        "commonProps.hidden": "hidden"
+        "commonProps.hidden": "hidden",
+        "placement.x": "x",
+        "placement.y": "y"
+      }
+    },
+    {
+      "type": "container",
+      "id": "shade",
+      "commonProps": {
+        "scrollable": false,
+        "clickable": false
+      },
+      "style": {
+        "bgColor": "#000007",
+        "bgOpacity": 255,
+        "radius": 0,
+        "padding": 0,
+        "borderWidth": 0,
+        "opacity": 0
+      },
+      "placement": {
+        "mode": "absolute",
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 480
+      },
+      "bindings": {
+        "style.opacity": "opacity"
       }
     },
     {

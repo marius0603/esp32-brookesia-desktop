@@ -45,7 +45,7 @@ swipe(0,100);assert.equal(saved['/littlefs/clock-face.json'].face,2,'vertical ge
 context.brookesia_app.on_pause();const stopped=calls.length;now+=2000;context.brookesia_app.on_timer(1,'clock');assert.equal(calls.length,stopped);context.brookesia_app.on_resume();assert.equal(saved['/littlefs/clock-face.json'].face,2);
 swipe(-100);assert.equal(saved['/littlefs/clock-face.json'].face,0);const cut=calls.length;now+=250;context.brookesia_app.on_timer(1,'clock');assert(!calls.slice(cut).some(c=>c.a.Path==='/main/companion/motion'));
 swipe(100);assert.equal(saved['/littlefs/clock-face.json'].face,2);context.brookesia_app.on_stop();vm.runInContext(code,context);context.brookesia_app.on_start();assert.equal(binding('/main/companion','hidden'),'false','restore saved face');
-// Short and mildly diagonal swipes should work without requiring a release.
+// The face follows the finger. Only release may commit a different face.
 const swipeLayer=nodes.get('/main/swipe');
 assert.equal(swipeLayer.placement.y,0);assert.equal(swipeLayer.placement.height,456);
 assert(swipeLayer.events.some(e=>e.type==='pressing'&&e.action==='faceMove'));
@@ -54,7 +54,8 @@ swipe(34,-20);assert.equal(saved['/littlefs/clock-face.json'].face,2);
 swipe(-40,34);assert.equal(saved['/littlefs/clock-face.json'].face,0);
 swipe(31);assert.equal(saved['/littlefs/clock-face.json'].face,0,'small accidental movements must not switch');
 now+=200;act('facePress',280,100);act('faceMove',312,110);
-assert.equal(saved['/littlefs/clock-face.json'].face,2,'switch during motion');
+assert.equal(saved['/littlefs/clock-face.json'].face,0,'no early switch');
+assert(calls.some(c=>c.n==='SetBindings'&&c.a.Updates.some(u=>u.Path==='/main/flip'&&u.Key==='x'&&+u.Value>0)));
 act('faceMove',400,110);act('faceRelease',400,110);
 assert.equal(saved['/littlefs/clock-face.json'].face,2,'one physical swipe switches exactly once');
 now+=200;act('facePress',240,350);act('faceMove',245,300);act('faceRelease',340,280);
@@ -69,10 +70,37 @@ now+=200;act('facePress',240,300);const held=calls.length;
 now+=180;context.brookesia_app.on_timer(1,'clock');
 assert(!calls.slice(held).some(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/companion/motion'));
 context.brookesia_app.on_action('faceGesture','/main/swipe',JSON.stringify({direction:'left'}));
-assert.equal(saved['/littlefs/clock-face.json'].face,0,'native flick fallback');
+assert.equal(saved['/littlefs/clock-face.json'].face,2,'a gesture may still be reversed before release');
 act('faceRelease',120,300);assert.equal(saved['/littlefs/clock-face.json'].face,0,'native and release do not double switch');
 swipe(100);assert.equal(saved['/littlefs/clock-face.json'].face,2);
 now+=200;act('facePress',240,300);now+=1600;const recovered=calls.length;context.brookesia_app.on_timer(1,'clock');
 assert(calls.slice(recovered).some(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/companion/motion'),'lost release cannot freeze the cat');
 act('faceCancel',240,300);
+now+=300;act('facePress',200,220);now+=15;act('faceMove',100,221);now+=40;act('faceRelease',194,224);
+assert.equal(saved['/littlefs/clock-face.json'].face,2,'reversal cancels even a long swipe');
+now+=300;act('facePress',200,220);now+=300;act('faceRelease',160,221);
+assert.equal(saved['/littlefs/clock-face.json'].face,2,'short slow drag returns');
+now+=300;act('facePress',200,220);now+=25;act('faceRelease',160,221);
+assert.equal(saved['/littlefs/clock-face.json'].face,0,'short fast flick advances');
+online=false;
+const cities=JSON.parse(fs.readFileSync(root+'/../weather/tools/cities.json','utf8'));
+for(const [,mode,city,latitude,longitude] of cities){
+ const settings='/littlefs/weather-settings.json',key='/littlefs/weather-cache'+(mode==='shanghai'?'':'-'+mode)+'.json';
+ saved[settings]={mode};
+ saved[key]={version:2,mode,location:{city,latitude,longitude},received_at:now,data:{current:{temperature_2m:8,weather_code:1,is_day:0},...solar}};
+ context.brookesia_app.on_pause();context.brookesia_app.on_resume();
+ assert.equal(text('/main/status/weather/city'),city);
+ assert.equal(text('/main/status/weather/temperature'),'8°C');
+ assert.equal(saved['/littlefs/clock-state.json'].mode,mode);
+}
+saved['/littlefs/weather-settings.json']={mode:'qingdao'};
+delete saved['/littlefs/weather-cache-qingdao.json'];
+context.brookesia_app.on_pause();context.brookesia_app.on_resume();
+assert.equal(text('/main/status/weather/city'),'青岛');
+assert.equal(text('/main/status/weather/temperature'),'--°C');
+now+=95000;context.brookesia_app.on_timer(1,'clock');
+assert.equal(binding('/main/shade','opacity'),'32');
+act('facePress',140,140);assert.equal(binding('/main/shade','opacity'),'0');act('faceCancel',140,140);
+assert(!calls.some(c=>c.n==='SetBacklightBrightness'),'no system-wide brightness changes');
+console.log(cities.length+' cities and empty-cache switch passed');
 console.log('Three clock faces: swipe/persistence, hands, sprite lifecycle, no per-frame writes, exact sunrise/sunset and next-day switch, weather cache and date/weather alignment passed');
