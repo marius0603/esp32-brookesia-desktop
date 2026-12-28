@@ -1,5 +1,17 @@
 # 额度显示 App
 
+## 0.2.8 实屏修复版（rowfix2）
+
+[下载修复包](../packages/apps/local.codex.quota.debug.0.2.8-rowfix2.bpk) · [源码](../brookesia-apps/codex-quota/variants/0.2.8-rowfix2/src) · [回归测试](../brookesia-apps/codex-quota/variants/0.2.8-rowfix2/tests/main.test.cjs) · [SHA-256 清单](../packages/SHA256.json)
+
+这份独立安装包保留 0.2.8 的双卡片界面。应用内版本仍显示 0.2.8，请按文件名末尾的 `rowfix2` 和校验值区分。默认构建仍使用 0.2.9。重新安装原版或默认版会覆盖此修复。
+
+倒计时变化时，应用同时更新文字和零宽边框的颜色，让 LVGL 重绘对应的 480 × 84 像素横带。横带底色始终与页面一致。顶部状态点、状态文字和刷新按钮各占独立位置。
+
+在 ESP32-S3-Touch-AMOLED-2.16、固件 0.8.3-s3.106 上，只替换了 `app/main.js` 和 `res/screens/main.json`，保留设备上的主题和额度缓存。重启后连续 11 次采样均为两条横带，每次共 80,640 像素，约 48 至 68 毫秒。内存分配失败计数始终为零。实屏确认两行倒计时左侧的断续竖线和四处黑块均已消失。
+
+在仓库根目录运行 `node brookesia-apps/codex-quota/variants/0.2.8-rowfix2/tests/main.test.cjs` 可复查深浅主题、顶部布局、130 次倒计时更新和原有的额度同步行为。
+
 ## 0.2.9 · s3.106
 
 首页显示上次有效采样的北京时间。点击任一卡片可切换倒计时和重置日期时间，剩余量不超过 20% 时变为琥珀色，不超过 10% 时变为红色。点击「近7天趋势」查看两种窗口逐日消耗的百分点，点面板返回。仅累计同一天、同一重置窗口内实际采样的正增量。单个采样只建立基线，空白日不连线。记录仅保存在设备 /littlefs/quota-week.json。

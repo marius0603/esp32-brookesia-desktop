@@ -259,5 +259,6 @@
   "packages/apps/local.codex.quota.debug.0.2.9.bpk": "40892b5071b5119259b84e88f8cc1d1ad79f2a66e622442e2250839fbe69f5b1",
   "packages/apps/local.audiobook.debug.0.3.11.bpk": "37e87a3c7ba0dc68e8f9ba51cb91d8feb38e1e761ce92632f87a3feb8dd61ed4",
   "packages/apps/local.flipclock.debug.0.2.10.bpk": "c9cc0f0ae8b6ae57ca7e217edfc866eb7773b46d69c4cbff582ca2cbfe9a74d3",
-  "packages/apps/local.flipclock.debug.0.2.11.bpk": "8e806322afeda512c8232699dccdfa897af3fe4e5fb58c06f718b2ea43bd621d"
+  "packages/apps/local.flipclock.debug.0.2.11.bpk": "8e806322afeda512c8232699dccdfa897af3fe4e5fb58c06f718b2ea43bd621d",
+  "packages/apps/local.codex.quota.debug.0.2.8-rowfix2.bpk": "0d934047f8655330bb6cc6652f6ba0a0633faa12c458e3a8212464a034a95c04"
 }
