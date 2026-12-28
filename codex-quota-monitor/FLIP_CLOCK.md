@@ -1,5 +1,29 @@
 # 翻页时钟
 
+## 0.2.12 固定配色版
+
+[下载安装包](../packages/apps/local.flipclock.debug.0.2.12.bpk) · [源码与资源](../brookesia-apps/flip-clock/variants/0.2.12/src) · [测试](../brookesia-apps/flip-clock/variants/0.2.12/tests) · [SHA-256 清单](../packages/SHA256.json)
+
+此版本基于 0.2.8，作为独立安装包提供。默认构建仍为 0.2.11。两版共用应用 ID `local.flipclock`，重新安装会替换当前版本。
+
+左右滑动切换表盘，应用记住上次的选择。三款表盘使用固定配色，保留日期、星期、城市天气、网络和电池状态。小猫场景根据城市的日出日落切换昼夜。
+
+![使用安装包资源和示例数据渲染的三款表盘](../brookesia-apps/flip-clock/variants/0.2.12/preview.png)
+
+在 ESP32-S3-Touch-AMOLED-2.16、固件 0.8.3-s3.106 上实测三款表盘，内存分配失败计数为零。
+
+- 大字页的时分数字卡片为 100 × 188 像素。跨分钟翻页完成 8 帧，时间正确。独立秒盘的 6 次刷新均为 84 × 84 像素。
+- 金属指针页使用 344 × 344 像素表盘，实测时分与设备时间一致，秒针持续走时。
+- 小猫页使用 448 × 202 像素背景和 202 × 202 像素动作帧。夜景下 9 次包含小猫画面的刷新耗时中位数约 31 毫秒。白天场景通过本地测试和预览检查。
+
+在仓库根目录运行以下命令可复测跨午夜进位、秒盘、指针位置、双向滑动、昼夜场景及暂停恢复。
+
+```powershell
+node brookesia-apps/flip-clock/variants/0.2.12/tests/main.test.cjs
+node brookesia-apps/flip-clock/variants/0.2.12/tests/companion.test.cjs
+node brookesia-apps/flip-clock/variants/0.2.12/tests/faces.test.cjs
+```
+
 ## 0.2.11 · 精简大字和指针表盘
 
 第一款大字翻页和第二款指针表盘只显示时间、网络、电量和分页提示。隐藏日期、城市、天气图标、温度和缓存提示，移除日出日落文字及装饰线。第三款小猫表盘继续显示日期和天气。后台日照判断仍用于夜间降亮，天气 App 的城市选择保持不变。

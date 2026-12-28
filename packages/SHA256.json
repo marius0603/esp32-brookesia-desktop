@@ -261,5 +261,6 @@
   "packages/apps/local.flipclock.debug.0.2.10.bpk": "c9cc0f0ae8b6ae57ca7e217edfc866eb7773b46d69c4cbff582ca2cbfe9a74d3",
   "packages/apps/local.flipclock.debug.0.2.11.bpk": "8e806322afeda512c8232699dccdfa897af3fe4e5fb58c06f718b2ea43bd621d",
   "packages/apps/local.codex.quota.debug.0.2.8-rowfix2.bpk": "0d934047f8655330bb6cc6652f6ba0a0633faa12c458e3a8212464a034a95c04",
-  "packages/apps/local.codex.quota.debug.0.2.11.bpk": "bcfa0983910975b1fa24125b29f7fe0476afcd0cac8ced125a28d6f4836c062b"
+  "packages/apps/local.codex.quota.debug.0.2.11.bpk": "bcfa0983910975b1fa24125b29f7fe0476afcd0cac8ced125a28d6f4836c062b",
+  "packages/apps/local.flipclock.debug.0.2.12.bpk": "47f6312993f4b72eb51cc0caa7d72c84d58e55c67244a72a92a57bd57c4d7a4a"
 }

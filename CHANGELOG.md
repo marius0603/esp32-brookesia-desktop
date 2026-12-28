@@ -1,5 +1,9 @@
 # 更新记录
 
+## 翻页时钟 0.2.12 固定配色版
+
+[独立安装包](packages/apps/local.flipclock.debug.0.2.12.bpk) 使用炭黑、暖白和橙色。大字页新增局部刷新的秒盘，金属指针页更新刻度和指针，小猫页用橙色突出秒数。提前按显示尺寸生成小猫背景和动作帧，减少运行时缩放。[预览、源码与实机验证](codex-quota-monitor/FLIP_CLOCK.md)
+
 ## 额度显示 0.2.11 三主题版
 
 [双卡片安装包](packages/apps/local.codex.quota.debug.0.2.11.bpk)跟随墨绿时钟、海上晨光和琥珀双卡换色。放大剩余百分比，分开显示同步状态与刷新按钮。保留吃豆人进度条和整行刷新。默认构建仍为 0.2.9。[三套配色与验证记录](codex-quota-monitor/PACMAN_QUOTA.md)
