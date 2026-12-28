@@ -201,12 +201,23 @@ function status(now){
  let online=false;try{online=call(wifi,'GetGeneralState')==='Connected';}catch(_){}
  icon('status/network',online?'icon_wifi_on':'icon_wifi_off');
  try{const m=call(modes,'GetState');asleep=!!m.screen_asleep;icon('status/battery',batterySymbol(m.battery_status));}catch(_){}
- const city=(place.city||'上海').slice(0,4);text('status/weather/city',city);
- {const size=face===1?19:city.length<=2?27:21,width=Math.max(56,city.length*size+2),left=Math.round((face===1?240:347)-(width+142)/2);set('status/weather/city','fontSize',size);set('status/weather/city','width',width);set('status/weather/city','x',left);set('status/weather/symbol','x',left+width+6);set('status/weather/temperature','x',left+width+50);set('status/weather/temperature','width',92);}
- text('status/weather/temperature',weather?weather.temperature.toFixed(0)+'°C':'--°C');weatherIcon(now);
- set('status/weatherAge','hidden',face===1||!!(weather&&online&&now-weather.received_at<=1800000));
- if(weather)text('status/weatherAge',(now-weather.received_at>1800000?'天气缓存已过期':online?'':'离线天气缓存'));
- else text('status/weatherAge',online?'正在获取天气':'请连接 Wi-Fi');
+ if(face===2){
+  const city=(place.city||'上海').slice(0,4);
+  const size=city.length<=2?27:21,width=Math.max(56,city.length*size+2);
+  const left=Math.round(347-(width+142)/2);
+  text('status/weather/city',city);
+  set('status/weather/city','fontSize',size);
+  set('status/weather/city','width',width);
+  set('status/weather/city','x',left);
+  set('status/weather/symbol','x',left+width+6);
+  set('status/weather/temperature','x',left+width+50);
+  set('status/weather/temperature','width',92);
+  text('status/weather/temperature',weather?weather.temperature.toFixed(0)+'°C':'--°C');
+  weatherIcon(now);
+  set('status/weatherAge','hidden',!!(weather&&online&&now-weather.received_at<=1800000));
+  if(weather)text('status/weatherAge',now-weather.received_at>1800000?'天气缓存已过期':online?'':'离线天气缓存');
+  else text('status/weatherAge',online?'正在获取天气':'请连接 Wi-Fi');
+ }
  if(pending&&now-pending.started>25000){cancel();nextFetch=now+60000;}
  if(online&&!asleep&&!pending&&now>=nextFetch){
   nextFetch=now+600000;
@@ -235,17 +246,14 @@ function protect(now){
  // Dim this app only. Never change panel brightness or system sleep settings.
  shade=(night?58:0)+(idle?32:0);
  set('shade','opacity',shade);
- if(face===0){
-  const sunText=sun.source==='sunrise_sunset'?'日出 '+sun.sunrise.slice(11,16)+'    ·    日落 '+sun.sunset.slice(11,16):'';
-  text('flip/solar',sunText);
- }
+
 }
 function extraTick(){
  if(Date.now()<touchUntil)return; // Prioritize touch delivery over cat-frame decoding.
  if(paused)return;if(press)settle(0);const now=Date.now();status(now);if(asleep){finish();second=-1;shown=null;return;}
  protect(now);
  const d=new Date(now+8*3600000),valid=now>=1704067200000;
- text('status/date',valid?(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日  周'+'日一二三四五六'[d.getUTCDay()]:'等待校时');
+ if(face===2)text('status/date',valid?(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日  周'+'日一二三四五六'[d.getUTCDay()]:'等待校时');
  if(face===0){tick();return;}
  if(face===1){
   const sec=Math.floor(now/1000);if(sec===lastSecond)return;lastSecond=sec;
@@ -279,13 +287,9 @@ function select(next,persist){
   catScene='';catError='';
  }
  if(face===1)icon('analog/dial','metal_dial');
- set('status','hidden',false);set('status/divider','hidden',face===1);set('status/date','y',face===1?410:77);
- for(const [key,value] of [['x',face===1?80:32],['width',face===1?320:205],['fontSize',face===1?19:28]])set('status/date',key,value);
- set('status/weather','y',face===1?437:77);
- for(const [id,x,width] of face!==1?[['city',248,58],['temperature',358,82]]:[['city',143,70],['temperature',262,80]]){
-  set('status/weather/'+id,'x',x);set('status/weather/'+id,'width',width);set('status/weather/'+id,'fontSize',face!==1?28:20);
- }
- set('status/weather/symbol','x',face!==1?312:216);
+ // The two time-only faces retain the network and battery indicators.
+ for(const id of ['date','weather','divider'])set('status/'+id,'hidden',face!==2);
+ set('status/weatherAge','hidden',true);
  for(let i=0;i<3;i++){
   const path='pager/page'+i;
   set(path,'color',i===face?'#FFCE7B':'#65778D');set(path,'width',i===face?30:8);set(path,'x',240+(i-1)*34-(i===face?15:4));

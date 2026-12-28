@@ -492,57 +492,6 @@
           "commonProps": {
             "clickable": false
           }
-        },
-        {
-          "type": "container",
-          "id": "rule",
-          "commonProps": {
-            "scrollable": false,
-            "clickable": false
-          },
-          "style": {
-            "bgColor": "#303B4C",
-            "bgOpacity": 255,
-            "radius": 1,
-            "padding": 0,
-            "borderWidth": 0
-          },
-          "placement": {
-            "mode": "absolute",
-            "x": 182,
-            "y": 349,
-            "width": 116,
-            "height": 2
-          }
-        },
-        {
-          "type": "label",
-          "id": "solar",
-          "commonProps": {
-            "scrollable": false,
-            "clickable": false
-          },
-          "style": {
-            "bgColor": "#000000",
-            "bgOpacity": 0,
-            "radius": 0,
-            "padding": 0,
-            "borderWidth": 0,
-            "font": "${font.zh_CN}",
-            "fontSize": 20,
-            "textColor": "#9AB2C8",
-            "textAlign": "center"
-          },
-          "placement": {
-            "mode": "absolute",
-            "x": 36,
-            "y": 372,
-            "width": 408,
-            "height": 32
-          },
-          "labelProps": {
-            "text": ""
-          }
         }
       ],
       "bindings": {
@@ -1714,7 +1663,8 @@
       },
       "commonProps": {
         "scrollable": false,
-        "clickable": false
+        "clickable": false,
+        "hidden": false
       },
       "style": {
         "padding": 0,
@@ -1727,7 +1677,8 @@
           "id": "divider",
           "commonProps": {
             "scrollable": false,
-            "clickable": false
+            "clickable": false,
+            "hidden": true
           },
           "style": {
             "bgColor": "#344457",
@@ -1807,7 +1758,8 @@
           },
           "commonProps": {
             "scrollable": false,
-            "clickable": false
+            "clickable": false,
+            "hidden": true
           },
           "style": {
             "padding": 0,
@@ -1822,10 +1774,7 @@
             "text": "--月--日"
           },
           "bindings": {
-            "placement.y": "y",
-            "placement.x": "x",
-            "placement.width": "width",
-            "style.fontSize": "fontSize"
+            "commonProps.hidden": "hidden"
           }
         },
         {
@@ -1840,7 +1789,8 @@
           },
           "commonProps": {
             "scrollable": false,
-            "clickable": false
+            "clickable": false,
+            "hidden": true
           },
           "style": {
             "padding": 0,
@@ -1941,7 +1891,7 @@
             }
           ],
           "bindings": {
-            "placement.y": "y"
+            "commonProps.hidden": "hidden"
           }
         },
         {
@@ -1956,7 +1906,8 @@
           },
           "commonProps": {
             "scrollable": false,
-            "clickable": false
+            "clickable": false,
+            "hidden": true
           },
           "style": {
             "padding": 0,

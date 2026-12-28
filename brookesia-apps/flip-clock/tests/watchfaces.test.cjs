@@ -21,17 +21,29 @@ const act=(n,x,y)=>context.brookesia_app.on_action(n,'/main/swipe',JSON.stringif
 function swipe(dx,dy=0){now+=400;act('facePress',240,240);act('faceRelease',240+dx,240+dy);}
 function text(p){return calls.filter(c=>c.n==='SetText'&&c.a.Path===p).at(-1)?.a.Text;}
 function binding(p,key){return calls.filter(c=>c.n==='SetBinding'&&c.a.Path===p&&c.a.Key===key).at(-1)?.a.Value;}
-swipe(-100);assert.equal(saved['/littlefs/clock-face.json'].face,1);assert(calls.some(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/status/battery'&&c.a.Src==='icon_battery_usb'));assert(text('/main/status/weather/temperature').includes('19°C'));assert.equal(text('/main/status/weatherAge'),'天气缓存已过期');
+function details(visible){
+ for(const id of ['date','weather','divider']){
+  assert.equal(binding('/main/status/'+id,'hidden'),String(!visible),id);
+  assert(nodes.get('/main/status/'+id).commonProps.hidden,'hidden before the first tick');
+ }
+ if(!visible)assert.equal(binding('/main/status/weatherAge','hidden'),'true');
+}
+assert(!nodes.has('/main/flip/solar')&&!nodes.has('/main/flip/rule'));
+details(false);
+swipe(-100);details(false);assert.equal(saved['/littlefs/clock-face.json'].face,1);assert(calls.some(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/status/battery'&&c.a.Src==='icon_battery_usb'));assert.equal(text('/main/status/weather/temperature'),undefined);assert.equal(text('/main/status/date'),undefined);
 const hands=calls.filter(c=>c.n==='SetBindings'&&c.a.Updates.some(u=>u.Path==='/main/analog/hour')).at(-1).a.Updates;assert.equal(hands.length,3);for(const h of hands){const points=JSON.parse(h.Value);assert.equal(points.length,2);for(const p of points)assert(p.x>=0&&p.x<=340&&p.y>=0&&p.y<=340);}
-const id=request;context.brookesia_app.on_event('Http','RequestCompleted',JSON.stringify({RequestId:id+1,Response:{}}));assert.equal(text('/main/status/weatherAge'),'天气缓存已过期');
-context.brookesia_app.on_event('Http','RequestCompleted',JSON.stringify({RequestId:id,Response:{status_code:200,error:'Ok',body:JSON.stringify({current:{temperature_2m:23.4,weather_code:0,is_day:1},...solar})}}));assert(text('/main/status/weather/temperature').includes('23°C'));assert(!saved['/littlefs/weather-cache.json'].data.current.temperature_2m.toString().includes('23'),'do not overwrite weather App cache');
+const id=request;context.brookesia_app.on_event('Http','RequestCompleted',JSON.stringify({RequestId:id+1,Response:{}}));assert.equal(text('/main/status/weatherAge'),undefined);
+context.brookesia_app.on_event('Http','RequestCompleted',JSON.stringify({RequestId:id,Response:{status_code:200,error:'Ok',body:JSON.stringify({current:{temperature_2m:23.4,weather_code:0,is_day:1},...solar})}}));details(false);assert.equal(text('/main/status/weather/temperature'),undefined);assert(!saved['/littlefs/weather-cache.json'].data.current.temperature_2m.toString().includes('23'),'do not overwrite weather App cache');
 swipe(-100);assert.equal(saved['/littlefs/clock-face.json'].face,2);assert.equal(saved['/littlefs/clock-state.json'].digits.slice(0,4),'1230');assert.equal(saved['/littlefs/clock-state.json'].digits.length,6);
 function scene(){return calls.filter(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/companion/motion').at(-1)?.a.Src;}
 for(let i=0;i<12;i++){now+=180;context.brookesia_app.on_timer(1,'clock');}
 assert(scene().startsWith('cat_day_'));
 assert.equal(saved['/littlefs/clock-state.json'].solar.source,'sunrise_sunset');
-assert.equal(binding('/main/status/weather','y'),'77');assert.equal(binding('/main/status/date','y'),'77');
-assert(Number(binding('/main/status/weather/city','x'))>Number(binding('/main/status/date','x')));
+details(true);assert(text('/main/status/weather/temperature').includes('23°C'));
+assert(text('/main/status/date'));
+assert.equal(nodes.get('/main/status/weather').placement.y,77);
+assert.equal(nodes.get('/main/status/date').placement.y,77);
+assert(Number(binding('/main/status/weather/city','x'))>nodes.get('/main/status/date').placement.x);
 const writeBefore=calls.filter(c=>c.n==='FSWriteText').length;for(let i=0;i<12;i++){now+=180;context.brookesia_app.on_timer(1,'clock');}
 assert(calls.filter(c=>c.n==='SetViewSrc'&&c.a.Path==='/main/companion/motion').length>=20);assert.equal(calls.filter(c=>c.n==='FSWriteText').length,writeBefore,'steady animation must not write Flash');
 asleep=true;now+=6000;context.brookesia_app.on_timer(1,'clock');const asleepCut=calls.length;
@@ -88,6 +100,8 @@ now+=300;act('facePress',200,220);now+=300;act('faceRelease',160,221);
 assert.equal(saved['/littlefs/clock-face.json'].face,2,'short slow drag returns');
 now+=300;act('facePress',200,220);now+=25;act('faceRelease',160,221);
 assert.equal(saved['/littlefs/clock-face.json'].face,0,'short fast flick advances');
+details(false);
+swipe(100);details(true);
 online=false;
 const cities=JSON.parse(fs.readFileSync(root+'/../weather/tools/cities.json','utf8'));
 for(const [,mode,city,latitude,longitude] of cities){
