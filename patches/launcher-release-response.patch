@@ -1,0 +1,102 @@
+diff --git a/system/brookesia_system_super/src/private/launcher_swipe.hpp b/system/brookesia_system_super/src/private/launcher_swipe.hpp
+--- a/system/brookesia_system_super/src/private/launcher_swipe.hpp
++++ b/system/brookesia_system_super/src/private/launcher_swipe.hpp
+@@ -25,27 +25,37 @@
+         }
+ 
+         const auto elapsed_ms = time_ms - last_sample_ms_;
++        // Lock a clearly vertical start before late diagonal drift reaches
++        // the page threshold. A horizontal drag may still turn back.
++        if (!dragging_ && magnitude(dy) >= 12 && magnitude(dy) >= magnitude(dx) + 5) {
++            vertical_ = true;
++        }
+         const float delta = dx - last_dx_;
++        const float reversal = dx - motion_anchor_;
++        const bool recoil = velocity_ * reversal < 0 && magnitude(reversal) < 5;
+         if (elapsed_ms > max_sample_gap_ms) {
+             velocity_ = 0;
+-        } else if (magnitude(delta) < 2) {
+-            // A single repeated coordinate is common just before lift-off.
+-            // Retain a flick for one poll, then decay it when the finger rests.
+-            if (time_ms - last_motion_ms_ > 25) velocity_ *= 0.25F;
++            motion_anchor_ = dx;
++        } else if (velocity_ * reversal < 0 && !recoil) {
++            // Count small steps in a deliberate pull-back as one movement.
++            velocity_ = reversal / (time_ms - last_motion_ms_);
++            last_motion_ms_ = time_ms;
++            motion_anchor_ = dx;
++        } else if (recoil || magnitude(delta) < 2) {
++            // One repeated coordinate or a small lift-off wobble should
++            // neither erase a flick nor extend its lifetime.
++            if (time_ms - last_motion_ms_ > 25) velocity_ = 0;
+         } else {
+-            const float speed = delta / elapsed_ms;
+-            if (speed * velocity_ < 0) {
+-                // Ignore a tiny recoil at the end of a drag. A deliberate
+-                // reversal should cancel immediately, without smoothing.
+-                velocity_ = magnitude(delta) >= 5 ? speed : 0;
+-            } else {
+-                velocity_ = velocity_ == 0 ? speed * 0.75F : (velocity_ + speed) * 0.5F;
+-            }
++            // Limit the influence of a delayed poll followed immediately
++            // by another sample. In particular a 2 px correction is not a fling.
++            const float speed = delta / std::max(elapsed_ms, uint32_t{10});
++            velocity_ = velocity_ == 0 ? speed * 0.75F : (velocity_ + speed) * 0.5F;
+             last_motion_ms_ = time_ms;
++            motion_anchor_ = dx;
+         }
+         last_dx_ = dx;
+         last_sample_ms_ = time_ms;
+-        dragging_ = dragging_ || (magnitude(dx) >= 10 && magnitude(dx) > magnitude(dy));
++        dragging_ = dragging_ || (!vertical_ && magnitude(dx) >= 10 && magnitude(dx) > magnitude(dy));
+     }
+ 
+     constexpr bool dragging() const
+@@ -63,7 +73,7 @@
+         const float max_projection = threshold - min_distance;
+         // Release includes the debounce interval. Only project movement
+         // measured while touching and discard velocity across long gaps.
+-        const bool recent = release_ms - last_motion_ms_ <= max_release_gap_ms;
++        const bool recent = release_ms >= last_sample_ms_ && release_ms - last_motion_ms_ <= max_release_gap_ms;
+         const float projection = recent && magnitude(velocity_) >= 0.12F ?
+                                  std::clamp(velocity_ * 120.0F, -max_projection, max_projection) : 0;
+         const float projected = dx + projection;
+@@ -79,7 +89,7 @@
+ private:
+     static constexpr float min_distance = 16;
+     static constexpr uint32_t max_sample_gap_ms = 65;
+-    static constexpr uint32_t max_release_gap_ms = 100;
++    static constexpr uint32_t max_release_gap_ms = 80;
+ 
+     static constexpr float magnitude(float value)
+     {
+@@ -87,11 +97,13 @@
+     }
+ 
+     float last_dx_ = 0;
++    float motion_anchor_ = 0;
+     float velocity_ = 0;
+     uint32_t last_sample_ms_ = 0;
+     uint32_t last_motion_ms_ = 0;
+     bool active_ = false;
+     bool dragging_ = false;
++    bool vertical_ = false;
+ };
+ 
+ } // namespace esp_brookesia::system::super
+diff --git a/system/brookesia_system_super/src/shell_display.cpp b/system/brookesia_system_super/src/shell_display.cpp
+--- a/system/brookesia_system_super/src/shell_display.cpp
++++ b/system/brookesia_system_super/src/shell_display.cpp
+@@ -153,9 +153,10 @@
+ 
+         DisplayService::TouchGestureConfig config;
+         config.enabled = true;
+-        config.detect_period_ms = 20;
++        config.detect_period_ms = 16;
+         config.direction_lock_enabled = true;
+-        config.release_debounce_ms = 40;
++        // Confirm lift on a second empty poll, with 2 ms of timer tolerance.
++        config.release_debounce_ms = 14;
+         config.threshold.horizontal_edge = get_gesture_horizontal_edge_px(output.width);
+         config.threshold.vertical_edge = get_gesture_vertical_edge_px(output.height);
+         auto result = DisplayService::get_instance().set_touch_gesture_config(output.id, config);

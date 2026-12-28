@@ -133,6 +133,48 @@ constexpr bool square_launcher_both_directions()
 }
 
 static_assert(square_launcher_both_directions());
+
+constexpr bool release_sample_traces()
+{
+    for (const int width : {436, 440}) {
+        for (const int sign : {-1, 1}) {
+            LauncherSwipe swipe;
+            // A short 16 ms flick with lift-off wobble still changes page.
+            swipe.begin();
+            swipe.update(sign*24, 2, 16);
+            swipe.update(sign*21, 2, 32);
+            if (swipe.page_delta(sign*21, width, 64) != -sign) return false;
+            // The same displacement after resting must snap back.
+            swipe.update(sign*21, 2, 48);
+            if (swipe.page_delta(sign*21, width, 80)) return false;
+            // A deliberate pull-back in two small steps cancels the fling.
+            swipe.begin();
+            swipe.update(sign*40, 0, 16);
+            swipe.update(sign*37, 0, 32);
+            swipe.update(sign*34, 0, 48);
+            if (swipe.page_delta(sign*34, width, 80)) return false;
+            // A vertical movement that drifts diagonally must not page.
+            swipe.begin();
+            swipe.update(sign*2, 23, 16);
+            swipe.update(sign*115, 77, 80);
+            if (swipe.page_delta(sign*115, width, 112)) return false;
+            // Slow drift followed by a 2 px sample one millisecond later.
+            swipe.begin();
+            swipe.update(sign*18, 0, 240);
+            swipe.update(sign*20, 0, 241);
+            if (swipe.page_delta(sign*20, width, 273)) return false;
+            // An untrustworthy velocity sample cannot override distance.
+            swipe.begin();
+            swipe.update(sign*30, 2, 16);
+            swipe.update(sign*50, 2, 100);
+            if (swipe.page_delta(sign*50, width, 132)) return false;
+            swipe.update(sign*95, 2, 200);
+            if (swipe.page_delta(sign*95, width, 232) != -sign) return false;
+        }
+    }
+    return true;
+}
+static_assert(release_sample_traces());
 static_assert(launcher_motion::snap_ms(0, 440) == 100);
 static_assert(launcher_motion::snap_ms(-32, 440) == launcher_motion::snap_ms(32, 440));
 static_assert(launcher_motion::snap_ms(32, 440) < launcher_motion::snap_ms(220, 440));

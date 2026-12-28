@@ -11,6 +11,7 @@
 *.h text eol=lf
 phone-remote/tools/requirements-signing.txt text eol=lf
 platform/super_s3_216/sdkconfig.reproducible text eol=lf
+platform/super_s3_216/CMakeLists.txt text eol=lf
 *.ps1 text eol=crlf
 *.png binary
 *.ttf binary

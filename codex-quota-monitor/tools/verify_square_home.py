@@ -53,6 +53,9 @@ def main():
         def state():
             return modes('GetState')
 
+        def allocations():
+            return modes('GetResourceUsage')['allocation_failures']
+
         def layers():
             return modes('GetWeatherLayers')['layers']
 
@@ -124,6 +127,7 @@ def main():
         desktop()
         try:
             for index, (name, base, tile, cols, rows, w, h) in enumerate(THEMES):
+                counts = {'before_select': allocations()}
                 select(index)
                 expected = len(visible) - (3 if index == 2 else 0)
                 p = modes('GetLauncherProfile')
@@ -141,6 +145,7 @@ def main():
                 art = [n for n in nodes if n['kind'] == 'home_art' and n['height'] in (174,106)]
                 assert len(art) == index and all(n['ready'] for n in art), art
                 size_bytes = cache_size()
+                counts['before_scroll'] = allocations()
                 cached = size_bytes > 0
                 if cached:
                     assert size_bytes == w*h*2*expected, size_bytes
@@ -148,8 +153,11 @@ def main():
                 sweep = wait(lambda: modes('GetLauncherProfile'), lambda r: not r['running'])
                 assert sweep['cached'] == cached and not sweep['interrupted'] and len(sweep['frames']) == 24
                 assert sweep['scroll_x'] == 0
+                strips = sweep['direct_strips'] - p['direct_strips'] if 'direct_strips' in p else None
                 refresh_us = statistics.median(frame['refresh_us'] for frame in sweep['frames'])
-                print(f'{name}: {cols}x{rows}, {expected} tiles, {len(art)} illustrations, 24 scroll steps, cached={cached}', flush=True)
+                counts['after_scroll'] = allocations()
+                print(f'{name}: {cols}x{rows}, {expected} tiles, {len(art)} illustrations, '
+                      f'24 scroll steps, cached={cached}, direct_strips={strips}', flush=True)
                 returned = {}
                 packages = ['brookesia.general.settings', 'brookesia.general.files',
                             'brookesia.general.app_store', 'local.weather']
@@ -157,6 +165,8 @@ def main():
                     packages += ['local.audiobook', 'local.nurserysongs', 'local.radio', 'local.voiceassistant']
                 for package in packages:
                     returned[package] = app_test(package, base, tile)
+                    counts[package] = allocations()
+                print('  Allocation failures (cumulative):', counts, flush=True)
                 print('  Cache after return:', returned, flush=True)
                 expected_bytes = w*h*2*expected
                 assert all(n in (0,expected_bytes) for n in returned.values())
@@ -164,7 +174,7 @@ def main():
                 assert end['uptime_ms'] > initial['uptime_ms'] and end['reset_reason'] == initial['reset_reason']
                 report.append(dict(theme=name, cells=expected, art=len(art), frames=len(sweep['frames']),
                                    median_refresh_us=refresh_us, cache_bytes=size_bytes, returned=returned,
-                                   uptime_ms=end['uptime_ms']))
+                                   direct_strips=strips, allocation_failures=counts, uptime_ms=end['uptime_ms']))
         finally:
             if active() in (None, shell):
                 select(args.finish if args.finish is not None else original)

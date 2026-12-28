@@ -102,7 +102,11 @@ class HomeLayouts(unittest.TestCase):
             self.assertTrue(doc['features']['launcher_distance_snap'])
             self.assertTrue(doc['features']['launcher_tap_guard'])
             self.assertTrue(doc['features']['launcher_clipped_tile_draw'])
-            # The signed-off s3.103 binary predates independent BPK upgrades.
+            self.assertEqual(doc['features']['launcher_sample_ms'], 16)
+            self.assertEqual(doc['features']['launcher_release_debounce_ms'], 14)
+            self.assertTrue(doc['features']['launcher_recoil_guard'])
+            self.assertTrue(doc['features']['launcher_rgb565_strips'])
+            # Apps can be upgraded independently after the firmware release.
             baseline = doc['features']['square_apps']
             self.assertEqual(set(baseline), set(versions['apps']))
             for name, old in baseline.items():

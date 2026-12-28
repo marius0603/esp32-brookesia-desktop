@@ -62,7 +62,7 @@ def original_resources():
 
 def native(hashes, dest, resources):
     files = {}
-    manifest = {'firmware': ['0.8.3-s3.101', '0.8.3-s3.102', '0.8.3-s3.103', '0.8.3-s3.104'], 'files': {}}
+    manifest = {'firmware': [f'0.8.3-s3.{n}' for n in range(101, 106)], 'files': {}}
     for path, target, payload in resources:
         assert path not in files
         files[path] = payload

@@ -23,6 +23,7 @@ def measure(client, runs):
     if profile['running'] or not profile['cache_bytes']:
         raise RuntimeError('Wait for a cached idle desktop before measuring')
     start = profile['scroll_x']
+    start_strips = profile.get('direct_strips')
     if start not in (0, profile['grid_width']):
         raise RuntimeError('Start from the first or second page')
     frames = []
@@ -51,6 +52,7 @@ def measure(client, runs):
 
     return {'firmware': state['firmware_version'], 'theme': state['desktop_theme_applied'],
             'steps': len(frames), 'scroll_x': start, 'cache_bytes': profile['cache_bytes'],
+            'direct_strips': None if start_strips is None else profile['direct_strips'] - start_strips,
             'refresh': stats('refresh_us'), 'interval': stats('interval_us')}
 
 

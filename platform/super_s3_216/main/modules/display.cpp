@@ -19,6 +19,7 @@
 #include "lvgl.h"
 #include "src/core/lv_obj_draw_private.h"
 #include "src/core/lv_obj_scroll_private.h"
+#include "src/misc/lv_area_private.h"
 #include "src/draw/snapshot/lv_snapshot.h"
 #include "src/misc/cache/instance/lv_image_cache.h"
 
@@ -37,6 +38,7 @@
 #include "device_modes/resource_monitor.hpp"
 #include "device_modes/resource_math.hpp"
 #include "launcher_motion.hpp"
+#include "launcher_strip.hpp"
 
 extern "C" int brookesia_board_user_volume();
 extern "C" bool brookesia_board_volume_muted();
@@ -281,6 +283,9 @@ struct LauncherSnapshot {
     lv_obj_t *items = nullptr;
     lv_obj_t *layer = nullptr;
     std::vector<LauncherTile> tiles;
+    std::array<launcher_strip::Tile, 20> native{};
+    size_t native_count = 0;
+    uint16_t backdrop = 0;
     size_t bytes = 0;
     bool showing = false;
     bool awaiting_snap = false;
@@ -296,6 +301,9 @@ std::atomic_uint launcher_app_start_depth{0};
 uint32_t launcher_cached_scrolls = 0;
 uint32_t launcher_cache_build_us = 0;
 uint32_t launcher_tile_draws = 0;
+uint32_t launcher_direct_strips = 0;
+uint32_t launcher_input_ends = 0;
+uint32_t launcher_last_handoff_ms = 0;
 uint32_t launcher_last_snap_ms = 0;
 uint32_t launcher_missed_releases = 0;
 constexpr size_t LAUNCHER_CACHE_LIMIT = 1152 * 1024;
@@ -336,6 +344,7 @@ void show_launcher_snapshot(bool show)
 
 void release_launcher_snapshot()
 {
+    launcher_snapshot.native_count = 0;
     launcher_snapshot.awaiting_snap = false;
     show_launcher_snapshot(false);
     if (!launcher_snapshot.tiles.empty()) {
@@ -346,6 +355,40 @@ void release_launcher_snapshot()
     }
     launcher_snapshot.attempted = false;
     launcher_snapshot.reclaimed_images = false;
+}
+
+// Only the opaque, untransformed root of a square desktop can be copied
+// directly. Any other target retains normal LVGL background and image draws.
+void draw_native_launcher(lv_event_t *event)
+{
+#if LV_USE_OS == LV_OS_NONE && !LV_DRAW_TRANSFORM_USE_MATRIX
+    auto *object = lv_event_get_current_target_obj(event);
+    auto &cache = launcher_snapshot;
+    if (!cache.native_count || object != cache.layer || lv_event_get_target(event) != object ||
+            !cache.showing || launcher_assets_changed.load()) return;
+    auto *layer = lv_event_get_layer(event);
+    if (!layer || layer->parent || layer->opa != LV_OPA_COVER || layer->recolor.alpha ||
+            layer->color_format != LV_COLOR_FORMAT_RGB565) return;
+    auto *buf = layer->draw_buf;
+    if (!buf || !buf->data || buf->header.cf != LV_COLOR_FORMAT_RGB565 || (buf->header.stride & 1)) return;
+    lv_area_t origin, clip;
+    lv_obj_get_coords(object, &origin);
+    if (!lv_area_intersect(&clip, &origin, &layer->_clip_area)) return;
+    const int left = clip.x1 - layer->buf_area.x1, top = clip.y1 - layer->buf_area.y1;
+    const int width = lv_area_get_width(&clip), height = lv_area_get_height(&clip);
+    if (left < 0 || top < 0 || left + width > buf->header.w || top + height > buf->header.h) return;
+    // On this single synchronous SW draw unit, retire preceding completed
+    // tasks. Never write into a buffer with outstanding drawing commands.
+    if (layer->draw_task_head) lv_draw_dispatch_layer(lv_obj_get_display(object), layer);
+    if (layer->draw_task_head) return;
+    auto *out = reinterpret_cast<uint16_t *>(buf->data + top * buf->header.stride) + left;
+    const auto drawn = launcher_strip::compose(out, buf->header.stride / 2, clip.x1 - origin.x1,
+                      clip.y1 - origin.y1, width, height, cache.backdrop, cache.native.data(), cache.native_count);
+    if (!drawn) return;
+    ++launcher_direct_strips;
+    launcher_tile_draws += drawn;
+    lv_event_stop_processing(event);
+#endif
 }
 
 // Submit just the tiles intersecting this draw strip. The layer itself covers
@@ -521,6 +564,8 @@ void maintain_launcher_snapshot(lv_timer_t *)
         lv_obj_remove_flag(launcher_snapshot.layer, LV_OBJ_FLAG_SCROLLABLE);
         lv_obj_add_flag(launcher_snapshot.layer, LV_OBJ_FLAG_IGNORE_LAYOUT);
         lv_obj_add_flag(launcher_snapshot.layer, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_add_event_cb(launcher_snapshot.layer, draw_native_launcher,
+                            static_cast<lv_event_code_t>(LV_EVENT_DRAW_MAIN | LV_EVENT_PREPROCESS), nullptr);
         lv_obj_add_event_cb(launcher_snapshot.layer, draw_launcher_tiles, LV_EVENT_DRAW_MAIN, nullptr);
     }
     lv_obj_set_style_bg_color(launcher_snapshot.layer, backdrop, LV_PART_MAIN);
@@ -529,6 +574,16 @@ void maintain_launcher_snapshot(lv_timer_t *)
     lv_obj_set_pos(launcher_snapshot.layer, item_area.x1 - pager_area.x1 + lv_obj_get_scroll_x(launcher_pager),
                   item_area.y1 - pager_area.y1 + lv_obj_get_scroll_y(launcher_pager));
     launcher_snapshot.tiles = std::move(tiles);
+    launcher_snapshot.native_count = 0;
+    if (solid && launcher_snapshot.tiles.size() <= launcher_snapshot.native.size()) {
+        launcher_snapshot.backdrop = lv_color_to_u16(backdrop);
+        for (const auto &tile : launcher_snapshot.tiles) {
+            const auto &h = tile.buffer.header;
+            launcher_snapshot.native[launcher_snapshot.native_count++] = {
+                reinterpret_cast<const uint16_t *>(tile.buffer.data), tile.x, tile.y,
+                int(h.w), int(h.h), int(h.stride / 2)};
+        }
+    }
     launcher_snapshot.bytes = total_bytes;
     launcher_snapshot.attempted = true;
     launcher_cache_build_us = esp_timer_get_time() - started;
@@ -540,6 +595,9 @@ void start_launcher_scroll(lv_event_t *event)
     // A native drag has no animation. LVGL passes the pending scroll animation
     // on release, before it copies it, including on an uncached desktop.
     if (auto *anim = lv_event_get_scroll_anim(event)) {
+        if (launcher_snapshot.awaiting_snap) {
+            launcher_last_handoff_ms = lv_tick_elaps(launcher_snapshot.released_at);
+        }
         launcher_last_snap_ms = launcher_motion::snap_ms(
             anim->end_value - anim->start_value, lv_obj_get_width(launcher_pager));
         lv_anim_set_duration(anim, launcher_last_snap_ms);
@@ -585,6 +643,7 @@ void refresh_settled_launcher(lv_event_t *event)
     if (lv_event_get_param(event) && width > 0 && lv_obj_get_scroll_x(pager) % width != 0 &&
             launcher_is_visible()) {
         launcher_snapshot.awaiting_snap = true;
+        ++launcher_input_ends;
         launcher_snapshot.released_at = lv_tick_get();
         return;
     }
@@ -936,6 +995,8 @@ boost::json::object board_launcher_profile_result()
             {"frames",launcher_sweep.frames},{"build_us",launcher_cache_build_us},
             {"tile_draws",launcher_tile_draws},{"last_snap_ms",launcher_last_snap_ms},
             {"missed_releases",launcher_missed_releases},
+            {"direct_strips",launcher_direct_strips},{"input_ends",launcher_input_ends},
+            {"last_handoff_ms",launcher_last_handoff_ms},
             {"cache_bytes",launcher_snapshot.bytes}};
 }
 
@@ -1102,6 +1163,8 @@ bool Display::start_gesture()
 
     auto config = gesture_data_;
     config.enabled = true;
+    config.detect_period_ms = 16;
+    config.release_debounce_ms = 14;
     auto config_json = BROOKESIA_DESCRIBE_TO_JSON(config).as_object();
     auto result = DisplayHelper::call_function_sync(
                       DisplayHelper::FunctionId::SetTouchGestureConfig,
