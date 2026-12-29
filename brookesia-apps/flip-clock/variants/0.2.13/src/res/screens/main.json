@@ -1,0 +1,2753 @@
+{
+  "type": "viewScreen",
+  "id": "main",
+  "commonProps": {
+    "scrollable": false
+  },
+  "style": {
+    "bgColor": "#081D37",
+    "padding": 0
+  },
+  "children": [
+    {
+      "type": "container",
+      "id": "flip",
+      "placement": {
+        "mode": "absolute",
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 480
+      },
+      "style": {
+        "padding": 0,
+        "borderWidth": 0,
+        "bgOpacity": 0
+      },
+      "commonProps": {
+        "scrollable": false,
+        "clickable": false,
+        "hidden": true
+      },
+      "bindings": {
+        "commonProps.hidden": "hidden",
+        "placement.x": "x",
+        "placement.y": "y"
+      },
+      "children": [
+        {
+          "type": "image",
+          "id": "tile0",
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 120
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "image",
+          "id": "tile1",
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 120,
+            "width": 480,
+            "height": 120
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "image",
+          "id": "tile2",
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 240,
+            "width": 480,
+            "height": 120
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "image",
+          "id": "tile3",
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 360,
+            "width": 480,
+            "height": 120
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "container",
+          "id": "d0",
+          "placement": {
+            "mode": "absolute",
+            "x": 25,
+            "y": 119,
+            "width": 96,
+            "height": 178
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#050D16",
+            "radius": 16,
+            "clipCorner": true
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "children": [
+            {
+              "type": "image",
+              "id": "top",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "bottom",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 90,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "flap",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "opacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "d1",
+          "placement": {
+            "mode": "absolute",
+            "x": 128,
+            "y": 119,
+            "width": 96,
+            "height": 178
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#050D16",
+            "radius": 16,
+            "clipCorner": true
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "children": [
+            {
+              "type": "image",
+              "id": "top",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "bottom",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 90,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "flap",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "opacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "d2",
+          "placement": {
+            "mode": "absolute",
+            "x": 256,
+            "y": 119,
+            "width": 96,
+            "height": 178
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#050D16",
+            "radius": 16,
+            "clipCorner": true
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "children": [
+            {
+              "type": "image",
+              "id": "top",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "bottom",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 90,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "flap",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "opacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "d3",
+          "placement": {
+            "mode": "absolute",
+            "x": 359,
+            "y": 119,
+            "width": 96,
+            "height": 178
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#050D16",
+            "radius": 16,
+            "clipCorner": true
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "children": [
+            {
+              "type": "image",
+              "id": "top",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "bottom",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 90,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "flap",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 96,
+                "height": 88
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "opacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "id": "rail",
+          "placement": {
+            "mode": "absolute",
+            "x": 26,
+            "y": 346,
+            "width": 357,
+            "height": 36
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "container",
+          "id": "progress",
+          "placement": {
+            "mode": "absolute",
+            "x": 26,
+            "y": 346,
+            "width": 1,
+            "height": 36
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false,
+            "hidden": true
+          },
+          "bindings": {
+            "placement.width": "width",
+            "commonProps.hidden": "hidden"
+          },
+          "children": [
+            {
+              "type": "image",
+              "id": "lit",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 357,
+                "height": 36
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "marker",
+          "placement": {
+            "mode": "absolute",
+            "x": 26,
+            "y": 346,
+            "width": 3,
+            "height": 36
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#FFFAE9",
+            "radius": 1
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false,
+            "hidden": true
+          },
+          "bindings": {
+            "placement.x": "x",
+            "commonProps.hidden": "hidden"
+          }
+        },
+        {
+          "type": "label",
+          "id": "seconds",
+          "placement": {
+            "mode": "absolute",
+            "x": 389,
+            "y": 334,
+            "width": 66,
+            "height": 60
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0,
+            "font": "${font.zh_CN}",
+            "fontSize": 38,
+            "textColor": "#FFF9E8",
+            "textAlign": "center"
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {
+            "style.textColor": "color"
+          },
+          "labelProps": {
+            "text": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "id": "analog",
+      "placement": {
+        "mode": "absolute",
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 480
+      },
+      "style": {
+        "padding": 0,
+        "borderWidth": 0,
+        "bgOpacity": 0
+      },
+      "commonProps": {
+        "scrollable": false,
+        "clickable": false,
+        "hidden": true
+      },
+      "bindings": {
+        "commonProps.hidden": "hidden",
+        "placement.x": "x",
+        "placement.y": "y"
+      },
+      "children": [
+        {
+          "type": "image",
+          "id": "tile0",
+          "placement": {
+            "mode": "absolute",
+            "x": 35,
+            "y": 14,
+            "width": 205,
+            "height": 205
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "image",
+          "id": "tile1",
+          "placement": {
+            "mode": "absolute",
+            "x": 240,
+            "y": 14,
+            "width": 205,
+            "height": 205
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "image",
+          "id": "tile2",
+          "placement": {
+            "mode": "absolute",
+            "x": 35,
+            "y": 219,
+            "width": 205,
+            "height": 205
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "image",
+          "id": "tile3",
+          "placement": {
+            "mode": "absolute",
+            "x": 240,
+            "y": 219,
+            "width": 205,
+            "height": 205
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "image",
+          "id": "moon",
+          "placement": {
+            "mode": "absolute",
+            "x": 180,
+            "y": 255,
+            "width": 120,
+            "height": 74
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false,
+            "hidden": true
+          },
+          "bindings": {
+            "commonProps.hidden": "hidden"
+          },
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "label",
+          "id": "day",
+          "placement": {
+            "mode": "absolute",
+            "x": 347,
+            "y": 202,
+            "width": 48,
+            "height": 34
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0,
+            "font": "${font.zh_CN}",
+            "fontSize": 25,
+            "textColor": "#FFF9E8",
+            "textAlign": "center"
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "labelProps": {
+            "text": ""
+          }
+        },
+        {
+          "type": "container",
+          "id": "hands",
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 480
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false,
+            "hidden": true
+          },
+          "bindings": {
+            "commonProps.hidden": "hidden"
+          },
+          "children": [
+            {
+              "type": "line",
+              "id": "hourEdge",
+              "placement": {
+                "mode": "absolute",
+                "x": 35,
+                "y": 14,
+                "width": 410,
+                "height": 410
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "lineColor": "#31262A",
+                "lineWidth": 15
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "lineProps.points": "points",
+                "style.lineColor": "color"
+              },
+              "lineProps": {
+                "points": [
+                  {
+                    "x": 205,
+                    "y": 205
+                  },
+                  {
+                    "x": 205,
+                    "y": 206
+                  }
+                ]
+              }
+            },
+            {
+              "type": "line",
+              "id": "hour",
+              "placement": {
+                "mode": "absolute",
+                "x": 35,
+                "y": 14,
+                "width": 410,
+                "height": 410
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "lineColor": "#C6B9A1",
+                "lineWidth": 11
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "lineProps.points": "points",
+                "style.lineColor": "color"
+              },
+              "lineProps": {
+                "points": [
+                  {
+                    "x": 205,
+                    "y": 205
+                  },
+                  {
+                    "x": 205,
+                    "y": 206
+                  }
+                ]
+              }
+            },
+            {
+              "type": "line",
+              "id": "hourInlay",
+              "placement": {
+                "mode": "absolute",
+                "x": 35,
+                "y": 14,
+                "width": 410,
+                "height": 410
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "lineColor": "#FFFAE9",
+                "lineWidth": 5
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "lineProps.points": "points",
+                "style.lineColor": "color"
+              },
+              "lineProps": {
+                "points": [
+                  {
+                    "x": 205,
+                    "y": 205
+                  },
+                  {
+                    "x": 205,
+                    "y": 206
+                  }
+                ]
+              }
+            },
+            {
+              "type": "line",
+              "id": "minuteEdge",
+              "placement": {
+                "mode": "absolute",
+                "x": 35,
+                "y": 14,
+                "width": 410,
+                "height": 410
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "lineColor": "#31262A",
+                "lineWidth": 10
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "lineProps.points": "points",
+                "style.lineColor": "color"
+              },
+              "lineProps": {
+                "points": [
+                  {
+                    "x": 205,
+                    "y": 205
+                  },
+                  {
+                    "x": 205,
+                    "y": 206
+                  }
+                ]
+              }
+            },
+            {
+              "type": "line",
+              "id": "minute",
+              "placement": {
+                "mode": "absolute",
+                "x": 35,
+                "y": 14,
+                "width": 410,
+                "height": 410
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "lineColor": "#C6B9A1",
+                "lineWidth": 7
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "lineProps.points": "points",
+                "style.lineColor": "color"
+              },
+              "lineProps": {
+                "points": [
+                  {
+                    "x": 205,
+                    "y": 205
+                  },
+                  {
+                    "x": 205,
+                    "y": 206
+                  }
+                ]
+              }
+            },
+            {
+              "type": "line",
+              "id": "minuteInlay",
+              "placement": {
+                "mode": "absolute",
+                "x": 35,
+                "y": 14,
+                "width": 410,
+                "height": 410
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "lineColor": "#FFFAE9",
+                "lineWidth": 3
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "lineProps.points": "points",
+                "style.lineColor": "color"
+              },
+              "lineProps": {
+                "points": [
+                  {
+                    "x": 205,
+                    "y": 205
+                  },
+                  {
+                    "x": 205,
+                    "y": 206
+                  }
+                ]
+              }
+            },
+            {
+              "type": "line",
+              "id": "second",
+              "placement": {
+                "mode": "absolute",
+                "x": 35,
+                "y": 14,
+                "width": 410,
+                "height": 410
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "lineColor": "#FC8058",
+                "lineWidth": 2
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "lineProps.points": "points",
+                "style.lineColor": "color"
+              },
+              "lineProps": {
+                "points": [
+                  {
+                    "x": 205,
+                    "y": 205
+                  },
+                  {
+                    "x": 205,
+                    "y": 206
+                  }
+                ]
+              }
+            },
+            {
+              "type": "container",
+              "id": "weight",
+              "placement": {
+                "mode": "absolute",
+                "x": 232,
+                "y": 254,
+                "width": 16,
+                "height": 16
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 255,
+                "bgColor": "#FC8058",
+                "radius": 8
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "placement.x": "x",
+                "placement.y": "y",
+                "style.bgColor": "color"
+              }
+            },
+            {
+              "type": "container",
+              "id": "hollow",
+              "placement": {
+                "mode": "absolute",
+                "x": 235,
+                "y": 257,
+                "width": 10,
+                "height": 10
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 255,
+                "bgColor": "#102E48",
+                "radius": 5
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "placement.x": "x",
+                "placement.y": "y",
+                "style.bgColor": "color"
+              }
+            },
+            {
+              "type": "container",
+              "id": "hubEdge",
+              "placement": {
+                "mode": "absolute",
+                "x": 229,
+                "y": 208,
+                "width": 22,
+                "height": 22
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 255,
+                "bgColor": "#261B19",
+                "radius": 11
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {}
+            },
+            {
+              "type": "container",
+              "id": "hub",
+              "placement": {
+                "mode": "absolute",
+                "x": 231,
+                "y": 210,
+                "width": 18,
+                "height": 18
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 255,
+                "bgColor": "#F8DBAA",
+                "radius": 9
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "style.bgColor": "color"
+              }
+            },
+            {
+              "type": "container",
+              "id": "pin",
+              "placement": {
+                "mode": "absolute",
+                "x": 236,
+                "y": 215,
+                "width": 8,
+                "height": 8
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 255,
+                "bgColor": "#FC8058",
+                "radius": 4
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "style.bgColor": "color"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "id": "companion",
+      "placement": {
+        "mode": "absolute",
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 480
+      },
+      "style": {
+        "padding": 0,
+        "borderWidth": 0,
+        "bgOpacity": 0
+      },
+      "commonProps": {
+        "scrollable": false,
+        "clickable": false,
+        "hidden": true
+      },
+      "bindings": {
+        "commonProps.hidden": "hidden",
+        "placement.x": "x",
+        "placement.y": "y"
+      },
+      "children": [
+        {
+          "type": "image",
+          "id": "tile0",
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 120
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "image",
+          "id": "tile1",
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 120,
+            "width": 480,
+            "height": 120
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "image",
+          "id": "tile2",
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 240,
+            "width": 480,
+            "height": 120
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "image",
+          "id": "tile3",
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 360,
+            "width": 480,
+            "height": 120
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "image",
+          "id": "motion",
+          "placement": {
+            "mode": "absolute",
+            "x": 194,
+            "y": 206,
+            "width": 278,
+            "height": 216
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "container",
+          "id": "d0",
+          "placement": {
+            "mode": "absolute",
+            "x": 21,
+            "y": 82,
+            "width": 62,
+            "height": 104
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#050D16",
+            "radius": 12,
+            "clipCorner": true
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "children": [
+            {
+              "type": "image",
+              "id": "top",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "bottom",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "flap",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "opacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "incoming",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "d1",
+          "placement": {
+            "mode": "absolute",
+            "x": 89,
+            "y": 82,
+            "width": 62,
+            "height": 104
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#050D16",
+            "radius": 12,
+            "clipCorner": true
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "children": [
+            {
+              "type": "image",
+              "id": "top",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "bottom",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "flap",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "opacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "incoming",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "d2",
+          "placement": {
+            "mode": "absolute",
+            "x": 175,
+            "y": 82,
+            "width": 62,
+            "height": 104
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#050D16",
+            "radius": 12,
+            "clipCorner": true
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "children": [
+            {
+              "type": "image",
+              "id": "top",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "bottom",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "flap",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "opacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "incoming",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "d3",
+          "placement": {
+            "mode": "absolute",
+            "x": 243,
+            "y": 82,
+            "width": 62,
+            "height": 104
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#050D16",
+            "radius": 12,
+            "clipCorner": true
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "children": [
+            {
+              "type": "image",
+              "id": "top",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "bottom",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "flap",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "opacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "incoming",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "d4",
+          "placement": {
+            "mode": "absolute",
+            "x": 329,
+            "y": 82,
+            "width": 62,
+            "height": 104
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#050D16",
+            "radius": 12,
+            "clipCorner": true
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "children": [
+            {
+              "type": "image",
+              "id": "top",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "bottom",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "flap",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "opacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "incoming",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            }
+          ]
+        },
+        {
+          "type": "container",
+          "id": "d5",
+          "placement": {
+            "mode": "absolute",
+            "x": 397,
+            "y": 82,
+            "width": 62,
+            "height": 104
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#050D16",
+            "radius": 12,
+            "clipCorner": true
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "children": [
+            {
+              "type": "image",
+              "id": "top",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "bottom",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {},
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "flap",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 0,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "opacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "image",
+              "id": "incoming",
+              "placement": {
+                "mode": "absolute",
+                "x": 0,
+                "y": 53,
+                "width": 62,
+                "height": 51
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false,
+                "hidden": true
+              },
+              "bindings": {
+                "placement.y": "y",
+                "placement.height": "height",
+                "style.opacity": "opacity",
+                "commonProps.hidden": "hidden"
+              },
+              "imageProps": {
+                "src": "${image.icon_wifi_off}",
+                "innerAlign": "stretch"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "id": "status",
+      "placement": {
+        "mode": "absolute",
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 480
+      },
+      "style": {
+        "padding": 0,
+        "borderWidth": 0,
+        "bgOpacity": 0
+      },
+      "commonProps": {
+        "scrollable": false,
+        "clickable": false
+      },
+      "bindings": {
+        "placement.x": "x",
+        "placement.y": "y"
+      },
+      "children": [
+        {
+          "type": "label",
+          "id": "date",
+          "placement": {
+            "mode": "absolute",
+            "x": 29,
+            "y": 24,
+            "width": 211,
+            "height": 42
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0,
+            "font": "${font.zh_CN}",
+            "fontSize": 25,
+            "textColor": "#FFF9E8",
+            "textAlign": "left"
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false,
+            "hidden": true
+          },
+          "bindings": {
+            "commonProps.hidden": "hidden",
+            "placement.y": "y"
+          },
+          "labelProps": {
+            "text": ""
+          }
+        },
+        {
+          "type": "container",
+          "id": "weather",
+          "placement": {
+            "mode": "absolute",
+            "x": 0,
+            "y": 24,
+            "width": 480,
+            "height": 42
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false,
+            "hidden": true
+          },
+          "bindings": {
+            "commonProps.hidden": "hidden",
+            "placement.y": "y"
+          },
+          "children": [
+            {
+              "type": "label",
+              "id": "city",
+              "placement": {
+                "mode": "absolute",
+                "x": 280,
+                "y": 0,
+                "width": 64,
+                "height": 42
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "font": "${font.zh_CN}",
+                "fontSize": 24,
+                "textColor": "#FFF9E8",
+                "textAlign": "center"
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "placement.x": "x",
+                "placement.width": "width",
+                "style.fontSize": "fontSize"
+              },
+              "labelProps": {
+                "text": ""
+              }
+            },
+            {
+              "type": "image",
+              "id": "symbol",
+              "placement": {
+                "mode": "absolute",
+                "x": 344,
+                "y": 4,
+                "width": 44,
+                "height": 33
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "placement.x": "x"
+              },
+              "imageProps": {
+                "src": "${image.icon_weather_unknown}",
+                "innerAlign": "stretch"
+              }
+            },
+            {
+              "type": "label",
+              "id": "temperature",
+              "placement": {
+                "mode": "absolute",
+                "x": 388,
+                "y": 0,
+                "width": 70,
+                "height": 42
+              },
+              "style": {
+                "padding": 0,
+                "borderWidth": 0,
+                "bgOpacity": 0,
+                "font": "${font.zh_CN}",
+                "fontSize": 27,
+                "textColor": "#FFF9E8",
+                "textAlign": "center"
+              },
+              "commonProps": {
+                "scrollable": false,
+                "clickable": false
+              },
+              "bindings": {
+                "placement.x": "x",
+                "placement.width": "width"
+              },
+              "labelProps": {
+                "text": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "id": "weatherAge",
+          "placement": {
+            "mode": "absolute",
+            "x": 235,
+            "y": 64,
+            "width": 211,
+            "height": 18
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0,
+            "font": "${font.zh_CN}",
+            "fontSize": 14,
+            "textColor": "#FFF9E8",
+            "textAlign": "center"
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false,
+            "hidden": true
+          },
+          "bindings": {
+            "commonProps.hidden": "hidden",
+            "placement.y": "y"
+          },
+          "labelProps": {
+            "text": ""
+          }
+        },
+        {
+          "type": "image",
+          "id": "network",
+          "placement": {
+            "mode": "absolute",
+            "x": 30,
+            "y": 436,
+            "width": 36,
+            "height": 27
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_wifi_off}",
+            "innerAlign": "stretch"
+          }
+        },
+        {
+          "type": "label",
+          "id": "percent",
+          "placement": {
+            "mode": "absolute",
+            "x": 352,
+            "y": 431,
+            "width": 53,
+            "height": 36
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0,
+            "font": "${font.zh_CN}",
+            "fontSize": 19,
+            "textColor": "#FFF9E8",
+            "textAlign": "right"
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "labelProps": {
+            "text": ""
+          }
+        },
+        {
+          "type": "image",
+          "id": "battery",
+          "placement": {
+            "mode": "absolute",
+            "x": 408,
+            "y": 434,
+            "width": 40,
+            "height": 30
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 0
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {},
+          "imageProps": {
+            "src": "${image.icon_battery_unknown}",
+            "innerAlign": "stretch"
+          }
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "id": "pager",
+      "placement": {
+        "mode": "absolute",
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 480
+      },
+      "style": {
+        "padding": 0,
+        "borderWidth": 0,
+        "bgOpacity": 0
+      },
+      "commonProps": {
+        "scrollable": false,
+        "clickable": false
+      },
+      "bindings": {
+        "placement.x": "x",
+        "placement.y": "y"
+      },
+      "children": [
+        {
+          "type": "container",
+          "id": "page0",
+          "placement": {
+            "mode": "absolute",
+            "x": 182,
+            "y": 444,
+            "width": 10,
+            "height": 10
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#65778D",
+            "radius": 5
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {
+            "style.bgColor": "color",
+            "placement.width": "width",
+            "placement.x": "x"
+          }
+        },
+        {
+          "type": "container",
+          "id": "page1",
+          "placement": {
+            "mode": "absolute",
+            "x": 235,
+            "y": 444,
+            "width": 10,
+            "height": 10
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#65778D",
+            "radius": 5
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {
+            "style.bgColor": "color",
+            "placement.width": "width",
+            "placement.x": "x"
+          }
+        },
+        {
+          "type": "container",
+          "id": "page2",
+          "placement": {
+            "mode": "absolute",
+            "x": 288,
+            "y": 444,
+            "width": 10,
+            "height": 10
+          },
+          "style": {
+            "padding": 0,
+            "borderWidth": 0,
+            "bgOpacity": 255,
+            "bgColor": "#65778D",
+            "radius": 5
+          },
+          "commonProps": {
+            "scrollable": false,
+            "clickable": false
+          },
+          "bindings": {
+            "style.bgColor": "color",
+            "placement.width": "width",
+            "placement.x": "x"
+          }
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "id": "shade",
+      "commonProps": {
+        "scrollable": false,
+        "clickable": false
+      },
+      "style": {
+        "bgColor": "#000007",
+        "bgOpacity": 255,
+        "radius": 0,
+        "padding": 0,
+        "borderWidth": 0,
+        "opacity": 0
+      },
+      "placement": {
+        "mode": "absolute",
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 480
+      },
+      "bindings": {
+        "style.opacity": "opacity"
+      }
+    },
+    {
+      "type": "container",
+      "id": "swipe",
+      "placement": {
+        "mode": "absolute",
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 456
+      },
+      "commonProps": {
+        "scrollable": false,
+        "clickable": true,
+        "pressLock": true
+      },
+      "style": {
+        "padding": 0,
+        "borderWidth": 0,
+        "bgOpacity": 0
+      },
+      "events": [
+        {
+          "type": "pressed",
+          "action": "facePress"
+        },
+        {
+          "type": "pressing",
+          "action": "faceMove"
+        },
+        {
+          "type": "released",
+          "action": "faceRelease"
+        },
+        {
+          "type": "pressLost",
+          "action": "faceCancel"
+        },
+        {
+          "type": "gesture",
+          "action": "faceGesture"
+        }
+      ]
+    }
+  ],
+  "bindings": {
+    "style.bgColor": "color"
+  }
+}

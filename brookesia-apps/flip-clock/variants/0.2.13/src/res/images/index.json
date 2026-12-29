@@ -1,0 +1,1823 @@
+{
+  "type": "imageSet",
+  "images": [
+    {
+      "id": "coast_big_day0",
+      "src": "coast_big_day0.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "coast_big_day1",
+      "src": "coast_big_day1.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "coast_big_day2",
+      "src": "coast_big_day2.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "coast_big_day3",
+      "src": "coast_big_day3.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "coast_big_top_0",
+      "src": "coast_big_top_0.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_bottom_0",
+      "src": "coast_big_bottom_0.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_top_1",
+      "src": "coast_big_top_1.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_bottom_1",
+      "src": "coast_big_bottom_1.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_top_2",
+      "src": "coast_big_top_2.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_bottom_2",
+      "src": "coast_big_bottom_2.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_top_3",
+      "src": "coast_big_top_3.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_bottom_3",
+      "src": "coast_big_bottom_3.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_top_4",
+      "src": "coast_big_top_4.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_bottom_4",
+      "src": "coast_big_bottom_4.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_top_5",
+      "src": "coast_big_top_5.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_bottom_5",
+      "src": "coast_big_bottom_5.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_top_6",
+      "src": "coast_big_top_6.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_bottom_6",
+      "src": "coast_big_bottom_6.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_top_7",
+      "src": "coast_big_top_7.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_bottom_7",
+      "src": "coast_big_bottom_7.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_top_8",
+      "src": "coast_big_top_8.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_bottom_8",
+      "src": "coast_big_bottom_8.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_top_9",
+      "src": "coast_big_top_9.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_bottom_9",
+      "src": "coast_big_bottom_9.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_top_-",
+      "src": "coast_big_top_-.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_big_bottom_-",
+      "src": "coast_big_bottom_-.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "coast_clock_day0",
+      "src": "coast_clock_day0.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "coast_clock_day1",
+      "src": "coast_clock_day1.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "coast_clock_day2",
+      "src": "coast_clock_day2.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "coast_clock_day3",
+      "src": "coast_clock_day3.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "cat_day_0",
+      "src": "cat_day_0.bin",
+      "width": 278,
+      "height": 216
+    },
+    {
+      "id": "cat_day_1",
+      "src": "cat_day_1.bin",
+      "width": 278,
+      "height": 216
+    },
+    {
+      "id": "cat_day_2",
+      "src": "cat_day_2.bin",
+      "width": 278,
+      "height": 216
+    },
+    {
+      "id": "cat_day_3",
+      "src": "cat_day_3.bin",
+      "width": 278,
+      "height": 216
+    },
+    {
+      "id": "cat_day_4",
+      "src": "cat_day_4.bin",
+      "width": 278,
+      "height": 216
+    },
+    {
+      "id": "cat_day_5",
+      "src": "cat_day_5.bin",
+      "width": 278,
+      "height": 216
+    },
+    {
+      "id": "coast_clock_top_0",
+      "src": "coast_clock_top_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_bottom_0",
+      "src": "coast_clock_bottom_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_top_0",
+      "src": "coast_accent_top_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_bottom_0",
+      "src": "coast_accent_bottom_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_top_1",
+      "src": "coast_clock_top_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_bottom_1",
+      "src": "coast_clock_bottom_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_top_1",
+      "src": "coast_accent_top_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_bottom_1",
+      "src": "coast_accent_bottom_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_top_2",
+      "src": "coast_clock_top_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_bottom_2",
+      "src": "coast_clock_bottom_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_top_2",
+      "src": "coast_accent_top_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_bottom_2",
+      "src": "coast_accent_bottom_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_top_3",
+      "src": "coast_clock_top_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_bottom_3",
+      "src": "coast_clock_bottom_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_top_3",
+      "src": "coast_accent_top_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_bottom_3",
+      "src": "coast_accent_bottom_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_top_4",
+      "src": "coast_clock_top_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_bottom_4",
+      "src": "coast_clock_bottom_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_top_4",
+      "src": "coast_accent_top_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_bottom_4",
+      "src": "coast_accent_bottom_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_top_5",
+      "src": "coast_clock_top_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_bottom_5",
+      "src": "coast_clock_bottom_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_top_5",
+      "src": "coast_accent_top_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_bottom_5",
+      "src": "coast_accent_bottom_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_top_6",
+      "src": "coast_clock_top_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_bottom_6",
+      "src": "coast_clock_bottom_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_top_6",
+      "src": "coast_accent_top_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_bottom_6",
+      "src": "coast_accent_bottom_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_top_7",
+      "src": "coast_clock_top_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_bottom_7",
+      "src": "coast_clock_bottom_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_top_7",
+      "src": "coast_accent_top_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_bottom_7",
+      "src": "coast_accent_bottom_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_top_8",
+      "src": "coast_clock_top_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_bottom_8",
+      "src": "coast_clock_bottom_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_top_8",
+      "src": "coast_accent_top_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_bottom_8",
+      "src": "coast_accent_bottom_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_top_9",
+      "src": "coast_clock_top_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_bottom_9",
+      "src": "coast_clock_bottom_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_top_9",
+      "src": "coast_accent_top_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_bottom_9",
+      "src": "coast_accent_bottom_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_top_-",
+      "src": "coast_clock_top_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_bottom_-",
+      "src": "coast_clock_bottom_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_top_-",
+      "src": "coast_accent_top_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_accent_bottom_-",
+      "src": "coast_accent_bottom_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "coast_clock_night0",
+      "src": "coast_clock_night0.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "coast_clock_night1",
+      "src": "coast_clock_night1.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "coast_clock_night2",
+      "src": "coast_clock_night2.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "coast_clock_night3",
+      "src": "coast_clock_night3.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "cat_night_0",
+      "src": "cat_night_0.bin",
+      "width": 278,
+      "height": 216
+    },
+    {
+      "id": "cat_night_1",
+      "src": "cat_night_1.bin",
+      "width": 278,
+      "height": 216
+    },
+    {
+      "id": "cat_night_2",
+      "src": "cat_night_2.bin",
+      "width": 278,
+      "height": 216
+    },
+    {
+      "id": "cat_night_3",
+      "src": "cat_night_3.bin",
+      "width": 278,
+      "height": 216
+    },
+    {
+      "id": "cat_night_4",
+      "src": "cat_night_4.bin",
+      "width": 278,
+      "height": 216
+    },
+    {
+      "id": "coast_dial_day0",
+      "src": "coast_dial_day0.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "coast_dial_day1",
+      "src": "coast_dial_day1.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "coast_dial_day2",
+      "src": "coast_dial_day2.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "coast_dial_day3",
+      "src": "coast_dial_day3.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "coast_moon",
+      "src": "coast_moon.bin",
+      "width": 120,
+      "height": 74
+    },
+    {
+      "id": "coast_rail",
+      "src": "coast_rail.bin",
+      "width": 357,
+      "height": 36
+    },
+    {
+      "id": "coast_elapsed",
+      "src": "coast_elapsed.bin",
+      "width": 357,
+      "height": 36
+    },
+    {
+      "id": "jade_big_day0",
+      "src": "jade_big_day0.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_big_day1",
+      "src": "jade_big_day1.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_big_day2",
+      "src": "jade_big_day2.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_big_day3",
+      "src": "jade_big_day3.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_big_top_0",
+      "src": "jade_big_top_0.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_bottom_0",
+      "src": "jade_big_bottom_0.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_top_1",
+      "src": "jade_big_top_1.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_bottom_1",
+      "src": "jade_big_bottom_1.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_top_2",
+      "src": "jade_big_top_2.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_bottom_2",
+      "src": "jade_big_bottom_2.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_top_3",
+      "src": "jade_big_top_3.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_bottom_3",
+      "src": "jade_big_bottom_3.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_top_4",
+      "src": "jade_big_top_4.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_bottom_4",
+      "src": "jade_big_bottom_4.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_top_5",
+      "src": "jade_big_top_5.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_bottom_5",
+      "src": "jade_big_bottom_5.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_top_6",
+      "src": "jade_big_top_6.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_bottom_6",
+      "src": "jade_big_bottom_6.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_top_7",
+      "src": "jade_big_top_7.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_bottom_7",
+      "src": "jade_big_bottom_7.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_top_8",
+      "src": "jade_big_top_8.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_bottom_8",
+      "src": "jade_big_bottom_8.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_top_9",
+      "src": "jade_big_top_9.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_bottom_9",
+      "src": "jade_big_bottom_9.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_top_-",
+      "src": "jade_big_top_-.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_big_bottom_-",
+      "src": "jade_big_bottom_-.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "jade_clock_day0",
+      "src": "jade_clock_day0.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_clock_day1",
+      "src": "jade_clock_day1.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_clock_day2",
+      "src": "jade_clock_day2.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_clock_day3",
+      "src": "jade_clock_day3.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_clock_top_0",
+      "src": "jade_clock_top_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_bottom_0",
+      "src": "jade_clock_bottom_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_top_0",
+      "src": "jade_accent_top_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_bottom_0",
+      "src": "jade_accent_bottom_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_top_1",
+      "src": "jade_clock_top_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_bottom_1",
+      "src": "jade_clock_bottom_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_top_1",
+      "src": "jade_accent_top_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_bottom_1",
+      "src": "jade_accent_bottom_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_top_2",
+      "src": "jade_clock_top_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_bottom_2",
+      "src": "jade_clock_bottom_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_top_2",
+      "src": "jade_accent_top_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_bottom_2",
+      "src": "jade_accent_bottom_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_top_3",
+      "src": "jade_clock_top_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_bottom_3",
+      "src": "jade_clock_bottom_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_top_3",
+      "src": "jade_accent_top_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_bottom_3",
+      "src": "jade_accent_bottom_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_top_4",
+      "src": "jade_clock_top_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_bottom_4",
+      "src": "jade_clock_bottom_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_top_4",
+      "src": "jade_accent_top_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_bottom_4",
+      "src": "jade_accent_bottom_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_top_5",
+      "src": "jade_clock_top_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_bottom_5",
+      "src": "jade_clock_bottom_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_top_5",
+      "src": "jade_accent_top_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_bottom_5",
+      "src": "jade_accent_bottom_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_top_6",
+      "src": "jade_clock_top_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_bottom_6",
+      "src": "jade_clock_bottom_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_top_6",
+      "src": "jade_accent_top_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_bottom_6",
+      "src": "jade_accent_bottom_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_top_7",
+      "src": "jade_clock_top_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_bottom_7",
+      "src": "jade_clock_bottom_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_top_7",
+      "src": "jade_accent_top_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_bottom_7",
+      "src": "jade_accent_bottom_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_top_8",
+      "src": "jade_clock_top_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_bottom_8",
+      "src": "jade_clock_bottom_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_top_8",
+      "src": "jade_accent_top_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_bottom_8",
+      "src": "jade_accent_bottom_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_top_9",
+      "src": "jade_clock_top_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_bottom_9",
+      "src": "jade_clock_bottom_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_top_9",
+      "src": "jade_accent_top_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_bottom_9",
+      "src": "jade_accent_bottom_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_top_-",
+      "src": "jade_clock_top_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_bottom_-",
+      "src": "jade_clock_bottom_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_top_-",
+      "src": "jade_accent_top_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_accent_bottom_-",
+      "src": "jade_accent_bottom_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "jade_clock_night0",
+      "src": "jade_clock_night0.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_clock_night1",
+      "src": "jade_clock_night1.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_clock_night2",
+      "src": "jade_clock_night2.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_clock_night3",
+      "src": "jade_clock_night3.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "jade_dial_day0",
+      "src": "jade_dial_day0.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "jade_dial_day1",
+      "src": "jade_dial_day1.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "jade_dial_day2",
+      "src": "jade_dial_day2.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "jade_dial_day3",
+      "src": "jade_dial_day3.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "jade_moon",
+      "src": "jade_moon.bin",
+      "width": 120,
+      "height": 74
+    },
+    {
+      "id": "jade_rail",
+      "src": "jade_rail.bin",
+      "width": 357,
+      "height": 36
+    },
+    {
+      "id": "jade_elapsed",
+      "src": "jade_elapsed.bin",
+      "width": 357,
+      "height": 36
+    },
+    {
+      "id": "amber_big_day0",
+      "src": "amber_big_day0.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_big_day1",
+      "src": "amber_big_day1.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_big_day2",
+      "src": "amber_big_day2.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_big_day3",
+      "src": "amber_big_day3.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_big_top_0",
+      "src": "amber_big_top_0.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_bottom_0",
+      "src": "amber_big_bottom_0.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_top_1",
+      "src": "amber_big_top_1.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_bottom_1",
+      "src": "amber_big_bottom_1.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_top_2",
+      "src": "amber_big_top_2.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_bottom_2",
+      "src": "amber_big_bottom_2.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_top_3",
+      "src": "amber_big_top_3.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_bottom_3",
+      "src": "amber_big_bottom_3.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_top_4",
+      "src": "amber_big_top_4.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_bottom_4",
+      "src": "amber_big_bottom_4.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_top_5",
+      "src": "amber_big_top_5.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_bottom_5",
+      "src": "amber_big_bottom_5.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_top_6",
+      "src": "amber_big_top_6.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_bottom_6",
+      "src": "amber_big_bottom_6.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_top_7",
+      "src": "amber_big_top_7.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_bottom_7",
+      "src": "amber_big_bottom_7.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_top_8",
+      "src": "amber_big_top_8.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_bottom_8",
+      "src": "amber_big_bottom_8.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_top_9",
+      "src": "amber_big_top_9.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_bottom_9",
+      "src": "amber_big_bottom_9.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_top_-",
+      "src": "amber_big_top_-.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_big_bottom_-",
+      "src": "amber_big_bottom_-.bin",
+      "width": 96,
+      "height": 88
+    },
+    {
+      "id": "amber_clock_day0",
+      "src": "amber_clock_day0.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_clock_day1",
+      "src": "amber_clock_day1.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_clock_day2",
+      "src": "amber_clock_day2.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_clock_day3",
+      "src": "amber_clock_day3.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_clock_top_0",
+      "src": "amber_clock_top_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_bottom_0",
+      "src": "amber_clock_bottom_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_top_0",
+      "src": "amber_accent_top_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_bottom_0",
+      "src": "amber_accent_bottom_0.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_top_1",
+      "src": "amber_clock_top_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_bottom_1",
+      "src": "amber_clock_bottom_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_top_1",
+      "src": "amber_accent_top_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_bottom_1",
+      "src": "amber_accent_bottom_1.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_top_2",
+      "src": "amber_clock_top_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_bottom_2",
+      "src": "amber_clock_bottom_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_top_2",
+      "src": "amber_accent_top_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_bottom_2",
+      "src": "amber_accent_bottom_2.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_top_3",
+      "src": "amber_clock_top_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_bottom_3",
+      "src": "amber_clock_bottom_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_top_3",
+      "src": "amber_accent_top_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_bottom_3",
+      "src": "amber_accent_bottom_3.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_top_4",
+      "src": "amber_clock_top_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_bottom_4",
+      "src": "amber_clock_bottom_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_top_4",
+      "src": "amber_accent_top_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_bottom_4",
+      "src": "amber_accent_bottom_4.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_top_5",
+      "src": "amber_clock_top_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_bottom_5",
+      "src": "amber_clock_bottom_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_top_5",
+      "src": "amber_accent_top_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_bottom_5",
+      "src": "amber_accent_bottom_5.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_top_6",
+      "src": "amber_clock_top_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_bottom_6",
+      "src": "amber_clock_bottom_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_top_6",
+      "src": "amber_accent_top_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_bottom_6",
+      "src": "amber_accent_bottom_6.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_top_7",
+      "src": "amber_clock_top_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_bottom_7",
+      "src": "amber_clock_bottom_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_top_7",
+      "src": "amber_accent_top_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_bottom_7",
+      "src": "amber_accent_bottom_7.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_top_8",
+      "src": "amber_clock_top_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_bottom_8",
+      "src": "amber_clock_bottom_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_top_8",
+      "src": "amber_accent_top_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_bottom_8",
+      "src": "amber_accent_bottom_8.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_top_9",
+      "src": "amber_clock_top_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_bottom_9",
+      "src": "amber_clock_bottom_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_top_9",
+      "src": "amber_accent_top_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_bottom_9",
+      "src": "amber_accent_bottom_9.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_top_-",
+      "src": "amber_clock_top_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_bottom_-",
+      "src": "amber_clock_bottom_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_top_-",
+      "src": "amber_accent_top_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_accent_bottom_-",
+      "src": "amber_accent_bottom_-.bin",
+      "width": 62,
+      "height": 51
+    },
+    {
+      "id": "amber_clock_night0",
+      "src": "amber_clock_night0.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_clock_night1",
+      "src": "amber_clock_night1.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_clock_night2",
+      "src": "amber_clock_night2.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_clock_night3",
+      "src": "amber_clock_night3.bin",
+      "width": 480,
+      "height": 120
+    },
+    {
+      "id": "amber_dial_day0",
+      "src": "amber_dial_day0.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "amber_dial_day1",
+      "src": "amber_dial_day1.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "amber_dial_day2",
+      "src": "amber_dial_day2.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "amber_dial_day3",
+      "src": "amber_dial_day3.bin",
+      "width": 205,
+      "height": 205
+    },
+    {
+      "id": "amber_moon",
+      "src": "amber_moon.bin",
+      "width": 120,
+      "height": 74
+    },
+    {
+      "id": "amber_rail",
+      "src": "amber_rail.bin",
+      "width": 357,
+      "height": 36
+    },
+    {
+      "id": "amber_elapsed",
+      "src": "amber_elapsed.bin",
+      "width": 357,
+      "height": 36
+    },
+    {
+      "id": "launcher_icon",
+      "src": "launcher_icon.bin",
+      "width": 92,
+      "height": 92
+    },
+    {
+      "id": "icon_wifi_on",
+      "src": "icon_wifi_on.png",
+      "width": 44,
+      "height": 33
+    },
+    {
+      "id": "icon_wifi_off",
+      "src": "icon_wifi_off.png",
+      "width": 44,
+      "height": 33
+    },
+    {
+      "id": "icon_battery_0",
+      "src": "icon_battery_0.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_charge_0",
+      "src": "icon_battery_charge_0.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_1",
+      "src": "icon_battery_1.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_charge_1",
+      "src": "icon_battery_charge_1.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_2",
+      "src": "icon_battery_2.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_charge_2",
+      "src": "icon_battery_charge_2.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_3",
+      "src": "icon_battery_3.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_charge_3",
+      "src": "icon_battery_charge_3.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_4",
+      "src": "icon_battery_4.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_charge_4",
+      "src": "icon_battery_charge_4.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_5",
+      "src": "icon_battery_5.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_charge_5",
+      "src": "icon_battery_charge_5.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_6",
+      "src": "icon_battery_6.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_charge_6",
+      "src": "icon_battery_charge_6.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_7",
+      "src": "icon_battery_7.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_charge_7",
+      "src": "icon_battery_charge_7.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_8",
+      "src": "icon_battery_8.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_charge_8",
+      "src": "icon_battery_charge_8.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_9",
+      "src": "icon_battery_9.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_charge_9",
+      "src": "icon_battery_charge_9.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_10",
+      "src": "icon_battery_10.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_charge_10",
+      "src": "icon_battery_charge_10.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_unknown",
+      "src": "icon_battery_unknown.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_battery_usb",
+      "src": "icon_battery_usb.png",
+      "width": 48,
+      "height": 36
+    },
+    {
+      "id": "icon_weather_clear_day",
+      "src": "icon_weather_clear_day.png",
+      "width": 40,
+      "height": 30
+    },
+    {
+      "id": "icon_weather_clear_night",
+      "src": "icon_weather_clear_night.png",
+      "width": 40,
+      "height": 30
+    },
+    {
+      "id": "icon_weather_partly_day",
+      "src": "icon_weather_partly_day.png",
+      "width": 40,
+      "height": 30
+    },
+    {
+      "id": "icon_weather_partly_night",
+      "src": "icon_weather_partly_night.png",
+      "width": 40,
+      "height": 30
+    },
+    {
+      "id": "icon_weather_clouds",
+      "src": "icon_weather_clouds.png",
+      "width": 40,
+      "height": 30
+    },
+    {
+      "id": "icon_weather_fog",
+      "src": "icon_weather_fog.png",
+      "width": 40,
+      "height": 30
+    },
+    {
+      "id": "icon_weather_rain",
+      "src": "icon_weather_rain.png",
+      "width": 40,
+      "height": 30
+    },
+    {
+      "id": "icon_weather_snow",
+      "src": "icon_weather_snow.png",
+      "width": 40,
+      "height": 30
+    },
+    {
+      "id": "icon_weather_thunder",
+      "src": "icon_weather_thunder.png",
+      "width": 40,
+      "height": 30
+    },
+    {
+      "id": "icon_weather_unknown",
+      "src": "icon_weather_unknown.png",
+      "width": 40,
+      "height": 30
+    }
+  ]
+}

@@ -13,7 +13,7 @@
 | 儿歌 | 0.1.6，快乐儿歌 20 首与摇篮曲 10 首分区记忆，播放页保留专区切换；安卓沿用儿歌页合并曲库与播放模式同步；SD录音统一−14 LUFS响度；顶部音量、四行分页选歌、上一首/下一首、顺序/随机/单曲循环、断点保存及15/30/45分钟淡出睡眠定时；儿童模式单独授权。详见[儿歌应用](brookesia-apps/nursery-songs/README.md) |
 | 顶部状态 | s3.61桌面左上CPU/RAM并列，音量、电量紧跟其右；四项独立定宽，数字变化不挤动相邻状态；透明底、主题配色，进入App隐藏，返回恢复；CPU约1秒刷新，RAM含内部/PSRAM堆，电池仍30秒缓存。详见[资源监控](codex-quota-monitor/RESOURCE_MONITOR.md) |
 | 电台 | 0.1.7，儿童模式按家长选择的频道白名单播放；播放页提供收藏、直播状态波形和锁屏，播放继续、双击音量加解锁；八路真实频道、分类收藏与播放定时，原创圆角底框小马收音机图标，设备直接Wi-Fi播放；本轮7台各2分钟、6台零断粮，Naps短顿；苏州台停顿暂缓；s3.45已验证手机BLE播放控制、调音及定时。详见[电台应用](brookesia-apps/radio/README.md) |
-| 翻页时钟 | [0.2.12 固定配色版](packages/apps/local.flipclock.debug.0.2.12.bpk) 提供大字翻页与独立秒盘、金属指针和小猫六位翻页。三款均显示日期、星期和天气。左右滑动切换并记住选择。[表盘预览](brookesia-apps/flip-clock/variants/0.2.12/preview.png) · [版本说明](codex-quota-monitor/FLIP_CLOCK.md) |
+| 翻页时钟 | [0.2.13 三主题版](packages/apps/local.flipclock.debug.0.2.13.bpk) 随桌面切换配色与场景。左右滑动选择大字翻页、金属指针、猫咪翻页，共九种组合。[白天](brookesia-apps/flip-clock/variants/0.2.13/preview.png) · [夜晚](brookesia-apps/flip-clock/variants/0.2.13/preview-night.png) · [版本说明](codex-quota-monitor/FLIP_CLOCK.md) |
 | 电子宠物 | 0.1.6，黑底蓝色全屏像素脸，保留小马长耳朵与斜鬃毛。支持轻点微笑、双击惊讶、长按眯眼及拖动跟手，按北京时间自动入睡。应用包包含原生点阵资源 |
 | 口袋鱼缸 | 0.1.12，鱼册保留八种生物，每缸最多五种。六阶段游动、缓转、鱼群避让和分散进食。按住水面引鱼，双击空水面惊散鱼群，倾斜设备改变气泡方向。水景跟随上海或青岛的日出日落和本地天气缓存。支持小马遥控近距投喂。详见[口袋鱼缸](brookesia-apps/aquarium/README.md) |
 | 小马助手 | 0.2.6，顶部显示音量，语音光球提示聆听、处理和回答，底部可切换模式和说话或发送，移除音量加减、断开、停止及录音测试按键；电脑 Qwen3-ASR → DS → Qwen3-TTS，可切换小智，保留实体音量与勿扰 |
@@ -67,13 +67,13 @@ npm --prefix tools/brookesia-toolkit install
 ## 修改应用，独立安装
 
 在 `brookesia-apps/<应用>/src` 修改 JavaScript、界面 JSON 或图片。资源已提供，无需重新生成字库。
-在 `codex-quota-monitor` 目录执行，例如更新时钟：
+三主题时钟的源码位于 `brookesia-apps/flip-clock/variants/0.2.13/src`。修改后，在 `codex-quota-monitor` 目录执行以下命令。
 
 ```powershell
-.venv\Scripts\python.exe tools/build_brookesia_app.py ..\brookesia-apps\flip-clock
+.venv\Scripts\python.exe ..\brookesia-apps\flip-clock\variants\0.2.13\tools\pack.py
 .\stop.ps1
 # 等待采集器退出，释放串口；COM5 替换成新电脑检测到的端口
-.venv\Scripts\python.exe tools/install_runtime_app.py ..\brookesia-apps\flip-clock\dist\local.flipclock.debug.0.1.1.bpk --port COM5
+.venv\Scripts\python.exe tools/install_runtime_app.py ..\brookesia-apps\flip-clock\variants\0.2.13\dist\local.flipclock.debug.0.2.13.bpk --port COM5
 .\start.ps1
 ```
 
@@ -146,7 +146,7 @@ s3.103 调整桌面滑动和点按。短划看松手前的速度，慢拖约五�
 | 海上晨光 | 海面插画叠加时间、城市和天气，下方每页 4×2 | 设置入口置顶，下方为亮度、音量和快捷操作 |
 | 琥珀双卡 | 鱼缸与听书固定在上方，天气从顶部进入，下方每页 3×2，控制在右下角 | 勿扰与锁屏用两张不同颜色的卡片，设置区靠上 |
 
-控制子页和弹窗、文件、儿童模式、应用商店及天气总览和详情沿用所选配色。额度显示 0.2.11 的双卡片也随桌面换色。额度默认版、翻页时钟、迷宫、轻学习、电子宠物与鱼缸场景保留自己的画面。海上晨光使用静态插画，温度、城市和天气文字读取设备缓存。
+控制子页和弹窗、文件、儿童模式、应用商店及天气总览和详情沿用所选配色。额度显示 0.2.11 的双卡片与翻页时钟 0.2.13 也随桌面换色。额度默认版、迷宫、轻学习、电子宠物与鱼缸场景保留自己的画面。海上晨光使用静态插画，温度、城市和天气文字读取设备缓存。
 
 从 s3.99 升级时，备份后仅刷写 s3.100 或 s3.101 应用分区。回到桌面，运行 `python codex-quota-monitor/tools/deploy_square_control_themes.py --port COM5 --home-only`，完成读回校验后再重启。主题设置保存在独立的 `home_layout` 键，编号 0、1、2 分别对应上表三行。旧墨绿迁移到墨绿时钟，赛博朋克、深海蓝和暮紫迁移到海上晨光，经典 Q 版和暖棕迁移到琥珀双卡。旧主题不再出现在选择器中。
 
@@ -164,7 +164,7 @@ s3.88 使用 480×480 单屏控制首页，含亮度、音量、勿扰和六个�
 
 s3.89 将控制页的 Wi-Fi 和校时状态更新交回应用任务处理，并提高听书和儿歌解码、输出任务的调度优先级。PCM 缓冲优先使用 128 KiB PSRAM，分配不足时退回 64 KiB。已有 s3.88 的设备只需更新应用分区。
 
-s3.90 为应用商店使用方屏布局，标题、刷新、三组标签和应用列表采用桌面色板。支持桌面配色的 App 在打开时取用相同的页面底色。额度、翻页时钟、迷宫、轻学习及电子宠物保留独立配色。
+s3.90 为应用商店使用方屏布局，标题、刷新、三组标签和应用列表采用桌面色板。支持桌面配色的 App 在打开时取用相同的页面底色。额度与翻页时钟的旧版、迷宫、轻学习及电子宠物保留独立配色。
 
 从 s3.89 更新应用分区后，运行 `deploy_square_control_themes.py --port COM5 --store-ui-only` 与 `deploy_network_status.py --port COM5 --weather-only`，然后重启。两个脚本位于 `codex-quota-monitor/tools`。天气保持原有城市、预报和动效，背景纹理叠在桌面色板上。
 
